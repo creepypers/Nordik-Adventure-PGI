@@ -1,0 +1,214 @@
+<UserControl x:Class="Nordik_Adventure_PGI.Controls.AlertSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Nordik_Adventure_PGI.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="800">
+    
+    <UserControl.Resources>
+        <!-- Style pour le conteneur d'alerte -->
+        <Style x:Key="AlertContainerStyle" TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <SolidColorBrush Color="#D9A299" Opacity="0.15"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#D9A299" 
+                                    BlurRadius="15" 
+                                    ShadowDepth="3" 
+                                    Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style pour les éléments de produit en alerte -->
+        <Style x:Key="AlertProductItemStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InterfaceElementsBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- Template pour chaque produit en alerte -->
+        <DataTemplate x:Key="AlertProductTemplate">
+            <Border Style="{StaticResource AlertProductItemStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Icône d'alerte -->
+                    <TextBlock Grid.Column="0" 
+                             Text="⚠️" 
+                             FontSize="16" 
+                             VerticalAlignment="Center"
+                             Margin="0,0,12,0"/>
+
+                    <!-- Informations du produit -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" 
+                                 FontWeight="SemiBold" 
+                                 FontSize="14"
+                                 Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock FontSize="12" 
+                                 Foreground="{StaticResource TextSecondaryBrush}">
+                            <Run Text="SKU: "/>
+                            <Run Text="{Binding SKU}"/>
+                            <Run Text=" | Fournisseur: "/>
+                            <Run Text="{Binding Supplier}"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- Stock actuel -->
+                    <StackPanel Grid.Column="2" 
+                              VerticalAlignment="Center" 
+                              HorizontalAlignment="Right"
+                              Margin="12,0">
+                        <TextBlock Text="{Binding Quantity, StringFormat='Stock: {0}'}" 
+                                 FontSize="12" 
+                                 FontWeight="Medium"
+                                 Foreground="{StaticResource AccentBrush}"
+                                 HorizontalAlignment="Right"/>
+                        <TextBlock Text="{Binding Threshold, StringFormat='Seuil: {0}'}" 
+                                 FontSize="11" 
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 HorizontalAlignment="Right"/>
+                    </StackPanel>
+
+                    <!-- Quantité suggérée -->
+                    <TextBlock Grid.Column="3" 
+                             VerticalAlignment="Center"
+                             HorizontalAlignment="Right"
+                             Margin="12,0,0,0">
+                        <Run Text="À commander: " FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <Run Text="{Binding SuggestedOrderQuantity}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                    </TextBlock>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource AlertContainerStyle}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- En-tête de la section d'alerte -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                <TextBlock Text="🚨" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Alertes de réapprovisionnement" 
+                             FontSize="18" 
+                             FontWeight="SemiBold"
+                             Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock FontSize="13" 
+                             Foreground="{StaticResource TextSecondaryBrush}">
+                        <Run Text="{Binding LowStockProducts.Count, FallbackValue=0}"/>
+                        <Run Text="produit(s) nécessite(nt) un réapprovisionnement"/>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Liste des produits en alerte ou message si aucun -->
+            <ScrollViewer Grid.Row="1" 
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
+                        MaxHeight="200">
+                <Grid>
+                    <!-- Message quand aucun produit en alerte -->
+                    <Border Background="{StaticResource PrimaryBackgroundBrush}"
+                          CornerRadius="12"
+                          Padding="20"
+                          HorizontalAlignment="Center"
+                          Visibility="{Binding LowStockProducts.Count, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="✅" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock Text="Aucun produit nécessite de réapprovisionnement" 
+                                     FontSize="14"
+                                     FontWeight="Medium"
+                                     Foreground="{StaticResource TextSecondaryBrush}"
+                                     HorizontalAlignment="Center"/>
+                            <TextBlock Text="Tous vos stocks sont au-dessus des seuils définis" 
+                                     FontSize="12"
+                                     Foreground="{StaticResource TextSecondaryBrush}"
+                                     HorizontalAlignment="Center"
+                                     Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Liste des produits en alerte -->
+                    <ItemsControl ItemsSource="{Binding LowStockProducts}"
+                                ItemTemplate="{StaticResource AlertProductTemplate}"
+                                Visibility="{Binding LowStockProducts.Count, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=1}"/>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Bouton d'action -->
+            <StackPanel Grid.Row="2" 
+                      Orientation="Horizontal" 
+                      HorizontalAlignment="Right" 
+                      Margin="0,16,0,0">
+                <StackPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Height" Value="36"/>
+                        <Setter Property="MinWidth" Value="100"/>
+                        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Background" Value="{StaticResource AccentColorBrush}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="18"
+                                            Padding="16,8">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="{StaticResource AccentColor}" 
+                                                             BlurRadius="6" 
+                                                             ShadowDepth="2" 
+                                                             Opacity="0.3"/>
+                                        </Border.Effect>
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                         VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource InterfaceElementsBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </StackPanel.Resources>
+                <Button Content="📦 Créer commande fournisseur"
+                        Command="{Binding CreateSupplierOrderCommand}"
+                        Margin="0,0,12,0"/>
+                <Button Content="🔄 Actualiser"
+                        Command="{Binding RefreshDataCommand}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

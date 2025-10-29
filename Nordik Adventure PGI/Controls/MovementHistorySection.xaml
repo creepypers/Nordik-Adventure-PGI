@@ -1,0 +1,348 @@
+<UserControl x:Class="Nordik_Adventure_PGI.Controls.MovementHistorySection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Nordik_Adventure_PGI.Controls"
+             xmlns:models="clr-namespace:Nordik_Adventure_PGI.Models"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="800">
+    
+    <UserControl.Resources>
+        <!-- Style pour le conteneur blob de l'historique -->
+        <Style x:Key="HistoryContainerStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BlobRadialGradientBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InterfaceElementsBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="25"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect" Value="{StaticResource BlobCardShadowEffect}"/>
+        </Style>
+
+        <!-- Style pour chaque élément de mouvement -->
+        <Style x:Key="MovementItemStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PrimaryBackgroundBrush}"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Margin" Value="0,6"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InterfaceElementsBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                    BlurRadius="8" 
+                                    ShadowDepth="2" 
+                                    Opacity="0.2"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+        <!-- Template pour chaque mouvement -->
+        <DataTemplate x:Key="MovementItemTemplate" DataType="{x:Type models:StockMovement}">
+            <Border Style="{StaticResource MovementItemStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Icône du type de mouvement -->
+                    <Border Grid.Column="0"
+                            Width="40"
+                            Height="40"
+                            CornerRadius="20"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#4CAF50" Offset="0"/>
+                                            <GradientStop Color="#66BB6A" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Type}" Value="{x:Static models:MovementType.OUT}">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#FF5722" Offset="0"/>
+                                                    <GradientStop Color="#FF7043" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock HorizontalAlignment="Center" 
+                                 VerticalAlignment="Center" 
+                                 FontSize="18" 
+                                 FontWeight="Bold"
+                                 Foreground="White">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="📦"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Type}" Value="{x:Static models:MovementType.IN}">
+                                            <Setter Property="Text" Value="📥"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Type}" Value="{x:Static models:MovementType.OUT}">
+                                            <Setter Property="Text" Value="📤"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+
+                    <!-- Ligne de connexion (timeline) -->
+                    <Rectangle Grid.Column="1" 
+                             Width="2" 
+                             Fill="{StaticResource InterfaceElementsBrush}" 
+                             HorizontalAlignment="Center"
+                             Margin="0,20,0,0"/>
+
+                    <!-- Informations du mouvement -->
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <!-- Nom du produit et type -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding ProductName}" 
+                                     FontWeight="SemiBold" 
+                                     FontSize="14"
+                                     Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Margin="8,0,0,0" 
+                                     FontSize="12" 
+                                     FontWeight="Medium"
+                                     VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="ENTRÉE"/>
+                                        <Setter Property="Foreground" Value="#4CAF50"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Type}" Value="{x:Static models:MovementType.OUT}">
+                                                <Setter Property="Text" Value="SORTIE"/>
+                                                <Setter Property="Foreground" Value="#FF5722"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+
+                        <!-- SKU et référence -->
+                        <TextBlock FontSize="12" 
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 Margin="0,0,0,2">
+                            <Run Text="SKU: "/>
+                            <Run Text="{Binding ProductSKU}"/>
+                            <Run Text=" | Réf: "/>
+                            <Run Text="{Binding Reference}"/>
+                        </TextBlock>
+
+                        <!-- Description si disponible -->
+                        <TextBlock Text="{Binding Description}" 
+                                 FontSize="11" 
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 FontStyle="Italic"
+                                 Visibility="{Binding Description, Converter={StaticResource StringToVisibilityConverter}}"/>
+                    </StackPanel>
+
+                    <!-- Quantité -->
+                    <StackPanel Grid.Column="3" 
+                              VerticalAlignment="Center" 
+                              HorizontalAlignment="Right"
+                              Margin="16,0">
+                        <TextBlock HorizontalAlignment="Right" 
+                                 FontSize="16" 
+                                 FontWeight="Bold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#4CAF50"/>
+                                    <Setter Property="Text" Value="{Binding Quantity, StringFormat='+{0}'}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Type}" Value="{x:Static models:MovementType.OUT}">
+                                            <Setter Property="Foreground" Value="#FF5722"/>
+                                            <Setter Property="Text" Value="{Binding Quantity, StringFormat='-{0}'}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock Text="unités" 
+                                 FontSize="10" 
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 HorizontalAlignment="Right"/>
+                    </StackPanel>
+
+                    <!-- Date et heure -->
+                    <StackPanel Grid.Column="4" 
+                              VerticalAlignment="Center" 
+                              HorizontalAlignment="Right"
+                              MinWidth="80">
+                        <TextBlock Text="{Binding Date, StringFormat='{}{0:dd/MM/yyyy}'}" 
+                                 FontSize="12" 
+                                 FontWeight="Medium"
+                                 Foreground="{StaticResource TextPrimaryBrush}"
+                                 HorizontalAlignment="Right"/>
+                        <TextBlock Text="{Binding Date, StringFormat='{}{0:HH:mm}'}" 
+                                 FontSize="11" 
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <!-- Style pour le ScrollViewer personnalisé -->
+        <Style x:Key="CustomScrollViewerStyle" TargetType="ScrollViewer">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollViewer">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <ScrollContentPresenter Grid.Column="0"/>
+                            
+                            <ScrollBar Grid.Column="1" 
+                                     Name="PART_VerticalScrollBar"
+                                     Orientation="Vertical"
+                                     Value="{TemplateBinding VerticalOffset}"
+                                     Maximum="{TemplateBinding ScrollableHeight}"
+                                     ViewportSize="{TemplateBinding ViewportHeight}"
+                                     Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                     Width="8"
+                                     Background="{StaticResource SecondaryBackgroundBrush}"
+                                     Margin="4,0,0,0"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource HistoryContainerStyle}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- En-tête de la section -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                <TextBlock Text="📊" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Historique des mouvements" 
+                             FontSize="18" 
+                             FontWeight="SemiBold"
+                             Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock Text="Dernières activités de stock" 
+                             FontSize="13" 
+                             Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Liste des mouvements avec timeline -->
+            <ScrollViewer Grid.Row="1" 
+                        Style="{StaticResource CustomScrollViewerStyle}"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
+                        MaxHeight="300">
+                <Grid>
+                    <!-- Message si aucun mouvement -->
+                    <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                          CornerRadius="15"
+                          Padding="20"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Visibility="{Binding RecentMovements.Count, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="📋" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                            <TextBlock Text="Aucun mouvement récent" 
+                                     FontSize="14"
+                                     FontWeight="Medium"
+                                     Foreground="{StaticResource TextSecondaryBrush}"
+                                     HorizontalAlignment="Center"/>
+                            <TextBlock Text="Les mouvements de stock apparaîtront ici" 
+                                     FontSize="12"
+                                     Foreground="{StaticResource TextSecondaryBrush}"
+                                     HorizontalAlignment="Center"
+                                     Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Liste des mouvements -->
+                    <ItemsControl ItemsSource="{Binding RecentMovements}"
+                                ItemTemplate="{StaticResource MovementItemTemplate}"
+                                Visibility="{Binding RecentMovements.Count, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=1}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Pied de section avec actions -->
+            <StackPanel Grid.Row="2" 
+                      Orientation="Horizontal" 
+                      HorizontalAlignment="Right" 
+                      Margin="0,16,0,0">
+                <StackPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Height" Value="36"/>
+                        <Setter Property="MinWidth" Value="100"/>
+                        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Background" Value="{StaticResource AccentColorBrush}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            CornerRadius="18"
+                                            Padding="16,8">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="{StaticResource AccentColor}" 
+                                                             BlurRadius="6" 
+                                                             ShadowDepth="2" 
+                                                             Opacity="0.3"/>
+                                        </Border.Effect>
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                         VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource InterfaceElementsBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </StackPanel.Resources>
+                <Button Content="📜 Voir tout l'historique"
+                        Margin="0,0,12,0"/>
+                <Button Content="💾 Exporter"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
