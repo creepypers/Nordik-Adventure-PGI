@@ -3,40 +3,72 @@
   "WorkspaceRootPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\financialdashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\financialdashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\restockwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\restockwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\stockdashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\stockdashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\stockdashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\stockdashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\viewmodels\\financialdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\viewmodels\\financialdashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\headersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\headersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\linechartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\linechartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\blobcard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\blobcard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\addeditproductwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\addeditproductwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\resources\\nordikadventurestheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\resources\\nordikadventurestheme.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\sidenavigationpanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\sidenavigationpanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\addsupplierwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\addsupplierwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\actionbuttonspanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\actionbuttonspanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\pages\\movementspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\pages\\movementspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\footersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\footersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\pages\\productspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\pages\\productspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\pages\\restockingpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\pages\\restockingpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\pages\\supplierspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\pages\\supplierspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\alertsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\alertsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\barchartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\barchartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\alertsection.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\alertsection.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\movementhistorysection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -47,6 +79,10 @@
       "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\producttablesection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\sidenavigationpanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\sidenavigationpanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\stockchartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\stockchartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
@@ -55,27 +91,35 @@
       "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\summarycardssection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\actionbuttonspanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\actionbuttonspanel.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\alertsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\alertsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\footersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\footersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\barchartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\barchartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\headersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\headersection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\linechartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\linechartsection.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\pages\\reportspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\pages\\reportspage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\views\\stockdashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\views\\stockdashboardview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\controls\\blobcard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\controls\\blobcard.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Administrateur\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik adventure pgi\\nordik adventure pgi\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -101,30 +145,43 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "LineChartSection.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
+              "DocumentIndex": 1,
+              "Title": "FinancialDashboardView.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\FinancialDashboardView.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\FinancialDashboardView.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\FinancialDashboardView.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\FinancialDashboardView.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:22:19.454Z"
+              "WhenOpened": "2025-10-29T23:02:41.994Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "HeaderSection.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
+              "Title": "RestockWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\RestockWindow.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\RestockWindow.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\RestockWindow.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\RestockWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:15:05.83Z",
+              "WhenOpened": "2025-10-29T20:31:47.388Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\MainWindow.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:00:48.688Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "StockDashboardView.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\StockDashboardView.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\StockDashboardView.xaml",
@@ -136,31 +193,41 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "StockDashboardView.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
-              "RelativeToolTip": "Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBAAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "FinancialDashboardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\ViewModels\\FinancialDashboardViewModel.cs",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\ViewModels\\FinancialDashboardViewModel.cs",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\ViewModels\\FinancialDashboardViewModel.cs",
+              "RelativeToolTip": "Nordik Adventure PGI\\ViewModels\\FinancialDashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T17:49:18.07Z"
+              "WhenOpened": "2025-10-29T23:02:58.698Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "BlobCard.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BlobCard.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\BlobCard.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BlobCard.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\BlobCard.xaml",
+              "DocumentIndex": 7,
+              "Title": "AddSupplierWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\AddSupplierWindow.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\AddSupplierWindow.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\AddSupplierWindow.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\AddSupplierWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:22:26.503Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T21:50:01.744Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
+              "Title": "AddEditProductWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\AddEditProductWindow.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\AddEditProductWindow.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\AddEditProductWindow.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\AddEditProductWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T20:31:52.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "NordikAdventuresTheme.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Resources\\NordikAdventuresTheme.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Resources\\NordikAdventuresTheme.xaml",
@@ -172,31 +239,40 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "SideNavigationPanel.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
+              "DocumentIndex": 10,
+              "Title": "RestockingPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\RestockingPage.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\RestockingPage.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\RestockingPage.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\Pages\\RestockingPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:15:04.022Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T20:32:09.312Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 21,
+              "Title": "SummaryCardsSection.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:14:59.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
               "Title": "ActionButtonsPanel.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\ActionButtonsPanel.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\ActionButtonsPanel.xaml",
               "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\ActionButtonsPanel.xaml",
               "RelativeToolTip": "Nordik Adventure PGI\\Controls\\ActionButtonsPanel.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:14:44.898Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T18:14:44.898Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 23,
               "Title": "FooterSection.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\FooterSection.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\FooterSection.xaml",
@@ -208,31 +284,77 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 24,
+              "Title": "HeaderSection.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\HeaderSection.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:15:05.83Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "LineChartSection.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\LineChartSection.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:22:19.454Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "AlertSection.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\AlertSection.xaml.cs",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\AlertSection.xaml.cs",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\AlertSection.xaml.cs",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\AlertSection.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-29T21:10:04.808Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "SideNavigationPanel.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\SideNavigationPanel.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:15:04.022Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
               "Title": "MovementHistorySection.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\MovementHistorySection.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\MovementHistorySection.xaml",
               "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\MovementHistorySection.xaml",
               "RelativeToolTip": "Nordik Adventure PGI\\Controls\\MovementHistorySection.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:22:15.584Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T18:22:15.584Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 18,
               "Title": "ProductTableSection.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\ProductTableSection.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\ProductTableSection.xaml",
               "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\ProductTableSection.xaml",
               "RelativeToolTip": "Nordik Adventure PGI\\Controls\\ProductTableSection.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:22:08.337Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T18:22:08.337Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 20,
               "Title": "StockChartSection.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\StockChartSection.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\StockChartSection.xaml",
@@ -244,53 +366,29 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "SummaryCardsSection.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\SummaryCardsSection.xaml",
+              "DocumentIndex": 9,
+              "Title": "ProductsPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\ProductsPage.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\ProductsPage.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\ProductsPage.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\Pages\\ProductsPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:14:59.597Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-29T21:46:14.224Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MovementsPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\MovementsPage.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\MovementsPage.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\MovementsPage.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\Pages\\MovementsPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T20:31:57.739Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\MainWindow.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:00:48.688Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "AlertSection.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\AlertSection.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\AlertSection.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\AlertSection.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\AlertSection.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:14:40.695Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "BarChartSection.xaml",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
-              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-10-29T18:14:37.933Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
               "Title": "App.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\App.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\App.xaml",
@@ -302,7 +400,88 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 11,
+              "Title": "SuppliersPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\SuppliersPage.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\SuppliersPage.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\SuppliersPage.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\Pages\\SuppliersPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T20:32:13.757Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AlertSection.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\AlertSection.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\AlertSection.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\AlertSection.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\AlertSection.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:14:40.695Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "BarChartSection.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:14:37.933Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\AssemblyInfo.cs",
+              "RelativeToolTip": "Nordik Adventure PGI\\AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-29T17:50:15.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ReportsPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\ReportsPage.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\ReportsPage.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\Pages\\ReportsPage.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\Pages\\ReportsPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T20:32:00.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "StockDashboardView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
+              "RelativeToolTip": "Nordik Adventure PGI\\Views\\StockDashboardView.xaml.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-29T17:49:18.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "BlobCard.xaml",
+              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BlobCard.xaml",
+              "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\BlobCard.xaml",
+              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Controls\\BlobCard.xaml",
+              "RelativeToolTip": "Nordik Adventure PGI\\Controls\\BlobCard.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-10-29T18:22:26.503Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
               "Title": "ResourcePart.cs",
               "DocumentMoniker": "C:\\Users\\Administrateur\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\b49ace08f4cd26a4f275d628999a0f91ccb8a1892704530d9e6f5bd1284082f1\\ResourcePart.cs",
@@ -312,18 +491,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-29T18:00:00.065Z",
               "EditorCaption": " [Read Only]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "AssemblyInfo.cs",
-              "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\AssemblyInfo.cs",
-              "RelativeDocumentMoniker": "Nordik Adventure PGI\\AssemblyInfo.cs",
-              "ToolTip": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\AssemblyInfo.cs",
-              "RelativeToolTip": "Nordik Adventure PGI\\AssemblyInfo.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T17:50:15.043Z"
             }
           ]
         }

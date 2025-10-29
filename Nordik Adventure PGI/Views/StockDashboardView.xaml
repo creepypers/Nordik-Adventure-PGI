@@ -85,54 +85,75 @@
         <controls:HeaderSection Grid.Row="0" Grid.ColumnSpan="3"/>
 
         <!-- Side Navigation -->
-        <controls:SideNavigationPanel Grid.Row="1" Grid.Column="0"/>
+        <controls:SideNavigationPanel Grid.Row="1" Grid.Column="0" 
+                                      x:Name="SideNavigation"
+                                      NavigationChanged="SideNavigation_NavigationChanged"/>
 
         <!-- Main Content Area -->
-        <ScrollViewer Grid.Row="1" Grid.Column="1" 
-                      Style="{StaticResource MainScrollViewerStyle}" Grid.ColumnSpan="2">
-            <StackPanel>
-                <!-- Summary Cards Section -->
-                <controls:SummaryCardsSection Margin="0,10,0,30" DataContext="{Binding}"/>
-
-                <!-- Product Table Section -->
-                <Border Background="{StaticResource PrimaryBackgroundBrush}" 
-                        BorderBrush="{StaticResource InterfaceElementsBrush}" 
-                        BorderThickness="1" 
-                        Padding="0" 
-                        Margin="0,0,0,30">
-                    <Border.Effect>
-                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
-                                          BlurRadius="15" 
-                                          ShadowDepth="5" 
-                                          Opacity="0.2"/>
-                    </Border.Effect>
-
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <controls:ProductTableSection Grid.Row="0" DataContext="{Binding}"/>
-                        <controls:ActionButtonsPanel Grid.Row="1" DataContext="{Binding}" Margin="20,0,20,20"/>
+        <ContentControl Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                       x:Name="MainContentControl">
+            <ScrollViewer Style="{StaticResource MainScrollViewerStyle}">
+                <StackPanel>
+                    <!-- Summary Cards Section -->
+                    <Grid Margin="0,10,0,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Carte Valeur totale du stock -->
+                        <controls:BlobCard Grid.Column="0"
+                                          Title="Valeur totale du stock" 
+                                          Value="{Binding DashboardSummary.FormattedTotalStockValue, Mode=OneWay}"
+                                          Icon="💰"
+                                          Height="160"
+                                          Margin="0,0,10,0"/>
+                        
+                        <!-- Carte Produits à réapprovisionner -->
+                        <controls:BlobCard Grid.Column="1"
+                                          Title="Produits à réapprovisionner" 
+                                          Value="{Binding DashboardSummary.ProductsToRestock, Mode=OneWay}"
+                                          Icon="⚠️"
+                                          Height="160"
+                                          Margin="10,0,10,0"/>
+                        
+                        <!-- Carte Fournisseurs actifs -->
+                        <controls:BlobCard Grid.Column="2"
+                                          Title="Fournisseurs actifs" 
+                                          Value="{Binding DashboardSummary.ActiveSuppliers, Mode=OneWay}"
+                                          Icon="🏢"
+                                          Height="160"
+                                          Margin="10,0,0,0"/>
                     </Grid>
-                </Border>
 
-                <!-- Alert Section and Chart in responsive layout -->
-                <Grid Margin="0,0,0,30">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <controls:AlertSection Grid.Column="0" DataContext="{Binding}" Margin="0,0,15,0"/>
-                    <controls:StockChartSection Grid.Column="1" DataContext="{Binding}" Margin="15,0,0,0"/>
-                </Grid>
-
-                <!-- Movement History Section -->
-                <controls:MovementHistorySection DataContext="{Binding}" Margin="0,0,0,30"/>
-            </StackPanel>
-        </ScrollViewer>
+                    <!-- Charts Section -->
+                    <Grid Margin="0,0,0,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Graphique circulaire -->
+                        <controls:StockChartSection Grid.Column="0" 
+                                                   CategoryStockData="{Binding CategoryStockData, Mode=OneWay}"
+                                                   Height="450"
+                                                   Margin="0,0,15,0"/>
+                        
+                        <!-- Graphique linéaire -->
+                        <controls:LineChartSection Grid.Column="1" 
+                                                  TrendData="{Binding TrendData, Mode=OneWay}"
+                                                  Height="450"
+                                                  Margin="15,0,0,0"/>
+                    </Grid>
+                    
+                    <!-- Graphique en barres -->
+                    <controls:BarChartSection CategoryStockData="{Binding CategoryStockData, Mode=OneWay}"
+                                             Height="400"
+                                             Margin="0,0,0,30"/>
+                </StackPanel>
+            </ScrollViewer>
+        </ContentControl>
 
         <!-- Footer Section -->
         <controls:FooterSection Grid.Row="1" Grid.ColumnSpan="3" Margin="10,696,-10,0"/>

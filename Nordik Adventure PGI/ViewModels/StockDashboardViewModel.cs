@@ -1,6 +1,10 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -125,6 +129,21 @@ public class StockDashboardViewModel : INotifyPropertyChanged
     public bool HasSelectedProduct => SelectedProduct != null;
 
     /// <summary>
+    /// Nombre de catégories distinctes
+    /// </summary>
+    public int CategoryCount => Products.Select(p => p.Category).Distinct().Count();
+
+    /// <summary>
+    /// Nombre de produits actifs
+    /// </summary>
+    public int ActiveProductsCount => Products.Count(p => p.Status == ProductStatus.Active);
+
+    /// <summary>
+    /// Nombre de produits à réapprovisionner
+    /// </summary>
+    public int ProductsToRestock => Products.Count(p => p.IsLowStock);
+
+    /// <summary>
     /// Données des catégories de stock pour le graphique
     /// </summary>
     public ObservableCollection<CategoryStockViewModel> CategoryStockData
@@ -182,31 +201,28 @@ public class StockDashboardViewModel : INotifyPropertyChanged
 
     private void AddProduct()
     {
-        // TODO: Ouvrir une fenêtre de dialogue pour ajouter un produit
-        // Pour l'instant, ajouter un produit de démonstration
-        var newProduct = new Product
+        var dialog = new Views.AddEditProductWindow();
+        if (dialog.ShowDialog() == true)
         {
-            SKU = $"SKU{Products.Count + 1:000}",
-            Name = "Nouveau produit",
-            Category = "Général",
-            Quantity = 0,
-            Threshold = 10,
-            Supplier = "Fournisseur par défaut",
-            SalePrice = 0,
-            CostPrice = 0,
-            Status = ProductStatus.Active
-        };
-
-        Products.Add(newProduct);
-        UpdateDashboardSummary();
+            Products.Add(dialog.Product);
+            UpdateDashboardSummary();
+        }
     }
 
     private void EditProduct()
     {
         if (SelectedProduct == null) return;
 
-        // TODO: Ouvrir une fenêtre de dialogue pour modifier le produit sélectionné
-        // Pour l'instant, juste notifier que l'action est disponible
+        var dialog = new Views.AddEditProductWindow(SelectedProduct);
+        if (dialog.ShowDialog() == true)
+        {
+            var index = Products.IndexOf(SelectedProduct);
+            if (index >= 0)
+            {
+                Products[index] = dialog.Product;
+                UpdateDashboardSummary();
+            }
+        }
     }
 
     private bool CanEditProduct()
@@ -231,25 +247,40 @@ public class StockDashboardViewModel : INotifyPropertyChanged
     private void CreateSupplierOrder()
     {
         var lowStockProducts = LowStockProducts.ToList();
-        if (!lowStockProducts.Any()) return;
-
-        // TODO: Ouvrir une fenêtre pour créer une commande fournisseur
-        // Pour l'instant, juste simuler la création d'une commande
-        foreach (var product in lowStockProducts)
+        if (!lowStockProducts.Any())
         {
-            var movement = new StockMovement
+            Application.Current.Dispatcher.Invoke(() =>
             {
-                Date = DateTime.Now,
-                ProductSKU = product.SKU,
-                ProductName = product.Name,
-                Quantity = product.Threshold * 2, // Commander le double du seuil
-                Type = MovementType.IN,
-                Reference = $"CMD{DateTime.Now:yyyyMMddHHmmss}",
-                Description = "Commande automatique de réapprovisionnement"
-            };
-
-            StockMovements.Add(movement);
+                MessageBox.Show("Aucun produit ne nécessite de réapprovisionnement.", 
+                    "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+            });
+            return;
         }
+
+        Application.Current.Dispatcher.Invoke(() =>
+        {
+            var dialog = new Views.RestockWindow(lowStockProducts);
+            if (dialog.ShowDialog() == true)
+            {
+                foreach (var restockProduct in dialog.Products.Where(p => p.IsSelected && p.OrderQuantity > 0))
+                {
+                    var movement = new StockMovement
+                    {
+                        Date = DateTime.Now,
+                        ProductSKU = restockProduct.SKU,
+                        ProductName = restockProduct.Name,
+                        Quantity = restockProduct.OrderQuantity,
+                        Type = MovementType.IN,
+                        Reference = $"CMD{DateTime.Now:yyyyMMddHHmmss}",
+                        Description = "Commande de réapprovisionnement"
+                    };
+
+                    StockMovements.Add(movement);
+                }
+                
+                UpdateDashboardSummary();
+            }
+        });
     }
 
     private bool CanCreateSupplierOrder()
@@ -293,6 +324,12 @@ public class StockDashboardViewModel : INotifyPropertyChanged
         DashboardSummary.TotalStockValue = Products.Sum(p => p.TotalStockValue);
         DashboardSummary.ProductsToRestock = Products.Count(p => p.IsLowStock);
         DashboardSummary.ActiveSuppliers = Products.Select(p => p.Supplier).Distinct().Count();
+
+        // Notifier les changements des propriétés calculées
+        OnPropertyChanged(nameof(CategoryCount));
+        OnPropertyChanged(nameof(ActiveProductsCount));
+        OnPropertyChanged(nameof(ProductsToRestock));
+        OnPropertyChanged(nameof(LowStockProducts));
 
         // Mettre à jour la répartition par catégorie
         var categoryGroups = Products

@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
-             d:DesignHeight="140" d:DesignWidth="280">
+             d:DesignHeight="160" d:DesignWidth="300">
     
     <UserControl.Resources>
         <ResourceDictionary>
@@ -63,7 +63,7 @@
     
     <Grid>
         <Grid.RenderTransform>
-            <ScaleTransform x:Name="CardTransform" ScaleX="1" ScaleY="1" CenterX="140" CenterY="70"/>
+            <ScaleTransform x:Name="CardTransform" ScaleX="1" ScaleY="1" CenterX="150" CenterY="80"/>
         </Grid.RenderTransform>
         
         <!-- Forme blob avec Border et coins arrondis asymétriques -->
@@ -81,7 +81,7 @@
             </Border.Effect>
             
             <!-- Contenu de la carte avec clipping -->
-            <Grid Margin="20,16">
+            <Grid Margin="18,14">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
@@ -122,15 +122,15 @@
                 <TextBlock Grid.Row="2" 
                           Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Title}"
                           FontFamily="{StaticResource NordikFontFamily}"
-                          FontSize="13"
+                          FontSize="12"
                           FontWeight="Medium"
                           Foreground="{StaticResource TextSecondaryBrush}"
                           HorizontalAlignment="Center"
                           VerticalAlignment="Center"
                           TextAlignment="Center"
                           TextWrapping="Wrap"
-                          TextTrimming="CharacterEllipsis"
-                          MaxHeight="32"
+                          LineHeight="16"
+                          MaxHeight="48"
                           Margin="0,4,0,0"/>
             </Grid>
         </Border>

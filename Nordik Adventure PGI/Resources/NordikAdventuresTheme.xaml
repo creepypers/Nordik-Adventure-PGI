@@ -49,66 +49,172 @@
     <!-- Font Family -->
     <FontFamily x:Key="NordikFontFamily">Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif</FontFamily>
 
+    <!-- Nordik Button Style -->
+    <Style x:Key="NordikButtonStyle" TargetType="Button">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="MinWidth" Value="120"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Background" Value="{StaticResource AccentColorBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="20"
+                            Padding="20,8">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource AccentColor}" 
+                                             BlurRadius="8" 
+                                             ShadowDepth="2" 
+                                             Opacity="0.3"/>
+                        </Border.Effect>
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                         VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource InterfaceElementsBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Nordik Secondary Button Style -->
+    <Style x:Key="NordikSecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource NordikButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource InterfaceElementsBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- Nordik Label Style -->
+    <Style x:Key="NordikLabelStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- Nordik TextBox Style -->
+    <Style x:Key="NordikTextBoxStyle" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="#4A4A4A"/>
+        <Setter Property="CaretBrush" Value="#4A4A4A"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource InterfaceElementsBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="Height" Value="35"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="PART_ContentHost" 
+                                     Margin="0"
+                                     Padding="{TemplateBinding Padding}"
+                                     Focusable="False"
+                                     HorizontalScrollBarVisibility="Hidden"
+                                     VerticalScrollBarVisibility="Hidden"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentColorBrush}"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.6"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentColorBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Nordik ComboBox Style -->
+    <Style x:Key="NordikComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource InterfaceElementsBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10"/>
+        <Setter Property="Height" Value="35"/>
+    </Style>
+
+    <!-- Nordik Dialog Window Style -->
+    <Style x:Key="NordikDialogStyle" TargetType="Window">
+        <Setter Property="Background" Value="{StaticResource PrimaryBackgroundBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
+    </Style>
+
     <!-- Typography Styles -->
     <Style x:Key="NordikHeading1Style" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
         <Setter Property="FontSize" Value="32"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-        <Setter Property="LineHeight" Value="40"/>
     </Style>
 
     <Style x:Key="NordikHeading2Style" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
         <Setter Property="FontSize" Value="24"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-        <Setter Property="LineHeight" Value="32"/>
     </Style>
 
     <Style x:Key="NordikHeading3Style" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
         <Setter Property="FontSize" Value="18"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-        <Setter Property="LineHeight" Value="24"/>
     </Style>
 
     <Style x:Key="NordikBodyTextStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-        <Setter Property="LineHeight" Value="20"/>
     </Style>
 
     <Style x:Key="NordikBodyTextSecondaryStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
-        <Setter Property="LineHeight" Value="20"/>
     </Style>
 
     <Style x:Key="NordikCaptionStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
-        <Setter Property="LineHeight" Value="16"/>
-    </Style>
-
-    <Style x:Key="NordikLabelStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
-        <Setter Property="FontSize" Value="16"/>
-        <Setter Property="FontWeight" Value="Medium"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-        <Setter Property="LineHeight" Value="22"/>
     </Style>
 
     <!-- Button Typography Styles -->
     <Style x:Key="NordikButtonTextStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI, Arial, sans-serif"/>
+        <Setter Property="FontFamily" Value="{StaticResource NordikFontFamily}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Medium"/>
         <Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>

@@ -95,7 +95,7 @@
                              HorizontalAlignment="Right"
                              Margin="12,0,0,0">
                         <Run Text="À commander: " FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
-                        <Run Text="{Binding SuggestedOrderQuantity}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                        <Run Text="{Binding SuggestedOrderQuantity, Mode=OneWay}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
                     </TextBlock>
                 </Grid>
             </Border>
@@ -120,7 +120,7 @@
                              Foreground="{StaticResource TextPrimaryBrush}"/>
                     <TextBlock FontSize="13" 
                              Foreground="{StaticResource TextSecondaryBrush}">
-                        <Run Text="{Binding LowStockProducts.Count, FallbackValue=0}"/>
+                        <Run Text="{Binding ProductsToRestock, Mode=OneWay, FallbackValue=0}"/>
                         <Run Text="produit(s) nécessite(nt) un réapprovisionnement"/>
                     </TextBlock>
                 </StackPanel>
@@ -133,30 +133,26 @@
                         MaxHeight="200">
                 <Grid>
                     <!-- Message quand aucun produit en alerte -->
-                    <Border Background="{StaticResource PrimaryBackgroundBrush}"
-                          CornerRadius="12"
-                          Padding="20"
-                          HorizontalAlignment="Center"
-                          Visibility="{Binding LowStockProducts.Count, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=0}">
-                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="✅" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                            <TextBlock Text="Aucun produit nécessite de réapprovisionnement" 
-                                     FontSize="14"
-                                     FontWeight="Medium"
-                                     Foreground="{StaticResource TextSecondaryBrush}"
-                                     HorizontalAlignment="Center"/>
-                            <TextBlock Text="Tous vos stocks sont au-dessus des seuils définis" 
-                                     FontSize="12"
-                                     Foreground="{StaticResource TextSecondaryBrush}"
-                                     HorizontalAlignment="Center"
-                                     Margin="0,4,0,0"/>
-                        </StackPanel>
-                    </Border>
+                    <StackPanel HorizontalAlignment="Center" 
+                               VerticalAlignment="Center"
+                               Visibility="{Binding ProductsToRestock, Mode=OneWay, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Text="✅" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="Aucun produit nécessite de réapprovisionnement" 
+                                 FontSize="14"
+                                 FontWeight="Medium"
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 HorizontalAlignment="Center"/>
+                        <TextBlock Text="Tous vos stocks sont au-dessus des seuils définis" 
+                                 FontSize="12"
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 HorizontalAlignment="Center"
+                                 Margin="0,4,0,0"/>
+                    </StackPanel>
 
                     <!-- Liste des produits en alerte -->
-                    <ItemsControl ItemsSource="{Binding LowStockProducts}"
+                    <ItemsControl ItemsSource="{Binding LowStockProducts, Mode=OneWay}"
                                 ItemTemplate="{StaticResource AlertProductTemplate}"
-                                Visibility="{Binding LowStockProducts.Count, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=1}"/>
+                                Visibility="{Binding ProductsToRestock, Mode=OneWay, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=1}"/>
                 </Grid>
             </ScrollViewer>
 

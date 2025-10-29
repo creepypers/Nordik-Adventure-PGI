@@ -79,19 +79,82 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             
-            <!-- Titre de la section -->
-            <TextBlock Grid.Row="0" 
-                       Text="Gestion des produits" 
-                       FontFamily="{StaticResource NordikFontFamily}"
-                       FontSize="20" 
-                       FontWeight="SemiBold"
-                       Foreground="{StaticResource TextPrimaryBrush}"
-                       Margin="0,0,0,15"/>
+            <!-- Barre de titre, boutons d'action et recherche sur la même ligne -->
+            <Grid Grid.Row="0" Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0"
+                          Text="Gestion des produits" 
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="20" 
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          VerticalAlignment="Center"/>
+                
+                <!-- Boutons d'action -->
+                <Button Grid.Column="2"
+                       x:Name="AddProductButton"
+                       Content="➕ Ajouter"
+                       Style="{StaticResource NordikButtonStyle}"
+                       Command="{Binding AddProductCommand}"
+                       Height="40"
+                       MinWidth="130"/>
+                
+                <Button Grid.Column="3"
+                       x:Name="EditProductButton"
+                       Content="✏️ Modifier"
+                       Style="{StaticResource NordikSecondaryButtonStyle}"
+                       Command="{Binding EditProductCommand}"
+                       IsEnabled="{Binding HasSelectedProduct}"
+                       Height="40"
+                       MinWidth="120"/>
+                
+                <Button Grid.Column="4"
+                       x:Name="DeleteProductButton"
+                       Content="🗑️ Supprimer"
+                       Style="{StaticResource NordikSecondaryButtonStyle}"
+                       Command="{Binding DeleteProductCommand}"
+                       IsEnabled="{Binding HasSelectedProduct}"
+                       Height="40"
+                       MinWidth="130"/>
+                
+                <!-- Barre de recherche -->
+                <Grid Grid.Column="6" Width="350">
+                    <TextBox x:Name="SearchTextBox"
+                            Style="{StaticResource NordikTextBoxStyle}"
+                            Height="40"/>
+                    <TextBlock Text="🔍 Rechercher un produit..."
+                              FontFamily="{StaticResource NordikFontFamily}"
+                              FontSize="14"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              IsHitTestVisible="False"
+                              Margin="12,0,0,0"
+                              VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchTextBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Grid>
             
-            <!-- DataGrid des produits -->
+            <!-- DataGrid des produits avec plus d'espace -->
             <DataGrid Grid.Row="1"
                       x:Name="ProductsDataGrid"
                       ItemsSource="{Binding Products}"
@@ -198,9 +261,6 @@
                     </DataGridTemplateColumn>
                 </DataGrid.Columns>
             </DataGrid>
-            
-            <!-- Panel des boutons d'action -->
-            <local:ActionButtonsPanel Grid.Row="2" DataContext="{Binding}"/>
         </Grid>
     </Border>
 </UserControl>
