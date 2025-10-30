@@ -25,6 +25,24 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 _viewModel = viewModel;
                 DataContext = _viewModel;
             }
+            
+            // Gérer la sélection
+            InvoicesDataGrid.SelectionChanged += InvoicesDataGrid_SelectionChanged;
+        }
+
+        private void InvoicesDataGrid_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            var hasSelection = InvoicesDataGrid.SelectedItem != null;
+            ViewSelectedButton.IsEnabled = hasSelection;
+            
+            if (InvoicesDataGrid.SelectedItem is Invoice invoice)
+            {
+                SelectionInfo.Text = $"Facture sélectionnée: {invoice.InvoiceNumber} - {invoice.CustomerName}";
+            }
+            else
+            {
+                SelectionInfo.Text = "Sélectionnez une facture pour voir les détails";
+            }
         }
 
         private void AddInvoice_Click(object sender, RoutedEventArgs e)
@@ -35,9 +53,9 @@ namespace Nordik_Adventure_PGI.Views.Pages
                           MessageBoxImage.Information);
         }
 
-        private void ViewInvoice_Click(object sender, RoutedEventArgs e)
+        private void ViewSelected_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button button && button.Tag is Invoice invoice)
+            if (InvoicesDataGrid.SelectedItem is Invoice invoice)
             {
                 MessageBox.Show($"Détails de la facture:\n\n" +
                               $"N°: {invoice.InvoiceNumber}\n" +

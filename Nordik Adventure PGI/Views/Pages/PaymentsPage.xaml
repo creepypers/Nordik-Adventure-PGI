@@ -83,7 +83,7 @@
                 </Grid>
                 
                 <!-- Barre de recherche et filtres -->
-                <Grid Margin="0,0,0,20">
+                <Grid Margin="0,0,0,15">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
@@ -145,6 +145,32 @@
                         <ComboBoxItem Content="Espèces"/>
                         <ComboBoxItem Content="Chèque"/>
                     </ComboBox>
+                </Grid>
+                
+                <!-- Barre d'actions -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button x:Name="ViewSelectedButton"
+                           Content="👁️ Voir les détails"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Padding="12,8"
+                           FontSize="13"
+                           IsEnabled="False"
+                           Click="ViewSelected_Click"/>
+                    
+                    <TextBlock Grid.Column="1"
+                              x:Name="SelectionInfo"
+                              Text="Sélectionnez un paiement pour voir les détails"
+                              FontFamily="{StaticResource NordikFontFamily}"
+                              FontSize="12"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Right"
+                              FontStyle="Italic"/>
                 </Grid>
                 
                 <!-- Tableau des paiements -->
@@ -266,18 +292,6 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             
-                            <DataGridTemplateColumn Header="Actions" Width="100">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button Content="👁️ Voir"
-                                               Style="{StaticResource NordikButtonStyle}"
-                                               Padding="8,4"
-                                               FontSize="11"
-                                               Click="ViewPayment_Click"
-                                               Tag="{Binding}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Border>

@@ -25,6 +25,24 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 _viewModel = viewModel;
                 DataContext = _viewModel;
             }
+            
+            // Gérer la sélection
+            PaymentsDataGrid.SelectionChanged += PaymentsDataGrid_SelectionChanged;
+        }
+
+        private void PaymentsDataGrid_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            var hasSelection = PaymentsDataGrid.SelectedItem != null;
+            ViewSelectedButton.IsEnabled = hasSelection;
+            
+            if (PaymentsDataGrid.SelectedItem is Payment payment)
+            {
+                SelectionInfo.Text = $"Paiement sélectionné: {payment.PaymentId} - {payment.CustomerName}";
+            }
+            else
+            {
+                SelectionInfo.Text = "Sélectionnez un paiement pour voir les détails";
+            }
         }
 
         private void AddPayment_Click(object sender, RoutedEventArgs e)
@@ -35,9 +53,9 @@ namespace Nordik_Adventure_PGI.Views.Pages
                           MessageBoxImage.Information);
         }
 
-        private void ViewPayment_Click(object sender, RoutedEventArgs e)
+        private void ViewSelected_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button button && button.Tag is Payment payment)
+            if (PaymentsDataGrid.SelectedItem is Payment payment)
             {
                 MessageBox.Show($"Détails du paiement:\n\n" +
                               $"N°: {payment.PaymentId}\n" +

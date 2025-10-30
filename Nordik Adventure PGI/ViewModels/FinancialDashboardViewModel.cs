@@ -79,6 +79,11 @@ namespace Nordik_Adventure_PGI.ViewModels
         public int PendingPaymentsCount => Payments.Count(p => p.Status == "En attente");
         public string TotalPaymentsAmount => $"{Payments.Sum(p => p.Amount):C}";
 
+        // Propriétés pour la page Achats
+        public int PendingOrdersCount => PurchaseOrders.Count(po => po.Status == "En attente");
+        public int ConfirmedOrdersCount => PurchaseOrders.Count(po => po.Status == "Confirmée" || po.Status == "Reçu");
+        public string TotalOrdersAmount => $"{PurchaseOrders.Sum(po => po.Total):C}";
+
         private void LoadTestData()
         {
             // Ventes de test
