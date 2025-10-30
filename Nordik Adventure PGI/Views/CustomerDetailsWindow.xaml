@@ -1,0 +1,303 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.CustomerDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:Nordik_Adventure_PGI.Controls"
+        mc:Ignorable="d"
+        Title="Détails du Client" Height="800" Width="1100"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1" Opacity="0.95">
+            <GradientStop Color="{StaticResource PrimaryBackgroundColor}" Offset="0"/>
+            <GradientStop Color="{StaticResource SecondaryBackgroundColor}" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}" 
+                BorderBrush="{StaticResource InterfaceElementsBrush}" 
+                BorderThickness="0,0,0,1" 
+                Padding="30,20">
+            <Grid>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="👤" FontSize="32" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" 
+                                   FontFamily="{StaticResource NordikFontFamily}"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding Company}" 
+                                   FontFamily="{StaticResource NordikFontFamily}"
+                                   FontSize="14"
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <Button Content="✏️ Modifier" Click="Edit_Click"
+                        HorizontalAlignment="Right"
+                        Style="{StaticResource NordikButtonStyle}"
+                        MinWidth="140"/>
+            </Grid>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="30">
+            <StackPanel>
+                <!-- KPI Cards -->
+                <Grid Margin="0,0,0,25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <controls:BlobCard Grid.Column="0"
+                                      Icon="💰"
+                                      Title="Total Achats"
+                                      Value="{Binding TotalPurchases, StringFormat='{}{0:C}'}"
+                                      Height="120"
+                                      Margin="0,0,10,0"/>
+
+                    <controls:BlobCard Grid.Column="1"
+                                      Icon="🛒"
+                                      Title="Commandes"
+                                      Value="{Binding TotalOrders}"
+                                      Height="120"
+                                      Margin="0,0,10,0"/>
+
+                    <controls:BlobCard Grid.Column="2"
+                                      Icon="📞"
+                                      Title="Interactions"
+                                      Value="{Binding Interactions.Count}"
+                                      Height="120"
+                                      Margin="0,0,10,0"/>
+
+                    <controls:BlobCard Grid.Column="3"
+                                      Icon="📅"
+                                      Title="Client depuis"
+                                      Value="{Binding CreatedDate, StringFormat='{}{0:MMM yyyy}'}"
+                                      Height="120"
+                                      Margin="0,0,0,0"/>
+                </Grid>
+
+                <!-- Customer Info -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Informations générales -->
+                    <Border Grid.Column="0"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="25">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="📋 Informations générales" 
+                                       FontFamily="{StaticResource NordikFontFamily}"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,0,0,20"/>
+                            
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="ID Client:" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          Margin="0,0,15,10"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CustomerId}" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          FontWeight="SemiBold"
+                                          Margin="0,0,0,10"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Email:" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          Margin="0,0,15,10"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Email}" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          FontWeight="SemiBold"
+                                          Margin="0,0,0,10"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Téléphone:" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          Margin="0,0,15,10"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Phone}" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          FontWeight="SemiBold"
+                                          Margin="0,0,0,10"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Adresse:" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          Foreground="{StaticResource TextSecondaryBrush}"
+                                          Margin="0,0,15,0"
+                                          VerticalAlignment="Top"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding FullAddress}" 
+                                          FontFamily="{StaticResource NordikFontFamily}"
+                                          FontSize="13"
+                                          FontWeight="SemiBold"
+                                          TextWrapping="Wrap"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Notes -->
+                    <Border Grid.Column="2"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="25">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="📝 Notes" 
+                                       FontFamily="{StaticResource NordikFontFamily}"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock Text="{Binding Notes}" 
+                                       FontFamily="{StaticResource NordikFontFamily}"
+                                       FontSize="13"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       TextWrapping="Wrap"
+                                       MinHeight="100"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Interactions -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="25">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="📞 Historique des interactions" 
+                                       FontFamily="{StaticResource NordikFontFamily}"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <Button Content="+ Nouvelle interaction" Click="AddInteraction_Click"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource NordikButtonStyle}"
+                                    MinWidth="180"/>
+                        </Grid>
+
+                        <DataGrid x:Name="InteractionsGrid"
+                                  ItemsSource="{Binding Interactions}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  SelectionMode="Single"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  RowHeight="40"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="13"
+                                  MaxHeight="300">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="{StaticResource InterfaceElementsBrush}"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Width="140" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Sujet" Binding="{Binding Subject}" Width="*" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" IsReadOnly="True"/>
+                                <DataGridTemplateColumn Header="Actions" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="🗑️" Click="DeleteInteraction_Click" 
+                                                    Background="Transparent" BorderThickness="0" 
+                                                    Cursor="Hand" ToolTip="Supprimer"
+                                                    FontSize="16"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="{StaticResource SecondaryBackgroundBrush}" 
+                BorderBrush="{StaticResource InterfaceElementsBrush}" 
+                BorderThickness="0,1,0,0" 
+                Padding="30,20">
+            <Button Content="Fermer" Click="Close_Click"
+                    HorizontalAlignment="Right"
+                    Style="{StaticResource NordikSecondaryButtonStyle}"
+                    MinWidth="120"/>
+        </Border>
+    </Grid>
+</Window>

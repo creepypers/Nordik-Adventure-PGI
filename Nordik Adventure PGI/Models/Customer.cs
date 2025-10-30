@@ -1,0 +1,124 @@
+using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+
+namespace Nordik_Adventure_PGI.Models
+{
+    public class Customer : INotifyPropertyChanged
+    {
+        private string _customerId = string.Empty;
+        private string _name = string.Empty;
+        private string _company = string.Empty;
+        private string _email = string.Empty;
+        private string _phone = string.Empty;
+        private string _address = string.Empty;
+        private string _city = string.Empty;
+        private string _province = string.Empty;
+        private string _postalCode = string.Empty;
+        private string _country = "Canada";
+        private string _notes = string.Empty;
+        private DateTime _createdDate = DateTime.Now;
+        private ObservableCollection<CustomerInteraction> _interactions = new();
+        private decimal _totalPurchases;
+        private int _totalOrders;
+
+        public string CustomerId
+        {
+            get => _customerId;
+            set { _customerId = value; OnPropertyChanged(nameof(CustomerId)); }
+        }
+
+        public string Name
+        {
+            get => _name;
+            set { _name = value; OnPropertyChanged(nameof(Name)); }
+        }
+
+        public string Company
+        {
+            get => _company;
+            set { _company = value; OnPropertyChanged(nameof(Company)); }
+        }
+
+        public string Email
+        {
+            get => _email;
+            set { _email = value; OnPropertyChanged(nameof(Email)); }
+        }
+
+        public string Phone
+        {
+            get => _phone;
+            set { _phone = value; OnPropertyChanged(nameof(Phone)); }
+        }
+
+        public string Address
+        {
+            get => _address;
+            set { _address = value; OnPropertyChanged(nameof(Address)); }
+        }
+
+        public string City
+        {
+            get => _city;
+            set { _city = value; OnPropertyChanged(nameof(City)); }
+        }
+
+        public string Province
+        {
+            get => _province;
+            set { _province = value; OnPropertyChanged(nameof(Province)); }
+        }
+
+        public string PostalCode
+        {
+            get => _postalCode;
+            set { _postalCode = value; OnPropertyChanged(nameof(PostalCode)); }
+        }
+
+        public string Country
+        {
+            get => _country;
+            set { _country = value; OnPropertyChanged(nameof(Country)); }
+        }
+
+        public string Notes
+        {
+            get => _notes;
+            set { _notes = value; OnPropertyChanged(nameof(Notes)); }
+        }
+
+        public DateTime CreatedDate
+        {
+            get => _createdDate;
+            set { _createdDate = value; OnPropertyChanged(nameof(CreatedDate)); }
+        }
+
+        public ObservableCollection<CustomerInteraction> Interactions
+        {
+            get => _interactions;
+            set { _interactions = value; OnPropertyChanged(nameof(Interactions)); }
+        }
+
+        public decimal TotalPurchases
+        {
+            get => _totalPurchases;
+            set { _totalPurchases = value; OnPropertyChanged(nameof(TotalPurchases)); }
+        }
+
+        public int TotalOrders
+        {
+            get => _totalOrders;
+            set { _totalOrders = value; OnPropertyChanged(nameof(TotalOrders)); }
+        }
+
+        public string FullAddress => $"{Address}, {City}, {Province} {PostalCode}, {Country}".Trim(' ', ',');
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+}

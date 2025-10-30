@@ -24,5 +24,16 @@ namespace Nordik_Adventure_PGI
             var financialWindow = new FinancialDashboardView();
             financialWindow.Show();
         }
+
+        private void OpenCRMDashboard_Click(object sender, RoutedEventArgs e)
+        {
+            var crmWindow = new CRMDashboardView();
+            crmWindow.Show();
+        }
+
+        public void ShowMainMenu()
+        {
+            Show();
+        }
     }
 }

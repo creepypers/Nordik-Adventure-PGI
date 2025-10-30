@@ -49,6 +49,8 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="20"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     
                     <!-- Module Gestion des Stocks -->
@@ -131,6 +133,50 @@
                             </Button>
                             
                             <TextBlock Text="Ventes • Factures • Paiements • Achats • Comptabilité" 
+                                       Style="{StaticResource NordikBodyTextSecondaryStyle}" 
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,15,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Module CRM -->
+                    <Border Grid.Column="4"
+                            Background="{StaticResource SecondaryBackgroundBrush}" 
+                            Padding="30" 
+                            CornerRadius="15">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#DCC5B2" BlurRadius="10" ShadowDepth="3" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="👥" 
+                                       FontSize="48" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock Text="Gestion CRM" 
+                                       Style="{StaticResource NordikHeading3Style}" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <Button Content="Ouvrir le module" 
+                                    Click="OpenCRMDashboard_Click"
+                                    Background="{StaticResource AccentBrush}"
+                                    Foreground="White"
+                                    Padding="15,10"
+                                    BorderThickness="0"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    MinWidth="200"
+                                    Cursor="Hand">
+                                <Button.Effect>
+                                    <DropShadowEffect Color="#D9A299" BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                                </Button.Effect>
+                            </Button>
+                            
+                            <TextBlock Text="Clients • Interactions • Rapports • Suivi" 
                                        Style="{StaticResource NordikBodyTextSecondaryStyle}" 
                                        HorizontalAlignment="Center"
                                        TextWrapping="Wrap"
