@@ -31,30 +31,34 @@
                 <!-- Cartes de statistiques -->
                 <Grid Margin="0,0,0,20">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*" MinWidth="300"/>
+                        <ColumnDefinition Width="*" MinWidth="300"/>
+                        <ColumnDefinition Width="*" MinWidth="300"/>
                     </Grid.ColumnDefinitions>
                     
                     <controls:BlobCard Grid.Column="0"
                                       Icon="🛒"
                                       Title="Ventes aujourd'hui"
                                       Value="0"
-                                      Height="120"
+                                      Height="130"
+                                      MinWidth="280"
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="1"
                                       Icon="💵"
                                       Title="Revenu du jour"
                                       Value="0,00 $"
-                                      Height="120"
+                                      Height="130"
+                                      MinWidth="280"
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="2"
                                       Icon="📊"
                                       Title="Ventes ce mois"
                                       Value="2"
-                                      Height="120"/>
+                                      Height="130"
+                                      MinWidth="280"
+                                      Margin="0,0,0,0"/>
                 </Grid>
                 
                 <!-- Barre d'actions -->

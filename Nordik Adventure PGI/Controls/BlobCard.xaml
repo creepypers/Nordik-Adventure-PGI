@@ -4,7 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
-             d:DesignHeight="160" d:DesignWidth="300">
+             d:DesignHeight="160" d:DesignWidth="280"
+             MinWidth="240">
     
     <UserControl.Resources>
         <ResourceDictionary>
@@ -107,15 +108,17 @@
                       VerticalAlignment="Center"
                       HorizontalAlignment="Center"
                       Margin="0,8">
-                    <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Value}"
-                              FontFamily="{StaticResource NordikFontFamily}"
-                              FontSize="32"
-                              FontWeight="Bold"
-                              Foreground="{StaticResource TextPrimaryBrush}"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center"
-                              TextAlignment="Center"
-                              TextTrimming="CharacterEllipsis"/>
+                    <Viewbox MaxWidth="260" MaxHeight="75" StretchDirection="DownOnly">
+                        <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Value}"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="48"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  TextAlignment="Center"
+                                  Padding="5,0"/>
+                    </Viewbox>
                 </Grid>
                 
                 <!-- Titre -->

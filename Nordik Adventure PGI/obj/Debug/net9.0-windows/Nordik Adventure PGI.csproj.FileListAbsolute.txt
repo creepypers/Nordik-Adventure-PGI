@@ -75,3 +75,18 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ModuleSelectionWindow.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ModuleSelectionWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.sourcelink.json
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.baml

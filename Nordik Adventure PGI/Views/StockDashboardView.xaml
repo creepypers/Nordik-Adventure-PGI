@@ -102,11 +102,11 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         
-                        <!-- Carte Valeur totale du stock -->
+                        <!-- Carte Total Produits -->
                         <controls:BlobCard Grid.Column="0"
-                                          Title="Valeur totale du stock" 
-                                          Value="{Binding DashboardSummary.FormattedTotalStockValue, Mode=OneWay}"
-                                          Icon="💰"
+                                          Title="Total Produits" 
+                                          Value="{Binding Products.Count, Mode=OneWay}"
+                                          Icon="�"
                                           Height="160"
                                           Margin="0,0,10,0"/>
                         

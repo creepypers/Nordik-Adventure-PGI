@@ -216,32 +216,8 @@
                     <!-- Fournisseur -->
                     <DataGridTextColumn Header="Fournisseur" 
                                         Binding="{Binding Supplier}" 
-                                        Width="150"
+                                        Width="200"
                                         IsReadOnly="True"/>
-                    
-                    <!-- Prix de vente -->
-                    <DataGridTextColumn Header="Prix de vente" 
-                                        Binding="{Binding SalePrice, StringFormat='{}{0:C}'}" 
-                                        Width="110"
-                                        IsReadOnly="True">
-                        <DataGridTextColumn.ElementStyle>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="HorizontalAlignment" Value="Right"/>
-                            </Style>
-                        </DataGridTextColumn.ElementStyle>
-                    </DataGridTextColumn>
-                    
-                    <!-- Coût d'achat -->
-                    <DataGridTextColumn Header="Coût d'achat" 
-                                        Binding="{Binding CostPrice, StringFormat='{}{0:C}'}" 
-                                        Width="110"
-                                        IsReadOnly="True">
-                        <DataGridTextColumn.ElementStyle>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="HorizontalAlignment" Value="Right"/>
-                            </Style>
-                        </DataGridTextColumn.ElementStyle>
-                    </DataGridTextColumn>
                     
                     <!-- Statut -->
                     <DataGridTemplateColumn Header="Statut" Width="100">

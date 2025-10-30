@@ -1,0 +1,263 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.AddSaleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Créer une vente"
+        Height="700" Width="900"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{StaticResource NordikDialogStyle}">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <Border Background="{StaticResource SecondaryBackgroundBrush}" 
+            CornerRadius="20" 
+            Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="{StaticResource AccentColor}" 
+                             BlurRadius="20" 
+                             ShadowDepth="5" 
+                             Opacity="0.3"/>
+        </Border.Effect>
+        
+        <Border Background="{StaticResource PrimaryBackgroundBrush}" 
+                CornerRadius="18" 
+                Margin="2" 
+                Padding="30">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- En-tête -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                    <Border Background="{StaticResource AccentColorBrush}"
+                            Width="50" Height="50"
+                            CornerRadius="25"
+                            Margin="0,0,15,0">
+                        <TextBlock Text="💰" 
+                                  FontSize="28"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Créer une vente"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="24" 
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Enregistrez une nouvelle transaction de vente"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="12"
+                                  Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <!-- Formulaire -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Informations client -->
+                        <TextBlock Text="Informations Client" 
+                                  Style="{StaticResource NordikHeading3Style}" 
+                                  Margin="0,0,0,15"/>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Nom du client *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="CustomerNameTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Date" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <DatePicker x:Name="SaleDatePicker"
+                                           Height="35"
+                                           FontFamily="{StaticResource NordikFontFamily}"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <!-- Articles de la vente -->
+                        <TextBlock Text="Articles" 
+                                  Style="{StaticResource NordikHeading3Style}" 
+                                  Margin="0,15,0,10"/>
+                        
+                        <Border Background="White"
+                               BorderBrush="{StaticResource InterfaceElementsBrush}"
+                               BorderThickness="1"
+                               CornerRadius="8"
+                               Padding="10"
+                               Margin="0,0,0,10">
+                            <StackPanel>
+                                <!-- Ajout d'article -->
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <TextBox Grid.Column="0" x:Name="ItemSkuTextBox"
+                                            Style="{StaticResource NordikTextBoxStyle}"
+                                            Height="35"
+                                            Margin="0,0,5,0"/>
+                                    
+                                    <TextBox Grid.Column="1" x:Name="ItemNameTextBox"
+                                            Style="{StaticResource NordikTextBoxStyle}"
+                                            Height="35"
+                                            Margin="5,0,5,0"/>
+                                    
+                                    <TextBox Grid.Column="2" x:Name="ItemQuantityTextBox"
+                                            Style="{StaticResource NordikTextBoxStyle}"
+                                            Height="35"
+                                            Text="1"
+                                            Margin="5,0,5,0"/>
+                                    
+                                    <TextBox Grid.Column="3" x:Name="ItemPriceTextBox"
+                                            Style="{StaticResource NordikTextBoxStyle}"
+                                            Height="35"
+                                            Margin="5,0,5,0"/>
+                                    
+                                    <Button Grid.Column="4"
+                                           Content="➕"
+                                           Click="AddItem_Click"
+                                           Style="{StaticResource NordikButtonStyle}"
+                                           Width="40"
+                                           Height="35"
+                                           Margin="5,0,0,0"/>
+                                </Grid>
+                                
+                                <!-- Liste des articles -->
+                                <DataGrid x:Name="ItemsDataGrid"
+                                         AutoGenerateColumns="False"
+                                         CanUserAddRows="False"
+                                         Height="200"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         HeadersVisibility="Column"
+                                         GridLinesVisibility="Horizontal">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="SKU" Binding="{Binding ProductSku}" Width="100" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Produit" Binding="{Binding ProductName}" Width="*" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Qté" Binding="{Binding Quantity}" Width="60" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Prix unit." Binding="{Binding UnitPrice, StringFormat='{}{0:C}'}" Width="100" IsReadOnly="True"/>
+                                        <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='{}{0:C}'}" Width="100" IsReadOnly="True"/>
+                                        <DataGridTemplateColumn Width="50">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="🗑️" 
+                                                           Click="RemoveItem_Click"
+                                                           Background="Transparent"
+                                                           BorderThickness="0"
+                                                           Cursor="Hand"
+                                                           Tag="{Binding}"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Méthode de paiement -->
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Méthode de paiement *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="PaymentMethodComboBox"
+                                         Style="{StaticResource NordikComboBoxStyle}">
+                                    <ComboBoxItem Content="Comptant" IsSelected="True"/>
+                                    <ComboBoxItem Content="Carte de crédit"/>
+                                    <ComboBoxItem Content="Carte de débit"/>
+                                    <ComboBoxItem Content="Virement"/>
+                                    <ComboBoxItem Content="Chèque"/>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Statut paiement *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="PaymentStatusComboBox"
+                                         Style="{StaticResource NordikComboBoxStyle}">
+                                    <ComboBoxItem Content="Payé" IsSelected="True"/>
+                                    <ComboBoxItem Content="En attente"/>
+                                    <ComboBoxItem Content="Partiel"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+                
+                <!-- Totaux -->
+                <Border Grid.Row="2" 
+                       Background="{StaticResource SecondaryBackgroundBrush}"
+                       CornerRadius="8"
+                       Padding="20"
+                       Margin="0,20,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Sous-total :" Style="{StaticResource NordikLabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="SubtotalText" Text="0,00 $" 
+                                  FontFamily="{StaticResource NordikFontFamily}" FontSize="14" HorizontalAlignment="Right"/>
+                        
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="TPS (5%) :" Style="{StaticResource NordikLabelStyle}" Margin="0,5,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TpsText" Text="0,00 $" 
+                                  FontFamily="{StaticResource NordikFontFamily}" FontSize="14" HorizontalAlignment="Right" Margin="0,5,0,0"/>
+                        
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="TVQ (9.975%) :" Style="{StaticResource NordikLabelStyle}" Margin="0,5,0,0"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="TvqText" Text="0,00 $" 
+                                  FontFamily="{StaticResource NordikFontFamily}" FontSize="14" HorizontalAlignment="Right" Margin="0,5,0,0"/>
+                        
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="TOTAL :" 
+                                  FontFamily="{StaticResource NordikFontFamily}" FontSize="18" FontWeight="Bold" 
+                                  Foreground="{StaticResource TextPrimaryBrush}" Margin="0,10,0,0"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="TotalText" Text="0,00 $" 
+                                  FontFamily="{StaticResource NordikFontFamily}" FontSize="18" FontWeight="Bold" 
+                                  Foreground="{StaticResource AccentColorBrush}" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Boutons -->
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="✖ Annuler" 
+                           Click="Cancel_Click"
+                           Style="{StaticResource NordikSecondaryButtonStyle}"
+                           Width="120"/>
+                    <Button Content="✓ Créer la vente" 
+                           Click="Save_Click"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Width="160"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Border>
+</Window>

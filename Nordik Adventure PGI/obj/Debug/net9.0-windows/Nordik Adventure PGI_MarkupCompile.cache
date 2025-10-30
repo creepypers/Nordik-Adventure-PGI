@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\App.xaml
-29437925938
+36859526444
 
-49-359142389
+59-1988544782
 200-44685031
-Controls\ActionButtonsPanel.xaml;Controls\AlertSection.xaml;Controls\BarChartSection.xaml;Controls\BlobCard.xaml;Controls\FinancialNavigationPanel.xaml;Controls\FooterSection.xaml;Controls\HeaderSection.xaml;Controls\LineChartSection.xaml;Controls\MovementHistorySection.xaml;Controls\ProductTableSection.xaml;Controls\SideNavigationPanel.xaml;Controls\StockChartSection.xaml;Controls\SummaryCardsSection.xaml;MainWindow.xaml;Resources\NordikAdventuresTheme.xaml;Views\AddEditProductWindow.xaml;Views\AddSupplierWindow.xaml;Views\FinancialDashboardView.xaml;Views\ModuleSelectionWindow.xaml;Views\Pages\InvoicesPage.xaml;Views\Pages\MovementsPage.xaml;Views\Pages\PaymentsPage.xaml;Views\Pages\ProductsPage.xaml;Views\Pages\ReportsPage.xaml;Views\Pages\RestockingPage.xaml;Views\Pages\SalesPage.xaml;Views\Pages\SuppliersPage.xaml;Views\RestockWindow.xaml;Views\StockDashboardView.xaml;
+Controls\ActionButtonsPanel.xaml;Controls\AlertSection.xaml;Controls\BarChartSection.xaml;Controls\BlobCard.xaml;Controls\FinancialNavigationPanel.xaml;Controls\FooterSection.xaml;Controls\HeaderSection.xaml;Controls\LineChartSection.xaml;Controls\MovementHistorySection.xaml;Controls\ProductTableSection.xaml;Controls\SideNavigationPanel.xaml;Controls\StockChartSection.xaml;Controls\SummaryCardsSection.xaml;MainWindow.xaml;Resources\NordikAdventuresTheme.xaml;Views\AddEditProductWindow.xaml;Views\AddExpenseWindow.xaml;Views\AddPurchaseOrderWindow.xaml;Views\AddSaleWindow.xaml;Views\AddSupplierWindow.xaml;Views\FinancialDashboardView.xaml;Views\ModuleSelectionWindow.xaml;Views\Pages\AccountingPage.xaml;Views\Pages\ExpensesPage.xaml;Views\Pages\FinancialReportsPage.xaml;Views\Pages\InvoicesPage.xaml;Views\Pages\MovementsPage.xaml;Views\Pages\PaymentsPage.xaml;Views\Pages\ProductsPage.xaml;Views\Pages\PurchasesPage.xaml;Views\Pages\ReportsPage.xaml;Views\Pages\RestockingPage.xaml;Views\Pages\SalesPage.xaml;Views\Pages\SuppliersPage.xaml;Views\RestockWindow.xaml;Views\StockDashboardView.xaml;
 
 False
 

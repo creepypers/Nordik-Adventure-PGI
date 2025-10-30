@@ -114,27 +114,6 @@
                         <TextBox Text="{Binding Supplier, UpdateSourceTrigger=PropertyChanged}"
                                 Style="{StaticResource NordikTextBoxStyle}"
                                 Margin="0,0,0,15"/>
-                        
-                        <!-- Prix sur la même ligne -->
-                        <Grid Margin="0,0,0,15">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="15"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Text="Prix de vente *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
-                                <TextBox Text="{Binding SalePrice, UpdateSourceTrigger=PropertyChanged}"
-                                        Style="{StaticResource NordikTextBoxStyle}"/>
-                            </StackPanel>
-                            
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Text="Coût d'achat *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
-                                <TextBox Text="{Binding CostPrice, UpdateSourceTrigger=PropertyChanged}"
-                                        Style="{StaticResource NordikTextBoxStyle}"/>
-                            </StackPanel>
-                        </Grid>
                     </StackPanel>
                 </ScrollViewer>
                 
