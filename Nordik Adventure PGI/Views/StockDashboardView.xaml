@@ -7,10 +7,9 @@
         xmlns:viewmodels="clr-namespace:Nordik_Adventure_PGI.ViewModels"
         mc:Ignorable="d" 
         Title="Nordik Adventures PGI - Tableau de bord Gestion des stocks"
-        Height="750" Width="1200"
-        MinHeight="600" MinWidth="900"
-        WindowStartupLocation="CenterScreen"
-        WindowState="Normal">
+        WindowState="Maximized"
+        MinHeight="768" MinWidth="1024"
+        WindowStartupLocation="CenterScreen">
 
     <Window.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1" Opacity="0.95">

@@ -108,3 +108,9 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RegisterWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RegisterWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml

@@ -23,10 +23,13 @@ namespace Nordik_Adventure_PGI.Views
 
         private void AddInteraction_Click(object sender, RoutedEventArgs e)
         {
-            var window = new AddInteractionWindow(_customer.CustomerId);
+            // Créer une collection temporaire avec juste ce client
+            var customers = new System.Collections.ObjectModel.ObservableCollection<Customer> { _customer };
+            var window = new AddInteractionWindow(customers, _customer.CustomerId);
             if (window.ShowDialog() == true && window.Interaction != null)
             {
-                _customer.Interactions.Add(window.Interaction);
+                // L'interaction a déjà été ajoutée dans la fenêtre
+                // Pas besoin de l'ajouter à nouveau
             }
         }
 

@@ -71,21 +71,28 @@
                                       Margin="0,0,0,0"/>
                 </Grid>
                 
-                <!-- Barre de filtres -->
+                <!-- Barre d'actions et filtres -->
                 <Border Background="{StaticResource SecondaryBackgroundBrush}"
                        CornerRadius="12"
                        Padding="20"
                        Margin="0,0,0,20">
                     <Grid>
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="15"/>
                             <ColumnDefinition Width="200"/>
                             <ColumnDefinition Width="15"/>
                             <ColumnDefinition Width="200"/>
                         </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0"
+                               Content="➕ Nouvelle interaction"
+                               Style="{StaticResource NordikButtonStyle}"
+                               MinWidth="180"
+                               Click="AddInteraction_Click"
+                               Margin="0,0,15,0"/>
                         
-                        <Grid Grid.Column="0">
+                        <Grid Grid.Column="1">
                             <TextBox x:Name="SearchTextBox"
                                     Style="{StaticResource NordikTextBoxStyle}"
                                     Height="40"/>

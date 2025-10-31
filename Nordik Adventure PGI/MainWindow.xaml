@@ -5,9 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Nordik_Adventure_PGI"
         mc:Ignorable="d"
-        Title="Nordik Adventures PGI - Système de gestion intégré" Height="500" Width="900"
+        Title="Nordik Adventures PGI - Système de gestion intégré" 
+        WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
-        MinWidth="700" MinHeight="400">
+        MinWidth="1024" MinHeight="768">
     <Grid Background="{StaticResource PrimaryBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>

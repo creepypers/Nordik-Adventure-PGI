@@ -4,8 +4,8 @@
         xmlns:controls="clr-namespace:Nordik_Adventure_PGI.Controls"
         xmlns:viewmodels="clr-namespace:Nordik_Adventure_PGI.ViewModels"
         Title="Nordik Adventures PGI - Gestion CRM"
-        Height="750" Width="1200"
-        MinHeight="600" MinWidth="900"
+        WindowState="Maximized"
+        MinHeight="768" MinWidth="1024"
         WindowStartupLocation="CenterScreen">
 
     <Window.Background>

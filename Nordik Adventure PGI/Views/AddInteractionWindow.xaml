@@ -4,9 +4,24 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Nouvelle Interaction" Height="500" Width="550"
-        WindowStartupLocation="CenterScreen"
-        Background="{StaticResource PrimaryBackgroundBrush}">
+        Title="Nouvelle Interaction" Height="650" Width="700"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1" Opacity="0.95">
+            <GradientStop Color="{StaticResource PrimaryBackgroundColor}" Offset="0"/>
+            <GradientStop Color="{StaticResource SecondaryBackgroundColor}" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -18,84 +33,189 @@
         <Border Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}" 
                 BorderBrush="{StaticResource InterfaceElementsBrush}" 
                 BorderThickness="0,0,0,1" 
-                Padding="20">
-            <TextBlock Text="Nouvelle Interaction Client" 
-                       Style="{StaticResource NordikHeading2Style}"/>
+                Padding="30,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="📝" FontSize="32" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Nouvelle Interaction Client" 
+                               FontFamily="{StaticResource NordikFontFamily}"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock Text="Enregistrez une interaction avec le client" 
+                               FontFamily="{StaticResource NordikFontFamily}"
+                               FontSize="13"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+            </StackPanel>
         </Border>
 
         <!-- Form -->
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="30">
-            <StackPanel>
-                <TextBlock Text="Date et heure *" Style="{StaticResource NordikBodyTextStyle}" Margin="0,0,0,5"/>
-                <DatePicker x:Name="DatePicker" Padding="10" Margin="0,0,0,15" FontSize="14"/>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="40">
+            <Border Background="White"
+                   BorderBrush="{StaticResource InterfaceElementsBrush}"
+                   BorderThickness="1"
+                   CornerRadius="12"
+                   Padding="30">
+                <Border.Effect>
+                    <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                     BlurRadius="10"
+                                     ShadowDepth="3"
+                                     Opacity="0.2"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Client -->
+                    <TextBlock Text="👤 Client *" 
+                               FontFamily="{StaticResource NordikFontFamily}"
+                               FontSize="13"
+                               FontWeight="Medium"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+                    <ComboBox x:Name="CustomerComboBox" 
+                             Style="{StaticResource NordikComboBoxStyle}"
+                             Height="40"
+                             DisplayMemberPath="Name"
+                             Margin="0,0,0,20"/>
 
-                <TextBlock Text="Type d'interaction *" Style="{StaticResource NordikBodyTextStyle}" Margin="0,0,0,5"/>
-                <ComboBox x:Name="TypeComboBox" Padding="10" Margin="0,0,0,15" FontSize="14">
-                    <ComboBoxItem Content="Appel" IsSelected="True"/>
-                    <ComboBoxItem Content="Courriel"/>
-                    <ComboBoxItem Content="Rencontre"/>
-                    <ComboBoxItem Content="Vente"/>
-                    <ComboBoxItem Content="Paiement"/>
-                    <ComboBoxItem Content="Suivi"/>
-                    <ComboBoxItem Content="Autre"/>
-                </ComboBox>
+                    <!-- Date et Type -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Sujet *" Style="{StaticResource NordikBodyTextStyle}" Margin="0,0,0,5"/>
-                <TextBox x:Name="SubjectTextBox" Padding="10" Margin="0,0,0,15" FontSize="14"/>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="📅 Date et heure *" 
+                                       FontFamily="{StaticResource NordikFontFamily}"
+                                       FontSize="13"
+                                       FontWeight="Medium"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,0,0,8"/>
+                            <DatePicker x:Name="DatePicker" 
+                                       FontFamily="{StaticResource NordikFontFamily}"
+                                       FontSize="14"
+                                       Height="40"
+                                       Padding="10"
+                                       Background="White"
+                                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                                       BorderThickness="1"/>
+                        </StackPanel>
 
-                <TextBlock Text="Description *" Style="{StaticResource NordikBodyTextStyle}" Margin="0,0,0,5"/>
-                <TextBox x:Name="DescriptionTextBox" 
-                         TextWrapping="Wrap" 
-                         AcceptsReturn="True" 
-                         Height="120" 
-                         Padding="10" 
-                         Margin="0,0,0,15"
-                         FontSize="14"
-                         VerticalScrollBarVisibility="Auto"/>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="🏷️ Type d'interaction *" 
+                                       FontFamily="{StaticResource NordikFontFamily}"
+                                       FontSize="13"
+                                       FontWeight="Medium"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,0,0,8"/>
+                            <ComboBox x:Name="TypeComboBox" 
+                                     Style="{StaticResource NordikComboBoxStyle}"
+                                     Height="40">
+                                <ComboBoxItem Content="📞 Appel" IsSelected="True"/>
+                                <ComboBoxItem Content="📧 Courriel"/>
+                                <ComboBoxItem Content="🤝 Rencontre"/>
+                                <ComboBoxItem Content="💰 Vente"/>
+                                <ComboBoxItem Content="💳 Paiement"/>
+                                <ComboBoxItem Content="📋 Suivi"/>
+                                <ComboBoxItem Content="📝 Autre"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
 
-                <TextBlock Text="Document associé (optionnel)" Style="{StaticResource NordikBodyTextStyle}" Margin="0,0,0,5"/>
-                <Grid Margin="0,0,0,15">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBox x:Name="DocumentPathTextBox" Grid.Column="0" Padding="10" FontSize="14" IsReadOnly="True"/>
-                    <Button Grid.Column="1" Content="📎 Parcourir" Click="BrowseDocument_Click"
-                            Background="{StaticResource InterfaceElementsBrush}"
-                            Padding="10"
-                            BorderThickness="0"
-                            Margin="5,0,0,0"
-                            Cursor="Hand"/>
-                </Grid>
+                    <!-- Sujet -->
+                    <TextBlock Text="📌 Sujet *" 
+                               FontFamily="{StaticResource NordikFontFamily}"
+                               FontSize="13"
+                               FontWeight="Medium"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+                    <TextBox x:Name="SubjectTextBox" 
+                            Style="{StaticResource NordikTextBoxStyle}"
+                            Height="40"
+                            Margin="0,0,0,20"/>
 
-                <TextBlock Text="Créé par" Style="{StaticResource NordikBodyTextStyle}" Margin="0,0,0,5"/>
-                <TextBox x:Name="CreatedByTextBox" Padding="10" FontSize="14"/>
-            </StackPanel>
+                    <!-- Description -->
+                    <TextBlock Text="📄 Description *" 
+                               FontFamily="{StaticResource NordikFontFamily}"
+                               FontSize="13"
+                               FontWeight="Medium"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+                    <TextBox x:Name="DescriptionTextBox" 
+                             TextWrapping="Wrap" 
+                             AcceptsReturn="True" 
+                             Height="140" 
+                             Padding="12" 
+                             FontFamily="{StaticResource NordikFontFamily}"
+                             FontSize="14"
+                             Background="White"
+                             BorderBrush="{StaticResource InterfaceElementsBrush}"
+                             BorderThickness="1"
+                             VerticalScrollBarVisibility="Auto"
+                             Margin="0,0,0,20"/>
+
+                    <!-- Document -->
+                    <TextBlock Text="📎 Document associé (optionnel)" 
+                               FontFamily="{StaticResource NordikFontFamily}"
+                               FontSize="13"
+                               FontWeight="Medium"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="DocumentPathTextBox" 
+                                Grid.Column="0" 
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                Height="40"
+                                IsReadOnly="True"/>
+                        <Button Grid.Column="1" 
+                               Content="📎 Parcourir" 
+                               Click="BrowseDocument_Click"
+                               Style="{StaticResource NordikSecondaryButtonStyle}"
+                               MinWidth="120"
+                               Margin="10,0,0,0"/>
+                    </Grid>
+
+                    <!-- Créé par -->
+                    <TextBlock Text="👤 Créé par" 
+                               FontFamily="{StaticResource NordikFontFamily}"
+                               FontSize="13"
+                               FontWeight="Medium"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Margin="0,0,0,8"/>
+                    <TextBox x:Name="CreatedByTextBox" 
+                            Style="{StaticResource NordikTextBoxStyle}"
+                            Height="40"/>
+                </StackPanel>
+            </Border>
         </ScrollViewer>
 
         <!-- Footer Buttons -->
         <Border Grid.Row="2" Background="{StaticResource SecondaryBackgroundBrush}" 
                 BorderBrush="{StaticResource InterfaceElementsBrush}" 
                 BorderThickness="0,1,0,0" 
-                Padding="20">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Annuler" Click="Cancel_Click"
-                        Background="{StaticResource InterfaceElementsBrush}"
-                        Foreground="{StaticResource TextPrimaryBrush}"
-                        Padding="20,10"
-                        BorderThickness="0"
-                        FontSize="14"
-                        Margin="0,0,10,0"
-                        Cursor="Hand"/>
-                <Button Content="Enregistrer" Click="Save_Click"
-                        Background="{StaticResource AccentBrush}"
-                        Foreground="White"
-                        Padding="20,10"
-                        BorderThickness="0"
-                        FontSize="14"
-                        FontWeight="SemiBold"
-                        Cursor="Hand"/>
-            </StackPanel>
+                Padding="30,20">
+            <Grid>
+                <TextBlock Text="* Champs obligatoires" 
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="12"
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          VerticalAlignment="Center"/>
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Annuler" Click="Cancel_Click"
+                            Style="{StaticResource NordikSecondaryButtonStyle}"
+                            MinWidth="120"
+                            Margin="0,0,10,0"/>
+                    <Button Content="💾 Enregistrer" Click="Save_Click"
+                            Style="{StaticResource NordikButtonStyle}"
+                            MinWidth="150"/>
+                </StackPanel>
+            </Grid>
         </Border>
     </Grid>
 </Window>

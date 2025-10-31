@@ -1,4 +1,6 @@
 using System;
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows;
 using Microsoft.Win32;
 using Nordik_Adventure_PGI.Models;
@@ -8,12 +10,26 @@ namespace Nordik_Adventure_PGI.Views
     public partial class AddInteractionWindow : Window
     {
         public CustomerInteraction? Interaction { get; private set; }
-        private readonly string _customerId;
+        private readonly ObservableCollection<Customer> _customers;
 
-        public AddInteractionWindow(string customerId)
+        public AddInteractionWindow(ObservableCollection<Customer> customers, string? preselectedCustomerId = null)
         {
             InitializeComponent();
-            _customerId = customerId;
+            _customers = customers;
+            
+            // Charger la liste des clients
+            CustomerComboBox.ItemsSource = _customers;
+            
+            // Présélectionner un client si spécifié
+            if (!string.IsNullOrEmpty(preselectedCustomerId))
+            {
+                var customer = _customers.FirstOrDefault(c => c.CustomerId == preselectedCustomerId);
+                if (customer != null)
+                {
+                    CustomerComboBox.SelectedItem = customer;
+                }
+            }
+            
             DatePicker.SelectedDate = DateTime.Now;
         }
 
@@ -33,6 +49,13 @@ namespace Nordik_Adventure_PGI.Views
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
+            if (CustomerComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Veuillez sélectionner un client.", "Validation", 
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             if (DatePicker.SelectedDate == null)
             {
                 MessageBox.Show("La date est obligatoire.", "Validation", 
@@ -54,17 +77,23 @@ namespace Nordik_Adventure_PGI.Views
                 return;
             }
 
+            var selectedCustomer = CustomerComboBox.SelectedItem as Customer;
+            if (selectedCustomer == null) return;
+
             Interaction = new CustomerInteraction
             {
                 InteractionId = $"INT-{DateTime.Now:yyyyMMddHHmmss}",
-                CustomerId = _customerId,
+                CustomerId = selectedCustomer.CustomerId,
                 Date = DatePicker.SelectedDate.Value,
-                Type = (TypeComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content.ToString() ?? "Autre",
+                Type = (TypeComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content.ToString()?.Replace("📞 ", "").Replace("📧 ", "").Replace("🤝 ", "").Replace("💰 ", "").Replace("💳 ", "").Replace("📋 ", "").Replace("📝 ", "") ?? "Autre",
                 Subject = SubjectTextBox.Text,
                 Description = DescriptionTextBox.Text,
                 DocumentPath = DocumentPathTextBox.Text,
                 CreatedBy = CreatedByTextBox.Text
             };
+
+            // Ajouter l'interaction au client sélectionné
+            selectedCustomer.Interactions.Add(Interaction);
 
             DialogResult = true;
             Close();

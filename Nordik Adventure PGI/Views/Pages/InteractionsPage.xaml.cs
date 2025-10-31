@@ -36,5 +36,22 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 CustomerFilterComboBox.Items.Add(new ComboBoxItem { Content = customer.Name, Tag = customer.CustomerId });
             }
         }
+
+        private void AddInteraction_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            if (_viewModel.Customers.Count == 0)
+            {
+                System.Windows.MessageBox.Show("Aucun client disponible. Veuillez d'abord créer un client.", 
+                    "Information", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+                return;
+            }
+
+            // Ouvrir la fenêtre avec tous les clients disponibles
+            var window = new AddInteractionWindow(_viewModel.Customers);
+            if (window.ShowDialog() == true && window.Interaction != null)
+            {
+                LoadInteractions(); // Recharger la liste
+            }
+        }
     }
 }
