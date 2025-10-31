@@ -114,3 +114,5 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RegisterWindow.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.baml

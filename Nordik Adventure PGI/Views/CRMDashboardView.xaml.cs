@@ -14,9 +14,10 @@ namespace Nordik_Adventure_PGI.Views
             _viewModel = new CRMDashboardViewModel();
             DataContext = _viewModel;
             
-            ContentFrame.Navigate(new CRMOverviewPage(_viewModel));
+            // Démarrer directement sur la page Clients
+            ContentFrame.Navigate(new CustomersPage(_viewModel));
             
-            CRMNavigation.DashboardClicked += (s, e) => ContentFrame.Navigate(new CRMOverviewPage(_viewModel));
+            CRMNavigation.DashboardClicked += (s, e) => ContentFrame.Navigate(new CustomersPage(_viewModel));
             CRMNavigation.CustomersClicked += (s, e) => ContentFrame.Navigate(new CustomersPage(_viewModel));
             CRMNavigation.InteractionsClicked += (s, e) => ContentFrame.Navigate(new InteractionsPage(_viewModel));
             CRMNavigation.SalesReportsClicked += (s, e) => ContentFrame.Navigate(new CustomerSalesReportsPage(_viewModel));

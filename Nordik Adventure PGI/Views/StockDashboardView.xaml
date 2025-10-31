@@ -90,69 +90,7 @@
 
         <!-- Main Content Area -->
         <ContentControl Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                       x:Name="MainContentControl">
-            <ScrollViewer Style="{StaticResource MainScrollViewerStyle}">
-                <StackPanel>
-                    <!-- Summary Cards Section -->
-                    <Grid Margin="0,10,0,30">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <!-- Carte Total Produits -->
-                        <controls:BlobCard Grid.Column="0"
-                                          Title="Total Produits" 
-                                          Value="{Binding Products.Count, Mode=OneWay}"
-                                          Icon="�"
-                                          Height="160"
-                                          Margin="0,0,10,0"/>
-                        
-                        <!-- Carte Produits à réapprovisionner -->
-                        <controls:BlobCard Grid.Column="1"
-                                          Title="Produits à réapprovisionner" 
-                                          Value="{Binding DashboardSummary.ProductsToRestock, Mode=OneWay}"
-                                          Icon="⚠️"
-                                          Height="160"
-                                          Margin="10,0,10,0"/>
-                        
-                        <!-- Carte Fournisseurs actifs -->
-                        <controls:BlobCard Grid.Column="2"
-                                          Title="Fournisseurs actifs" 
-                                          Value="{Binding DashboardSummary.ActiveSuppliers, Mode=OneWay}"
-                                          Icon="🏢"
-                                          Height="160"
-                                          Margin="10,0,0,0"/>
-                    </Grid>
-
-                    <!-- Charts Section -->
-                    <Grid Margin="0,0,0,30">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <!-- Graphique circulaire -->
-                        <controls:StockChartSection Grid.Column="0" 
-                                                   CategoryStockData="{Binding CategoryStockData, Mode=OneWay}"
-                                                   Height="450"
-                                                   Margin="0,0,15,0"/>
-                        
-                        <!-- Graphique linéaire -->
-                        <controls:LineChartSection Grid.Column="1" 
-                                                  TrendData="{Binding TrendData, Mode=OneWay}"
-                                                  Height="450"
-                                                  Margin="15,0,0,0"/>
-                    </Grid>
-                    
-                    <!-- Graphique en barres -->
-                    <controls:BarChartSection CategoryStockData="{Binding CategoryStockData, Mode=OneWay}"
-                                             Height="400"
-                                             Margin="0,0,0,30"/>
-                </StackPanel>
-            </ScrollViewer>
-        </ContentControl>
+                       x:Name="MainContentControl"/>
 
         <!-- Footer Section -->
         <controls:FooterSection Grid.Row="1" Grid.ColumnSpan="3" Margin="10,696,-10,0"/>

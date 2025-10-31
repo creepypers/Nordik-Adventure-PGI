@@ -60,7 +60,7 @@ namespace Nordik_Adventure_PGI.Controls {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/Nordik Adventure PGI;component/controls/financialnavigationpanel.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/Nordik Adventure PGI;V1.0.0.0;component/controls/financialnavigationpanel.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Controls\FinancialNavigationPanel.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

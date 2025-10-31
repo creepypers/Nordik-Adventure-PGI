@@ -157,7 +157,7 @@
                                FontSize="24" 
                                HorizontalAlignment="Center"
                                Margin="0,0,0,8"/>
-                    <TextBlock Text="Gestion des Stocks" 
+                    <TextBlock Text="{Binding PanelTitle, RelativeSource={RelativeSource AncestorType=UserControl}}" 
                                FontFamily="{StaticResource NordikFontFamily}"
                                FontSize="18" 
                                FontWeight="Bold"

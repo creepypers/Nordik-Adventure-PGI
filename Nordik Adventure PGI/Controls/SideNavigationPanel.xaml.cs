@@ -38,6 +38,25 @@ namespace Nordik_Adventure_PGI.Controls
         }
 
         /// <summary>
+        /// Propriété de dépendance pour le titre du panneau
+        /// </summary>
+        public static readonly DependencyProperty PanelTitleProperty =
+            DependencyProperty.Register(
+                nameof(PanelTitle),
+                typeof(string),
+                typeof(SideNavigationPanel),
+                new PropertyMetadata("Gestion des Stocks"));
+
+        /// <summary>
+        /// Titre du panneau de navigation
+        /// </summary>
+        public string PanelTitle
+        {
+            get => (string)GetValue(PanelTitleProperty);
+            set => SetValue(PanelTitleProperty, value);
+        }
+
+        /// <summary>
         /// Propriété de dépendance pour l'élément de navigation sélectionné
         /// </summary>
         public static readonly DependencyProperty SelectedNavigationItemProperty =
@@ -82,8 +101,7 @@ namespace Nordik_Adventure_PGI.Controls
         {
             NavigationItems = new ObservableCollection<NavigationItem>
             {
-                new NavigationItem { Id = "dashboard", Name = "Tableau de bord", Icon = "📊", IsSelected = true },
-                new NavigationItem { Id = "products", Name = "Produits", Icon = "📦" },
+                new NavigationItem { Id = "products", Name = "Produits", Icon = "📦", IsSelected = true },
                 new NavigationItem { Id = "suppliers", Name = "Fournisseurs", Icon = "🏢" },
                 new NavigationItem { Id = "restocking", Name = "Réapprovisionnement", Icon = "📈" },
                 new NavigationItem { Id = "movements", Name = "Mouvements", Icon = "🔄" },
