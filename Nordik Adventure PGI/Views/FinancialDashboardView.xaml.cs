@@ -36,6 +36,7 @@ public partial class FinancialDashboardView : Window
                 new Models.NavigationItem { Id = "payments", Name = "Paiements", Icon = "💳" },
                 new Models.NavigationItem { Id = "purchases", Name = "Achats", Icon = "🛒" },
                 new Models.NavigationItem { Id = "invoices", Name = "Factures", Icon = "📄" },
+                new Models.NavigationItem { Id = "accounting", Name = "Comptabilité", Icon = "🧮" },
                 new Models.NavigationItem { Id = "expenses", Name = "Dépenses", Icon = "💸" },
                 new Models.NavigationItem { Id = "financial-reports", Name = "Rapports Financiers", Icon = "📈" }
             };
@@ -67,6 +68,7 @@ public partial class FinancialDashboardView : Window
             "invoices" => new InvoicesPage(),
             "payments" => new PaymentsPage(),
             "purchases" => new PurchasesPage(),
+            "accounting" => new AccountingPage(),
             _ => new FinancialOverviewPage()
         };
 
@@ -75,4 +77,6 @@ public partial class FinancialDashboardView : Window
             MainContentControl.Content = pageContent;
         }
     }
+
+
 }

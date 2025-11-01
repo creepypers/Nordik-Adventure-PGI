@@ -4,8 +4,11 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
-             d:DesignHeight="160" d:DesignWidth="280"
-             MinWidth="240">
+             d:DesignHeight="180" d:DesignWidth="320"
+             MinWidth="{Binding CardMinWidth, RelativeSource={RelativeSource Self}}"
+             MaxWidth="{Binding CardMaxWidth, RelativeSource={RelativeSource Self}}"
+             MinHeight="{Binding CardMinHeight, RelativeSource={RelativeSource Self}}"
+             MaxHeight="{Binding CardMaxHeight, RelativeSource={RelativeSource Self}}">
     
     <UserControl.Resources>
         <ResourceDictionary>
@@ -62,10 +65,11 @@
         </ResourceDictionary>
     </UserControl.Resources>
     
-    <Grid>
-        <Grid.RenderTransform>
-            <ScaleTransform x:Name="CardTransform" ScaleX="1" ScaleY="1" CenterX="150" CenterY="80"/>
-        </Grid.RenderTransform>
+    <Viewbox Stretch="Uniform" StretchDirection="Both">
+        <Grid Width="320" Height="180">
+            <Grid.RenderTransform>
+                <ScaleTransform x:Name="CardTransform" ScaleX="1" ScaleY="1" CenterX="160" CenterY="90"/>
+            </Grid.RenderTransform>
         
         <!-- Forme blob avec Border et coins arrondis asymétriques -->
         <Border x:Name="BlobBorder"
@@ -82,11 +86,11 @@
             </Border.Effect>
             
             <!-- Contenu de la carte avec clipping -->
-            <Grid Margin="18,14">
+            <Grid Margin="8,5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" MinHeight="50"/>
+                    <RowDefinition Height="Auto" MinHeight="25"/>
                 </Grid.RowDefinitions>
                 
                 <!-- Icône -->
@@ -94,11 +98,11 @@
                         HorizontalAlignment="Left"
                         VerticalAlignment="Top"
                         Background="{StaticResource PrimaryBackgroundBrush}"
-                        CornerRadius="16"
-                        Width="32" Height="32"
-                        Margin="0,0,0,8">
+                        CornerRadius="12"
+                        Width="24" Height="24"
+                        Margin="0,0,0,4">
                     <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Icon}"
-                              FontSize="18"
+                              FontSize="14"
                               HorizontalAlignment="Center"
                               VerticalAlignment="Center"/>
                 </Border>
@@ -107,37 +111,41 @@
                 <Grid Grid.Row="1" 
                       VerticalAlignment="Center"
                       HorizontalAlignment="Center"
-                      Margin="0,8">
-                    <Viewbox MaxWidth="260" MaxHeight="75" StretchDirection="DownOnly">
+                      Margin="0,4">
+                    <Viewbox MaxWidth="280" MaxHeight="65" StretchDirection="DownOnly">
                         <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Value}"
                                   FontFamily="{StaticResource NordikFontFamily}"
-                                  FontSize="48"
+                                  FontSize="36"
                                   FontWeight="Bold"
                                   Foreground="{StaticResource TextPrimaryBrush}"
                                   HorizontalAlignment="Center"
                                   VerticalAlignment="Center"
                                   TextAlignment="Center"
-                                  Padding="5,0"/>
+                                  Padding="2,0"/>
                     </Viewbox>
                 </Grid>
                 
                 <!-- Titre -->
-                <TextBlock Grid.Row="2" 
-                          Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Title}"
-                          FontFamily="{StaticResource NordikFontFamily}"
-                          FontSize="12"
-                          FontWeight="Medium"
-                          Foreground="{StaticResource TextSecondaryBrush}"
-                          HorizontalAlignment="Center"
-                          VerticalAlignment="Center"
-                          TextAlignment="Center"
-                          TextWrapping="Wrap"
-                          LineHeight="16"
-                          MaxHeight="48"
-                          Margin="0,4,0,0"/>
+                <Viewbox Grid.Row="2" 
+                        MaxHeight="45" 
+                        StretchDirection="DownOnly"
+                        Margin="0,2,0,0">
+                    <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=Title}"
+                              FontFamily="{StaticResource NordikFontFamily}"
+                              FontSize="12"
+                              FontWeight="Medium"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              TextAlignment="Center"
+                              TextWrapping="Wrap"
+                              LineHeight="16"
+                              Padding="3,0"/>
+                </Viewbox>
             </Grid>
         </Border>
-    </Grid>
+        </Grid>
+    </Viewbox>
     
     <UserControl.Triggers>
         <EventTrigger RoutedEvent="MouseEnter">

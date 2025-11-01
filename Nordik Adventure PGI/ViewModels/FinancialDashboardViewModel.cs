@@ -197,6 +197,76 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
     public ObservableCollection<Nordik_Adventure_PGI.Models.Payment> Payments { get; set; }
     public ObservableCollection<Nordik_Adventure_PGI.Models.Invoice> Invoices { get; set; }
 
+    #region Propriétés pour les pages financières
+
+    // Propriétés pour PurchasesPage
+    private int _pendingOrdersCount;
+    public int PendingOrdersCount
+    {
+        get => _pendingOrdersCount;
+        set => SetProperty(ref _pendingOrdersCount, value);
+    }
+
+    private int _confirmedOrdersCount;
+    public int ConfirmedOrdersCount
+    {
+        get => _confirmedOrdersCount;
+        set => SetProperty(ref _confirmedOrdersCount, value);
+    }
+
+    private decimal _totalOrdersAmount;
+    public decimal TotalOrdersAmount
+    {
+        get => _totalOrdersAmount;
+        set => SetProperty(ref _totalOrdersAmount, value);
+    }
+
+    // Propriétés pour InvoicesPage
+    private int _paidInvoicesCount;
+    public int PaidInvoicesCount
+    {
+        get => _paidInvoicesCount;
+        set => SetProperty(ref _paidInvoicesCount, value);
+    }
+
+    private int _unpaidInvoicesCount;
+    public int UnpaidInvoicesCount
+    {
+        get => _unpaidInvoicesCount;
+        set => SetProperty(ref _unpaidInvoicesCount, value);
+    }
+
+    private decimal _totalInvoicesAmount;
+    public decimal TotalInvoicesAmount
+    {
+        get => _totalInvoicesAmount;
+        set => SetProperty(ref _totalInvoicesAmount, value);
+    }
+
+    // Propriétés pour PaymentsPage
+    private int _receivedPaymentsCount;
+    public int ReceivedPaymentsCount
+    {
+        get => _receivedPaymentsCount;
+        set => SetProperty(ref _receivedPaymentsCount, value);
+    }
+
+    private int _pendingPaymentsCount;
+    public int PendingPaymentsCount
+    {
+        get => _pendingPaymentsCount;
+        set => SetProperty(ref _pendingPaymentsCount, value);
+    }
+
+    private decimal _totalPaymentsAmount;
+    public decimal TotalPaymentsAmount
+    {
+        get => _totalPaymentsAmount;
+        set => SetProperty(ref _totalPaymentsAmount, value);
+    }
+
+    #endregion
+
     #endregion
 
     #region Constructeur
@@ -281,6 +351,17 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
         CustomersChange = 3;
         MonthlyOrders = 67;
         OrdersChange = 12;
+
+        // Données pour les pages financières
+        PendingOrdersCount = 8;
+        ConfirmedOrdersCount = 23;
+        TotalOrdersAmount = 45600m;
+        PaidInvoicesCount = 34;
+        UnpaidInvoicesCount = 7;
+        TotalInvoicesAmount = 67800m;
+        ReceivedPaymentsCount = 28;
+        PendingPaymentsCount = 5;
+        TotalPaymentsAmount = 52300m;
 
         LoadSampleTopCustomers();
         LoadSampleAlerts();

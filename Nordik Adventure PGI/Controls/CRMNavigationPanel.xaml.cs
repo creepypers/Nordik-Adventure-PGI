@@ -8,6 +8,7 @@ namespace Nordik_Adventure_PGI.Controls
         public event RoutedEventHandler? DashboardClicked;
         public event RoutedEventHandler? CustomersClicked;
         public event RoutedEventHandler? InteractionsClicked;
+        public event RoutedEventHandler? MarketingCampaignsClicked;
         public event RoutedEventHandler? SalesReportsClicked;
 
         public CRMNavigationPanel()
@@ -28,6 +29,11 @@ namespace Nordik_Adventure_PGI.Controls
         private void Interactions_Click(object sender, RoutedEventArgs e)
         {
             InteractionsClicked?.Invoke(this, e);
+        }
+
+        private void MarketingCampaigns_Click(object sender, RoutedEventArgs e)
+        {
+            MarketingCampaignsClicked?.Invoke(this, e);
         }
 
         private void SalesReports_Click(object sender, RoutedEventArgs e)

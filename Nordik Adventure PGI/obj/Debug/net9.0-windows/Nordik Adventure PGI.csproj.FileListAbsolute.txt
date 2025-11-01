@@ -116,3 +116,11 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.g.cs

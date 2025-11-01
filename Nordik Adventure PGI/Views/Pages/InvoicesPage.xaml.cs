@@ -47,10 +47,27 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void AddInvoice_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Fonctionnalité d'ajout de facture à venir", 
-                          "Information", 
-                          MessageBoxButton.OK, 
-                          MessageBoxImage.Information);
+            OpenAddInvoiceWindow();
+        }
+
+        private void AddInvoiceFromActions_Click(object sender, RoutedEventArgs e)
+        {
+            OpenAddInvoiceWindow();
+        }
+
+        private void OpenAddInvoiceWindow()
+        {
+            var addInvoiceWindow = new AddInvoiceWindow();
+            addInvoiceWindow.Owner = Window.GetWindow(this);
+            
+            if (addInvoiceWindow.ShowDialog() == true)
+            {
+                // Actualiser la liste des factures si nécessaire
+                MessageBox.Show("Facture ajoutée avec succès ! La liste sera actualisée.", 
+                              "Succès", 
+                              MessageBoxButton.OK, 
+                              MessageBoxImage.Information);
+            }
         }
 
         private void ViewSelected_Click(object sender, RoutedEventArgs e)

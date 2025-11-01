@@ -53,6 +53,34 @@ namespace Nordik_Adventure_PGI.Controls
             DependencyProperty.Register(nameof(GradientBrush), typeof(Brush), typeof(BlobCard), 
                 new PropertyMetadata(null));
 
+        /// <summary>
+        /// Largeur minimale de la carte
+        /// </summary>
+        public static readonly DependencyProperty CardMinWidthProperty =
+            DependencyProperty.Register(nameof(CardMinWidth), typeof(double), typeof(BlobCard), 
+                new PropertyMetadata(200.0));
+
+        /// <summary>
+        /// Largeur maximale de la carte
+        /// </summary>
+        public static readonly DependencyProperty CardMaxWidthProperty =
+            DependencyProperty.Register(nameof(CardMaxWidth), typeof(double), typeof(BlobCard), 
+                new PropertyMetadata(400.0));
+
+        /// <summary>
+        /// Hauteur minimale de la carte
+        /// </summary>
+        public static readonly DependencyProperty CardMinHeightProperty =
+            DependencyProperty.Register(nameof(CardMinHeight), typeof(double), typeof(BlobCard), 
+                new PropertyMetadata(100.0));
+
+        /// <summary>
+        /// Hauteur maximale de la carte
+        /// </summary>
+        public static readonly DependencyProperty CardMaxHeightProperty =
+            DependencyProperty.Register(nameof(CardMaxHeight), typeof(double), typeof(BlobCard), 
+                new PropertyMetadata(200.0));
+
         #endregion
 
         #region Properties
@@ -109,6 +137,42 @@ namespace Nordik_Adventure_PGI.Controls
         {
             get => (Brush)GetValue(GradientBrushProperty);
             private set => SetValue(GradientBrushProperty, value);
+        }
+
+        /// <summary>
+        /// Largeur minimale de la carte
+        /// </summary>
+        public double CardMinWidth
+        {
+            get => (double)GetValue(CardMinWidthProperty);
+            set => SetValue(CardMinWidthProperty, value);
+        }
+
+        /// <summary>
+        /// Largeur maximale de la carte
+        /// </summary>
+        public double CardMaxWidth
+        {
+            get => (double)GetValue(CardMaxWidthProperty);
+            set => SetValue(CardMaxWidthProperty, value);
+        }
+
+        /// <summary>
+        /// Hauteur minimale de la carte
+        /// </summary>
+        public double CardMinHeight
+        {
+            get => (double)GetValue(CardMinHeightProperty);
+            set => SetValue(CardMinHeightProperty, value);
+        }
+
+        /// <summary>
+        /// Hauteur maximale de la carte
+        /// </summary>
+        public double CardMaxHeight
+        {
+            get => (double)GetValue(CardMaxHeightProperty);
+            set => SetValue(CardMaxHeightProperty, value);
         }
 
         #endregion

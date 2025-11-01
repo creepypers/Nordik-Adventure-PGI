@@ -1,0 +1,131 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.AddInvoiceItemWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter un Article"
+        Height="400" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource NordikDialogStyle}"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}" Margin="25">
+        <StackPanel>
+            
+            <!-- En-tête -->
+            <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                    CornerRadius="12"
+                    Padding="20"
+                    Margin="0,0,0,20">
+                <Border.Effect>
+                    <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                      BlurRadius="6" 
+                                      ShadowDepth="1" 
+                                      Opacity="0.2"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="🛍️ Nouvel Article" 
+                               Style="{StaticResource NordikHeading3Style}"
+                               Margin="0,0,0,5"/>
+                    <TextBlock Text="Ajoutez un article ou service à la facture" 
+                               Style="{StaticResource NordikBodyTextSecondaryStyle}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Formulaire -->
+            <StackPanel>
+                <!-- Description -->
+                <StackPanel Margin="0,0,0,15">
+                    <TextBlock Text="Description *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="DescriptionComboBox" 
+                              Style="{StaticResource NordikComboBoxStyle}"
+                              IsEditable="True">
+                        <ComboBoxItem Content="Excursion Randonnée Glaciaire - 1 jour"/>
+                        <ComboBoxItem Content="Excursion Randonnée Glaciaire - 2 jours"/>
+                        <ComboBoxItem Content="Excursion Randonnée Glaciaire - 3 jours"/>
+                        <ComboBoxItem Content="Location équipement complet"/>
+                        <ComboBoxItem Content="Location équipement partiel"/>
+                        <ComboBoxItem Content="Guide professionnel - journée"/>
+                        <ComboBoxItem Content="Transport aller-retour"/>
+                        <ComboBoxItem Content="Hébergement en refuge"/>
+                        <ComboBoxItem Content="Repas et collations"/>
+                        <ComboBoxItem Content="Assurance aventure"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Quantité et Prix -->
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Quantité *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox x:Name="QuantityTextBox" 
+                                 Style="{StaticResource NordikTextBoxStyle}"
+                                 Text="1"
+                                 TextChanged="QuantityOrPrice_TextChanged"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="Prix Unitaire (€) *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox x:Name="UnitPriceTextBox" 
+                                 Style="{StaticResource NordikTextBoxStyle}"
+                                 Text="0,00"
+                                 TextChanged="QuantityOrPrice_TextChanged"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Total calculé -->
+                <Border Background="{StaticResource InterfaceElementsBrush}"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Text="Total de l'article :" 
+                                   Style="{StaticResource NordikBodyTextStyle}"
+                                   VerticalAlignment="Center"/>
+                        
+                        <TextBlock x:Name="TotalTextBlock" 
+                                   Text="0,00 €" 
+                                   Style="{StaticResource NordikHeading3Style}"
+                                   Grid.Column="1"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Boutons -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="1" 
+                            Content="❌ Annuler"
+                            Style="{StaticResource NordikSecondaryButtonStyle}"
+                            Margin="0,0,10,0"
+                            Click="Cancel_Click"/>
+                    
+                    <Button Grid.Column="2" 
+                            Content="✅ Ajouter"
+                            Style="{StaticResource NordikButtonStyle}"
+                            Click="Add_Click"/>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -52,4 +52,6 @@ public partial class StockDashboardView : Window
             MainContentControl.Content = pageContent;
         }
     }
+
+
 }

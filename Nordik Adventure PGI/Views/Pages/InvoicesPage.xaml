@@ -35,13 +35,7 @@
                                   Foreground="{StaticResource TextSecondaryBrush}"/>
                     </StackPanel>
                     
-                    <Button Grid.Column="1"
-                            Content="➕ Nouvelle Facture"
-                            Style="{StaticResource NordikButtonStyle}"
-                            Padding="20,12"
-                            FontSize="14"
-                            FontWeight="SemiBold"
-                            Click="AddInvoice_Click"/>
+                
                 </Grid>
                 
                 <!-- Cartes récapitulatives -->
@@ -136,18 +130,49 @@
                 <Grid Margin="0,0,0,20">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     
                     <Button x:Name="ViewSelectedButton"
-                           Content="👁️ Voir les détails"
+                           Content="👁️ Détail Facture"
                            Style="{StaticResource NordikButtonStyle}"
                            Padding="12,8"
                            FontSize="13"
                            IsEnabled="False"
+                           Margin="0,0,10,0"
                            Click="ViewSelected_Click"/>
                     
-                    <TextBlock Grid.Column="1"
+                    <Button x:Name="AddInvoiceButton"
+                           Grid.Column="1"
+                           Content="➕ Ajouter Facture"
+                          Style="{StaticResource NordikButtonStyle}"
+                           Padding="12,8"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           Click="AddInvoiceFromActions_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="8"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Opacity" Value="0.9"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Opacity" Value="0.8"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    
+                    <TextBlock Grid.Column="2"
                               x:Name="SelectionInfo"
                               Text="Sélectionnez une facture pour voir les détails"
                               FontFamily="{StaticResource NordikFontFamily}"
