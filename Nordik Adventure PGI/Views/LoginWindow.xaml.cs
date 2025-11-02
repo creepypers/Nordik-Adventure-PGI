@@ -34,11 +34,7 @@ namespace Nordik_Adventure_PGI.Views
             this.Close();
         }
 
-        private void Register_Click(object sender, MouseButtonEventArgs e)
-        {
-            var registerWindow = new RegisterWindow();
-            registerWindow.ShowDialog();
-        }
+        // Méthode Register_Click supprimée car la page d'inscription n'existe plus
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {

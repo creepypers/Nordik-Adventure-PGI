@@ -108,7 +108,7 @@ namespace Nordik_Adventure_PGI.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/Nordik Adventure PGI;V1.0.0.0;component/views/addinteractionwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/Nordik Adventure PGI;component/views/addinteractionwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\AddInteractionWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

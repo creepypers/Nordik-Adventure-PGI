@@ -84,10 +84,9 @@
         <controls:HeaderSection Grid.Row="0" Grid.ColumnSpan="3"/>
 
         <!-- Side Navigation -->
-        <controls:SideNavigationPanel Grid.Row="1" Grid.Column="0" 
-                                      x:Name="SideNavigation"
-                                      PanelTitle="Gestion Financière"
-                                      NavigationChanged="SideNavigation_NavigationChanged"/>
+        <controls:FinancialNavigationPanel Grid.Row="1" Grid.Column="0" 
+                                          x:Name="SideNavigation"
+                                          NavigationChanged="SideNavigation_NavigationChanged"/>
 
         <!-- Main Content Area -->
         <ContentControl Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"

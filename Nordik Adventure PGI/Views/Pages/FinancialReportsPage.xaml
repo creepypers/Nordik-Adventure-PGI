@@ -15,14 +15,14 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
             <StackPanel>
                 <!-- En-tête -->
-                <TextBlock Text="📈 États Financiers"
+                <TextBlock Text="📈 Rapports Financiers et Stock"
                           FontFamily="{StaticResource NordikFontFamily}"
                           FontSize="28"
                           FontWeight="Bold"
                           Foreground="{StaticResource TextPrimaryBrush}"
                           Margin="0,0,0,10"/>
                 
-                <TextBlock Text="Vue d'ensemble de la santé financière de l'entreprise"
+                <TextBlock Text="États financiers, valorisation du stock et rapports de gestion"
                           FontFamily="{StaticResource NordikFontFamily}"
                           FontSize="14"
                           Foreground="{StaticResource TextSecondaryBrush}"
@@ -40,28 +40,28 @@
                     <controls:BlobCard Grid.Column="0"
                                       Icon="💰"
                                       Title="Ventes totales"
-                                      Value="0,00 $"
+                                      Value="125 450,00 €"
                                       Height="140"
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="1"
-                                      Icon="📉"
-                                      Title="Dépenses totales"
-                                      Value="0,00 $"
+                                      Icon="📦"
+                                      Title="Valeur Stock"
+                                      Value="89 320,00 €"
                                       Height="140"
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="2"
                                       Icon="📊"
                                       Title="Marge brute"
-                                      Value="0,00 $"
+                                      Value="45 230,00 €"
                                       Height="140"
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="3"
                                       Icon="📈"
                                       Title="Profit net"
-                                      Value="0,00 $"
+                                      Value="28 750,00 €"
                                       Height="140"/>
                 </Grid>
                 
@@ -190,6 +190,146 @@
                         </Grid>
                     </StackPanel>
                 </Border>
+                
+                <!-- Section Rapports de Stock -->
+                <TextBlock Text="📦 Rapports de Stock et Inventaire"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="22"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,20,0,20"/>
+                
+                <!-- Types de rapports de stock -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Rapport de stock -->
+                    <Border Grid.Column="0" Grid.Row="0"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="0,0,10,10">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="📊 Rapport de Stock"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="18"
+                                      FontWeight="SemiBold"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="État actuel des stocks par catégorie"
+                                      FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            <Button Content="📋 Générer le rapport"
+                                   Style="{StaticResource NordikButtonStyle}"
+                                   Height="35"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Rapport de mouvements -->
+                    <Border Grid.Column="1" Grid.Row="0"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="10,0,0,10">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="🔄 Rapport de Mouvements"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="18"
+                                      FontWeight="SemiBold"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="Historique des entrées et sorties"
+                                      FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            <Button Content="📈 Générer le rapport"
+                                   Style="{StaticResource NordikButtonStyle}"
+                                   Height="35"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Rapport de valorisation -->
+                    <Border Grid.Column="0" Grid.Row="1"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="0,10,10,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="💰 Rapport de Valorisation"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="18"
+                                      FontWeight="SemiBold"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="Valeur totale du stock par fournisseur"
+                                      FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            <Button Content="💎 Générer le rapport"
+                                   Style="{StaticResource NordikButtonStyle}"
+                                   Height="35"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Rapport fournisseurs -->
+                    <Border Grid.Column="1" Grid.Row="1"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="10,10,0,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="🏢 Rapport Fournisseurs"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="18"
+                                      FontWeight="SemiBold"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="Performance et commandes par fournisseur"
+                                      FontSize="12"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            <Button Content="🏪 Générer le rapport"
+                                   Style="{StaticResource NordikButtonStyle}"
+                                   Height="35"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </StackPanel>
         </ScrollViewer>
     </Grid>

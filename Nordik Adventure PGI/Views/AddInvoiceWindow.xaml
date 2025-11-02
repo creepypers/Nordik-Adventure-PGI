@@ -142,65 +142,121 @@
                         <!-- En-tête du tableau -->
                         <Border Background="{StaticResource AccentColorBrush}"
                                 CornerRadius="8,8,0,0"
-                                Padding="15,10">
+                                Padding="15,12">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="2*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="60"/>
                                 </Grid.ColumnDefinitions>
                                 
-                                <TextBlock Grid.Column="0" Text="Description" FontWeight="Bold" Foreground="White"/>
-                                <TextBlock Grid.Column="1" Text="Quantité" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                                <TextBlock Grid.Column="2" Text="Prix Unitaire" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                                <TextBlock Grid.Column="3" Text="Total" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                                <TextBlock Grid.Column="4" Text="Actions" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Column="0" 
+                                           Text="Description" 
+                                           FontWeight="Bold" 
+                                           Foreground="White"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="1" 
+                                           Text="Quantité" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="2" 
+                                           Text="Prix Unitaire" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="3" 
+                                           Text="Total" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="4" 
+                                           Text="🗑️" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
                             </Grid>
                         </Border>
                         
-                        <!-- Liste des articles -->
+                        <!-- Liste des articles avec scroll -->
                         <Border Background="White"
                                 BorderBrush="{StaticResource InterfaceElementsBrush}"
                                 BorderThickness="1,0,1,1"
                                 CornerRadius="0,0,8,8"
-                                MinHeight="150">
-                            <ListView x:Name="ItemsListView"
-                                      Background="Transparent"
-                                      BorderThickness="0"
-                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                                <ListView.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Padding="15,10"
-                                                BorderBrush="{StaticResource InterfaceElementsBrush}"
-                                                BorderThickness="0,0,0,1">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="2*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                
-                                                <TextBlock Grid.Column="0" Text="{Binding Description}" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="1" Text="{Binding Quantity}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="2" Text="{Binding UnitPrice, StringFormat='{}{0:C}'}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                <TextBlock Grid.Column="3" Text="{Binding Total, StringFormat='{}{0:C}'}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Medium"/>
-                                                <Button Grid.Column="4" 
-                                                        Content="🗑️" 
-                                                        Background="Transparent"
-                                                        BorderThickness="0"
-                                                        Padding="8"
-                                                        Cursor="Hand"
-                                                        Click="RemoveItem_Click"
-                                                        Tag="{Binding}"/>
-                                            </Grid>
-                                        </Border>
-                                    </DataTemplate>
-                                </ListView.ItemTemplate>
-                            </ListView>
+                                Height="200">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <ListView x:Name="ItemsListView"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Padding="15,12"
+                                                    BorderBrush="{StaticResource InterfaceElementsBrush}"
+                                                    BorderThickness="0,0,0,1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="300"/>
+                                                        <ColumnDefinition Width="100"/>
+                                                        <ColumnDefinition Width="120"/>
+                                                        <ColumnDefinition Width="120"/>
+                                                        <ColumnDefinition Width="60"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    
+                                                    <TextBlock Grid.Column="0" 
+                                                               Text="{Binding Description}" 
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               FontWeight="Medium"/>
+                                                    
+                                                    <TextBlock Grid.Column="1" 
+                                                               Text="{Binding Quantity}" 
+                                                               HorizontalAlignment="Center" 
+                                                               VerticalAlignment="Center"
+                                                               FontSize="14"/>
+                                                    
+                                                    <TextBlock Grid.Column="2" 
+                                                               Text="{Binding UnitPrice, StringFormat='{}{0:C}'}" 
+                                                               HorizontalAlignment="Center" 
+                                                               VerticalAlignment="Center"
+                                                               FontSize="14"/>
+                                                    
+                                                    <TextBlock Grid.Column="3" 
+                                                               Text="{Binding Total, StringFormat='{}{0:C}'}" 
+                                                               HorizontalAlignment="Center" 
+                                                               VerticalAlignment="Center" 
+                                                               FontWeight="Bold"
+                                                               FontSize="14"
+                                                               Foreground="{StaticResource AccentColorBrush}"/>
+                                                    
+                                                    <Button Grid.Column="4" 
+                                                            Content="🗑️" 
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Padding="8"
+                                                            Cursor="Hand"
+                                                            Click="RemoveItem_Click"
+                                                            Tag="{Binding}"
+                                                            ToolTip="Supprimer cet article"
+                                                            HorizontalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </ScrollViewer>
                         </Border>
                     </StackPanel>
                 </Border>

@@ -105,7 +105,6 @@ namespace Nordik_Adventure_PGI.Controls
                 new NavigationItem { Id = "suppliers", Name = "Fournisseurs", Icon = "🏢" },
                 new NavigationItem { Id = "restocking", Name = "Réapprovisionnement", Icon = "📈" },
                 new NavigationItem { Id = "movements", Name = "Mouvements", Icon = "🔄" },
-                new NavigationItem { Id = "reports", Name = "Rapports", Icon = "📋" }
             };
 
             // Sélectionner le premier élément par défaut

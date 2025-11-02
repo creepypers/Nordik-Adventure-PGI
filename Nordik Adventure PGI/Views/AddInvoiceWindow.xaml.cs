@@ -65,7 +65,11 @@ namespace Nordik_Adventure_PGI.Views
             var addItemWindow = new AddInvoiceItemWindow();
             if (addItemWindow.ShowDialog() == true)
             {
-                Items.Add(addItemWindow.InvoiceItem);
+                // Ajouter tous les articles sélectionnés
+                foreach (var item in addItemWindow.InvoiceItems)
+                {
+                    Items.Add(item);
+                }
             }
         }
 

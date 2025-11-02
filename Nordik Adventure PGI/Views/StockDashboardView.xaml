@@ -86,7 +86,7 @@
         <!-- Side Navigation -->
         <controls:SideNavigationPanel Grid.Row="1" Grid.Column="0" 
                                       x:Name="SideNavigation"
-                                      NavigationChanged="SideNavigation_NavigationChanged"/>
+                                      NavigationChanged="SideNavigation_NavigationChanged" Loaded="SideNavigation_Loaded"/>
 
         <!-- Main Content Area -->
         <ContentControl Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"

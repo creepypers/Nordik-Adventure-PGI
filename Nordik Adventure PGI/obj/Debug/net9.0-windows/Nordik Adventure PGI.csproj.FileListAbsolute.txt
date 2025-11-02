@@ -30,7 +30,6 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.g.cs
@@ -49,7 +48,6 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Resources\NordikAdventuresTheme.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.baml
@@ -72,9 +70,7 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ModuleSelectionWindow.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ModuleSelectionWindow.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.sourcelink.json
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.g.cs
@@ -109,10 +105,8 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RegisterWindow.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RegisterWindow.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.baml
@@ -124,3 +118,7 @@ C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.g.cs
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.baml
 C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentRecordingPage.baml
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentRecordingPage.g.cs

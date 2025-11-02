@@ -69,8 +69,12 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void AddUser_Click(object sender, RoutedEventArgs e)
         {
-            var registerWindow = new RegisterWindow();
-            if (registerWindow.ShowDialog() == true)
+            // Fonctionnalité d'ajout d'utilisateur simplifiée
+            MessageBox.Show("Fonctionnalité d'ajout d'utilisateur à implémenter", "Information", 
+                          MessageBoxButton.OK, MessageBoxImage.Information);
+            
+            // Simuler l'ajout d'un utilisateur pour la démo
+            if (true) // Remplace le registerWindow.ShowDialog() == true
             {
                 // Recharger la liste
                 LoadSampleData();

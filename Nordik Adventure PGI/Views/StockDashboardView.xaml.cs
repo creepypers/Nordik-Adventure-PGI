@@ -43,7 +43,6 @@ public partial class StockDashboardView : Window
             "suppliers" => new SuppliersPage(),
             "restocking" => new RestockingPage(),
             "movements" => new MovementsPage(),
-            "reports" => new ReportsPage(),
             _ => new ProductsPage()
         };
 
@@ -53,5 +52,8 @@ public partial class StockDashboardView : Window
         }
     }
 
+    private void SideNavigation_Loaded(object sender, RoutedEventArgs e)
+    {
 
+    }
 }

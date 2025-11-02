@@ -42,8 +42,10 @@ namespace Nordik_Adventure_PGI.Controls
             {
                 new NavigationItem { Id = "Dashboard", Name = "Tableau de bord", Icon = "📊", IsSelected = true },
                 new NavigationItem { Id = "SalesPage", Name = "Ventes", Icon = "💰" },
+                new NavigationItem { Id = "CustomerOrdersPage", Name = "Commandes Clients", Icon = "📋" },
                 new NavigationItem { Id = "InvoicesPage", Name = "Factures", Icon = "📄" },
                 new NavigationItem { Id = "PaymentsPage", Name = "Paiements", Icon = "💳" },
+                new NavigationItem { Id = "PaymentRecordingPage", Name = "Enregistrer Paiements", Icon = "💰" },
                 new NavigationItem { Id = "PurchasesPage", Name = "Achats", Icon = "🛒" },
                 new NavigationItem { Id = "ExpensesPage", Name = "Dépenses", Icon = "💸" },
                 new NavigationItem { Id = "AccountingPage", Name = "Comptabilité", Icon = "📚" },
@@ -70,6 +72,14 @@ namespace Nordik_Adventure_PGI.Controls
                     newItem.IsSelected = true;
                     panel.NavigationChanged?.Invoke(panel, newItem);
                 }
+            }
+        }
+
+        private void NavigationListBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (e.AddedItems.Count > 0 && e.AddedItems[0] is NavigationItem selectedItem)
+            {
+                SelectedNavigationItem = selectedItem;
             }
         }
     }

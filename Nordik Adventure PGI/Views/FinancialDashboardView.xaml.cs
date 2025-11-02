@@ -16,40 +16,16 @@ public partial class FinancialDashboardView : Window
 
     private void FinancialDashboardView_Loaded(object sender, RoutedEventArgs e)
     {
-        // Initialiser la navigation pour le module financier
-        InitializeFinancialNavigation();
-        
-        // Charger la page Vue d'ensemble par défaut au démarrage
-        NavigateToPage("overview");
-    }
-
-    /// <summary>
-    /// Initialise les éléments de navigation spécifiques au module financier
-    /// </summary>
-    private void InitializeFinancialNavigation()
-    {
-        if (SideNavigation != null)
-        {
-            SideNavigation.NavigationItems = new System.Collections.ObjectModel.ObservableCollection<Models.NavigationItem>
-            {
-                new Models.NavigationItem { Id = "overview", Name = "Vue d'ensemble", Icon = "📊", IsSelected = true },
-                new Models.NavigationItem { Id = "payments", Name = "Paiements", Icon = "💳" },
-                new Models.NavigationItem { Id = "purchases", Name = "Achats", Icon = "🛒" },
-                new Models.NavigationItem { Id = "invoices", Name = "Factures", Icon = "📄" },
-                new Models.NavigationItem { Id = "accounting", Name = "Comptabilité", Icon = "🧮" },
-                new Models.NavigationItem { Id = "expenses", Name = "Dépenses", Icon = "💸" },
-                new Models.NavigationItem { Id = "financial-reports", Name = "Rapports Financiers", Icon = "📈" }
-            };
-        }
+        // Charger la page Tableau de bord par défaut au démarrage
+        NavigateToPage("Dashboard");
     }
 
     /// <summary>
     /// Gestionnaire de changement de navigation
     /// </summary>
-    private void SideNavigation_NavigationChanged(object sender, RoutedEventArgs e)
+    private void SideNavigation_NavigationChanged(object sender, Models.NavigationItem selectedItem)
     {
-        var navigationId = SideNavigation.GetSelectedNavigationId();
-        NavigateToPage(navigationId);
+        NavigateToPage(selectedItem?.Id);
     }
 
     /// <summary>
@@ -62,6 +38,16 @@ public partial class FinancialDashboardView : Window
 
         object? pageContent = pageId switch
         {
+            "Dashboard" => new FinancialOverviewPage(),
+            "SalesPage" => new SalesPage(),
+            "CustomerOrdersPage" => new CustomerOrdersPage(),
+            "InvoicesPage" => new InvoicesPage(),
+            "PaymentsPage" => new PaymentsPage(),
+            "PaymentRecordingPage" => new PaymentRecordingPage(),
+            "PurchasesPage" => new PurchasesPage(),
+            "ExpensesPage" => new ExpensesPage(),
+            "AccountingPage" => new AccountingPage(),
+            "ReportsPage" => new FinancialReportsPage(),
             "overview" => new FinancialOverviewPage(),
             "financial-reports" => new FinancialReportsPage(),
             "expenses" => new ExpensesPage(),
