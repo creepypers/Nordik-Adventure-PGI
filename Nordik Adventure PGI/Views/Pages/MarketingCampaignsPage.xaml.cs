@@ -6,6 +6,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Nordik_Adventure_PGI.ViewModels;
+using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Views;
 
 namespace Nordik_Adventure_PGI.Views.Pages
 {
@@ -47,7 +49,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             if (ViewModel != null)
             {
-                ViewModel.LoadSampleData();
+                ViewModel.LoadCampaigns();
             }
         }
 
@@ -56,12 +58,21 @@ namespace Nordik_Adventure_PGI.Views.Pages
             if (ViewModel == null) return;
 
             var searchText = SearchBox.Text.ToLower();
-            var filtered = ViewModel.Campaigns.Where(camp =>
-                camp.Name.ToLower().Contains(searchText) ||
-                camp.Description.ToLower().Contains(searchText)
-            ).ToList();
+            
+            if (string.IsNullOrEmpty(searchText))
+            {
+                // Reset to show all campaigns
+                CampaignsDataGrid.ItemsSource = ViewModel.Campaigns;
+            }
+            else
+            {
+                var filtered = ViewModel.Campaigns.Where(camp =>
+                    camp.Name.ToLower().Contains(searchText) ||
+                    camp.Description.ToLower().Contains(searchText)
+                ).ToList();
 
-            CampaignsDataGrid.ItemsSource = filtered;
+                CampaignsDataGrid.ItemsSource = filtered;
+            }
         }
 
         private void ViewSelected_Click(object sender, RoutedEventArgs e)
@@ -74,31 +85,43 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void AddCampaign_Click(object sender, RoutedEventArgs e)
         {
-            var addCampaignWindow = new AddMarketingCampaignWindow();
-            addCampaignWindow.Owner = Window.GetWindow(this);
-            
-            if (addCampaignWindow.ShowDialog() == true)
+            try
             {
-                // Actualiser la liste des campagnes
-                LoadCampaigns();
-                MessageBox.Show("Campagne ajoutée avec succès !", 
-                              "Succès", 
+                var addCampaignWindow = new AddMarketingCampaignWindow();
+                addCampaignWindow.Owner = Window.GetWindow(this);
+                
+                if (addCampaignWindow.ShowDialog() == true && addCampaignWindow.Campaign != null)
+                {
+                    // Add the campaign using the service
+                    ViewModel.CreateCampaign(addCampaignWindow.Campaign);
+                    
+                    MessageBox.Show("Campagne ajoutée avec succès !", 
+                                  "Succès", 
+                                  MessageBoxButton.OK, 
+                                  MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors de l'ajout de la campagne: {ex.Message}", 
+                              "Erreur", 
                               MessageBoxButton.OK, 
-                              MessageBoxImage.Information);
+                              MessageBoxImage.Error);
             }
         }
 
         private void ViewCampaignDetails(MarketingCampaign campaign)
         {
             MessageBox.Show($"Détails de la campagne:\n\n" +
+                          $"ID: {campaign.CampaignId}\n" +
                           $"Nom: {campaign.Name}\n" +
                           $"Description: {campaign.Description}\n" +
+                          $"Type: {campaign.Type}\n" +
                           $"Statut: {campaign.Status}\n" +
-                          $"Budget: {campaign.Budget:C}\n" +
-                          $"Dépensé: {campaign.Spent:C}\n" +
-                          $"Impressions: {campaign.Impressions:N0}\n" +
-                          $"Conversions: {campaign.Conversions:N0}\n" +
-                          $"ROI: {campaign.ROI:P1}",
+                          $"Budget: {campaign.FormattedBudget}\n" +
+                          $"Période: {campaign.PeriodText}\n" +
+                          $"Clients ciblés: {campaign.TargetCustomersCount}\n" +
+                          $"Créé par: {campaign.CreatedBy}",
                           "Détails de la campagne",
                           MessageBoxButton.OK,
                           MessageBoxImage.Information);
@@ -110,8 +133,19 @@ namespace Nordik_Adventure_PGI.Views.Pages
             
             if (sender is ComboBox comboBox && comboBox.SelectedItem is ComboBoxItem selectedItem)
             {
-                string filter = selectedItem.Content?.ToString() ?? "Toutes les campagnes";
+                string filter = selectedItem.Content?.ToString() ?? "Tous les statuts";
                 ViewModel.FilterCampaignsByStatus(filter);
+            }
+        }
+
+        private void TypeFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ViewModel == null) return;
+            
+            if (sender is ComboBox comboBox && comboBox.SelectedItem is ComboBoxItem selectedItem)
+            {
+                string filter = selectedItem.Content?.ToString() ?? "Tous les types";
+                ViewModel.FilterCampaignsByType(filter);
             }
         }
 
@@ -141,9 +175,29 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             if (sender is Button button && button.Tag is MarketingCampaign campaign)
             {
-                // TODO: Ouvrir la fenêtre d'édition de la campagne
-                MessageBox.Show($"Édition de la campagne: {campaign.Name}", "Édition", 
-                              MessageBoxButton.OK, MessageBoxImage.Information);
+                try
+                {
+                    var editCampaignWindow = new AddMarketingCampaignWindow(campaign);
+                    editCampaignWindow.Owner = Window.GetWindow(this);
+                    
+                    if (editCampaignWindow.ShowDialog() == true && editCampaignWindow.Campaign != null)
+                    {
+                        // Update the campaign using the service
+                        ViewModel.UpdateCampaign(editCampaignWindow.Campaign);
+                        
+                        MessageBox.Show("Campagne modifiée avec succès !", 
+                                      "Succès", 
+                                      MessageBoxButton.OK, 
+                                      MessageBoxImage.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Erreur lors de la modification de la campagne: {ex.Message}", 
+                                  "Erreur", 
+                                  MessageBoxButton.OK, 
+                                  MessageBoxImage.Error);
+                }
             }
         }
 
@@ -158,9 +212,19 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 
                 if (result == MessageBoxResult.Yes)
                 {
-                    ViewModel.DeleteCampaign(campaign);
-                    MessageBox.Show("Campagne supprimée avec succès", "Suppression", 
-                                  MessageBoxButton.OK, MessageBoxImage.Information);
+                    try
+                    {
+                        ViewModel.DeleteCampaign(campaign);
+                        MessageBox.Show("Campagne supprimée avec succès", "Suppression", 
+                                      MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Erreur lors de la suppression de la campagne: {ex.Message}", 
+                                      "Erreur", 
+                                      MessageBoxButton.OK, 
+                                      MessageBoxImage.Error);
+                    }
                 }
             }
         }

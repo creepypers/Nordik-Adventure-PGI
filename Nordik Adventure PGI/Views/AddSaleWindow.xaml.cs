@@ -175,57 +175,57 @@ namespace Nordik_Adventure_PGI.Views
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            // Validation
-            if (SelectedCustomer == null)
+            try
             {
-                MessageBox.Show("Veuillez sélectionner un client.", "Validation", 
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            if (Items.Count == 0)
-            {
-                MessageBox.Show("Ajoutez au moins un article à la vente.", "Validation", 
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            // Vérification finale du stock avant la vente
-            foreach (var item in Items)
-            {
-                var product = ProductService.GetProductBySku(item.ProductSku);
-                if (product == null || product.Quantity < item.Quantity)
+                // Validation
+                if (SelectedCustomer == null)
                 {
-                    MessageBox.Show($"Stock insuffisant pour {item.ProductName}. Vente annulée.", 
-                        "Stock insuffisant", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Veuillez sélectionner un client.", "Validation", 
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
+
+                if (Items.Count == 0)
+                {
+                    MessageBox.Show("Ajoutez au moins un article à la vente.", "Validation", 
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Créer la vente
+                var newSale = new Sale
+                {
+                    Date = SaleDatePicker.SelectedDate ?? DateTime.Now,
+                    CustomerName = SelectedCustomer.Name,
+                    Items = Items.ToList(),
+                    PaymentMethod = (PaymentMethodComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Comptant",
+                    PaymentStatus = (PaymentStatusComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Payé"
+                };
+
+                newSale.CalculateTotals();
+
+                // Utiliser le service pour créer la vente (qui gère automatiquement les stocks et statistiques client)
+                SaleService.CreateSale(newSale);
+                
+                CreatedSale = newSale;
+                DialogResult = true;
+                Close();
             }
-
-            // Créer la vente
-            CreatedSale = new Sale
+            catch (ArgumentException ex)
             {
-                SaleId = $"V-{DateTime.Now:yyyy}-{new Random().Next(1000, 9999)}",
-                Date = SaleDatePicker.SelectedDate ?? DateTime.Now,
-                CustomerName = SelectedCustomer.Name,
-                Items = Items.ToList(),
-                PaymentMethod = (PaymentMethodComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Comptant",
-                PaymentStatus = (PaymentStatusComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Payé"
-            };
-
-            CreatedSale.CalculateTotals();
-
-            // Mettre à jour les stocks
-            foreach (var item in Items)
-            {
-                ProductService.UpdateProductQuantity(item.ProductSku, item.Quantity);
+                MessageBox.Show(ex.Message, "Erreur de validation", 
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
             }
-
-            // Mettre à jour les statistiques du client
-            CustomerService.UpdateCustomerPurchases(SelectedCustomer.Name, CreatedSale.Total);
-
-            DialogResult = true;
-            Close();
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Erreur", 
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur inattendue lors de la création de la vente: {ex.Message}", 
+                    "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)

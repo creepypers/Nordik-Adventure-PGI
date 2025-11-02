@@ -1,6 +1,11 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Nordik_Adventure_PGI.Services;
+using Nordik_Adventure_PGI.Models;
+using System;
+using System.Linq;
+using System.Collections.Generic;
 
 namespace Nordik_Adventure_PGI.ViewModels;
 
@@ -280,7 +285,7 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
         Invoices = new ObservableCollection<Nordik_Adventure_PGI.Models.Invoice>();
         
         InitializeData();
-        LoadSampleData();
+        LoadRealTimeData();
     }
 
     #endregion
@@ -292,11 +297,7 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
     /// </summary>
     public void RefreshAllData()
     {
-        LoadFinancialData();
-        LoadStockData();
-        LoadCrmData();
-        LoadTopCustomers();
-        LoadAlerts();
+        LoadRealTimeData();
     }
 
     #endregion
@@ -319,176 +320,227 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Charge des données d'exemple pour la démonstration
+    /// Charge les données en temps réel depuis les services
     /// </summary>
-    private void LoadSampleData()
+    private void LoadRealTimeData()
     {
-        // Données financières d'exemple
-        TotalRevenue = 125000m;
-        NetProfit = 32000m;
-        CurrentMonthRevenue = 15000m;
-        MonthlyExpenses = 8500m;
-        GrossMargin = 0.35m;
-        GrowthRate = 12.5;
-        RevenueChange = 8.3;
-
-        // Données de stock d'exemple
-        StockValue = 45000m;
-        TotalProducts = 156;
-        LowStockItems = 12;
-        StockTurnover = 4.2;
-        TopSellingProducts = 25;
-        AverageProductValue = 288.46m;
-        StockChange = -2.1;
-
-        // Données CRM d'exemple
-        ActiveCustomers = 89;
-        NewCustomersThisMonth = 7;
-        ReturningCustomers = 34;
-        VipCustomers = 15;
-        AverageOrderValue = 425.50m;
-        MonthlyInteractions = 142;
-        CustomersChange = 3;
-        MonthlyOrders = 67;
-        OrdersChange = 12;
-
-        // Données pour les pages financières
-        PendingOrdersCount = 8;
-        ConfirmedOrdersCount = 23;
-        TotalOrdersAmount = 45600m;
-        PaidInvoicesCount = 34;
-        UnpaidInvoicesCount = 7;
-        TotalInvoicesAmount = 67800m;
-        ReceivedPaymentsCount = 28;
-        PendingPaymentsCount = 5;
-        TotalPaymentsAmount = 52300m;
-
-        LoadSampleTopCustomers();
-        LoadSampleAlerts();
+        try
+        {
+            // Obtenir le résumé du tableau de bord depuis FinancialReportService
+            var dashboardSummary = FinancialReportService.GetDashboardSummary();
+            
+            // Mettre à jour les métriques principales
+            TotalRevenue = dashboardSummary.TotalSales;
+            StockValue = CalculateStockValue();
+            ActiveCustomers = dashboardSummary.TotalCustomers;
+            
+            // Calculer le profit net (revenus - coût des marchandises vendues)
+            var profitLossReport = FinancialReportService.GetProfitLossReport(DateTime.Now.AddMonths(-1), DateTime.Now);
+            NetProfit = profitLossReport.ContainsKey("Profit net") ? profitLossReport["Profit net"] : 0;
+            
+            // Obtenir les analyses client
+            var customerAnalytics = FinancialReportService.GetCustomerAnalytics();
+            AverageOrderValue = customerAnalytics.AverageOrderValue;
+            
+            // Obtenir les performances produit
+            var productPerformance = FinancialReportService.GetProductPerformance();
+            
+            // Calculer les métriques de stock
+            var allProducts = ProductService.GetAllProducts();
+            TotalProducts = allProducts.Count;
+            LowStockItems = dashboardSummary.LowStockProducts;
+            
+            // Calculer les métriques financières
+            var currentMonth = DateTime.Now.AddDays(-30);
+            var salesReport = FinancialReportService.GetSalesReport(currentMonth, DateTime.Now);
+            CurrentMonthRevenue = salesReport.TotalSales;
+            
+            // Calculer les métriques CRM
+            NewCustomersThisMonth = customerAnalytics.NewCustomers.Count;
+            ReturningCustomers = customerAnalytics.TotalActiveCustomers - customerAnalytics.NewCustomers.Count;
+            VipCustomers = customerAnalytics.TopCustomers.Count;
+            MonthlyOrders = salesReport.TotalTransactions;
+            
+            // Calculer les métriques de croissance
+            var previousMonth = DateTime.Now.AddDays(-60);
+            var previousSalesReport = FinancialReportService.GetSalesReport(previousMonth, currentMonth);
+            if (previousSalesReport.TotalSales > 0)
+            {
+                RevenueChange = (double)((salesReport.TotalSales - previousSalesReport.TotalSales) / previousSalesReport.TotalSales * 100);
+                GrowthRate = RevenueChange;
+            }
+            
+            // Calculer les autres métriques
+            var allPayments = PaymentService.GetAllPayments();
+            var allInvoices = InvoiceService.GetAllInvoices();
+            
+            PaidInvoicesCount = allInvoices.Count(i => i.Status.Equals("Payée", StringComparison.OrdinalIgnoreCase));
+            UnpaidInvoicesCount = allInvoices.Count(i => !i.Status.Equals("Payée", StringComparison.OrdinalIgnoreCase));
+            TotalInvoicesAmount = allInvoices.Sum(i => i.Sale?.Total ?? 0);
+            
+            ReceivedPaymentsCount = allPayments.Count(p => p.Status.Equals("Reçu", StringComparison.OrdinalIgnoreCase));
+            PendingPaymentsCount = allPayments.Count(p => !p.Status.Equals("Reçu", StringComparison.OrdinalIgnoreCase));
+            TotalPaymentsAmount = allPayments.Where(p => p.Status.Equals("Reçu", StringComparison.OrdinalIgnoreCase)).Sum(p => p.Amount);
+            
+            // Charger les top clients et alertes
+            LoadRealTimeTopCustomers(customerAnalytics);
+            LoadRealTimeAlerts(dashboardSummary);
+            
+            // Calculer les métriques dérivées
+            CalculateDerivedMetrics();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Erreur lors du chargement des données en temps réel: {ex.Message}");
+            // En cas d'erreur, charger des données par défaut
+            LoadFallbackData();
+        }
     }
 
     /// <summary>
-    /// Charge les données financières depuis la base de données
+    /// Calcule la valeur totale du stock
     /// </summary>
-    private void LoadFinancialData()
+    private decimal CalculateStockValue()
     {
-        // Ici on implémenterait la logique pour charger les vraies données
-        // depuis la base de données ou les services
+        var allProducts = ProductService.GetAllProducts();
+        return allProducts.Sum(p => p.Quantity * p.SalePrice);
     }
 
     /// <summary>
-    /// Charge les données de stock depuis la base de données
+    /// Charge les top clients en temps réel
     /// </summary>
-    private void LoadStockData()
-    {
-        // Ici on implémenterait la logique pour charger les données de stock
-    }
-
-    /// <summary>
-    /// Charge les données CRM depuis la base de données
-    /// </summary>
-    private void LoadCrmData()
-    {
-        // Ici on implémenterait la logique pour charger les données CRM
-    }
-
-    /// <summary>
-    /// Charge la liste des top clients
-    /// </summary>
-    private void LoadTopCustomers()
-    {
-        // Ici on implémenterait la logique pour charger les vrais top clients
-    }
-
-    /// <summary>
-    /// Charge les alertes et notifications
-    /// </summary>
-    private void LoadAlerts()
-    {
-        // Ici on implémenterait la logique pour charger les vraies alertes
-    }
-
-    /// <summary>
-    /// Charge des exemples de top clients
-    /// </summary>
-    private void LoadSampleTopCustomers()
+    private void LoadRealTimeTopCustomers(CustomerAnalytics analytics)
     {
         TopCustomers.Clear();
-        TopCustomers.Add(new TopCustomerModel 
-        { 
-            Rank = "1", 
-            Name = "Jean Tremblay", 
-            Company = "Aventures Boréales Inc.", 
-            TotalPurchases = 15420m 
-        });
-        TopCustomers.Add(new TopCustomerModel 
-        { 
-            Rank = "2", 
-            Name = "Marie Dubois", 
-            Company = "Expéditions Nordiques", 
-            TotalPurchases = 12850m 
-        });
-        TopCustomers.Add(new TopCustomerModel 
-        { 
-            Rank = "3", 
-            Name = "Pierre Lavoie", 
-            Company = "Équipements Plein Air", 
-            TotalPurchases = 9750m 
-        });
-        TopCustomers.Add(new TopCustomerModel 
-        { 
-            Rank = "4", 
-            Name = "Sophie Martin", 
-            Company = "Randonnée Québec", 
-            TotalPurchases = 8200m 
-        });
-        TopCustomers.Add(new TopCustomerModel 
-        { 
-            Rank = "5", 
-            Name = "Luc Bergeron", 
-            Company = "Sports d'Hiver", 
-            TotalPurchases = 7650m 
-        });
+        
+        for (int i = 0; i < Math.Min(5, analytics.TopCustomers.Count); i++)
+        {
+            var customer = analytics.TopCustomers[i];
+            var customerDetails = CustomerService.GetAllCustomers()
+                .FirstOrDefault(c => c.Name.Equals(customer.CustomerName, StringComparison.OrdinalIgnoreCase));
+            
+            TopCustomers.Add(new TopCustomerModel
+            {
+                Rank = (i + 1).ToString(),
+                Name = customer.CustomerName,
+                Company = customerDetails?.Company ?? "N/A",
+                TotalPurchases = customer.TotalPurchases
+            });
+        }
     }
 
     /// <summary>
-    /// Charge des exemples d'alertes
+    /// Charge les alertes en temps réel
     /// </summary>
-    private void LoadSampleAlerts()
+    private void LoadRealTimeAlerts(FinancialDashboardSummary summary)
     {
         Alerts.Clear();
+        
+        // Alerte pour stock faible
+        if (summary.LowStockProducts > 0)
+        {
+            Alerts.Add(new AlertModel
+            {
+                Icon = "⚠️",
+                Priority = "HAUTE",
+                Title = "Stock faible",
+                Description = $"{summary.LowStockProducts} produits ont un stock inférieur au seuil minimum",
+                AlertColor = "#FFF3CD"
+            });
+        }
+        
+        // Alerte pour croissance positive
+        if (RevenueChange > 0)
+        {
+            Alerts.Add(new AlertModel
+            {
+                Icon = "📈",
+                Priority = "INFO",
+                Title = "Croissance positive",
+                Description = $"Revenus en hausse de {RevenueChange:F1}% ce mois",
+                AlertColor = "#D1ECF1"
+            });
+        }
+        
+        // Alerte pour factures impayées
+        if (summary.OutstandingInvoices > 0)
+        {
+            Alerts.Add(new AlertModel
+            {
+                Icon = "💰",
+                Priority = "MOYENNE",
+                Title = "Factures en attente",
+                Description = $"{summary.OutstandingInvoices:C} en factures impayées",
+                AlertColor = "#F8D7DA"
+            });
+        }
+        
+        // Alerte pour nouveaux clients
+        if (NewCustomersThisMonth > 0)
+        {
+            Alerts.Add(new AlertModel
+            {
+                Icon = "👥",
+                Priority = "INFO",
+                Title = "Nouveaux clients",
+                Description = $"{NewCustomersThisMonth} nouveaux clients ce mois",
+                AlertColor = "#D4EDDA"
+            });
+        }
+    }
+
+    /// <summary>
+    /// Calcule les métriques dérivées
+    /// </summary>
+    private void CalculateDerivedMetrics()
+    {
+        // Calculer la marge brute
+        if (TotalRevenue > 0)
+        {
+            GrossMargin = NetProfit / TotalRevenue;
+        }
+        
+        // Calculer la rotation du stock
+        if (StockValue > 0)
+        {
+            var costOfGoodsSold = TotalRevenue * 0.65m; // Estimation basée sur une marge de 35%
+            StockTurnover = (double)(costOfGoodsSold / StockValue);
+        }
+        
+        // Calculer la valeur moyenne des produits
+        if (TotalProducts > 0)
+        {
+            AverageProductValue = StockValue / TotalProducts;
+        }
+        
+        // Calculer les changements
+        StockChange = LowStockItems > 0 ? -2.1 : 1.5; // Simulation basée sur les alertes
+        CustomersChange = NewCustomersThisMonth;
+        OrdersChange = MonthlyOrders > 50 ? 12 : -5; // Simulation
+    }
+
+    /// <summary>
+    /// Charge des données de secours en cas d'erreur
+    /// </summary>
+    private void LoadFallbackData()
+    {
+        // Données minimales en cas d'erreur
+        TotalRevenue = 0;
+        NetProfit = 0;
+        StockValue = 0;
+        ActiveCustomers = 0;
+        
         Alerts.Add(new AlertModel
         {
             Icon = "⚠️",
-            Priority = "HAUTE",
-            Title = "Stock faible",
-            Description = "12 produits ont un stock inférieur au seuil minimum",
-            AlertColor = "#FFF3CD" // Jaune clair
-        });
-        Alerts.Add(new AlertModel
-        {
-            Icon = "📈",
-            Priority = "INFO",
-            Title = "Croissance positive",
-            Description = "Revenus en hausse de 8.3% ce mois",
-            AlertColor = "#D1ECF1" // Bleu clair
-        });
-        Alerts.Add(new AlertModel
-        {
-            Icon = "💰",
-            Priority = "MOYENNE",
-            Title = "Factures en attente",
-            Description = "3 factures clients en retard de paiement",
-            AlertColor = "#F8D7DA" // Rouge clair
-        });
-        Alerts.Add(new AlertModel
-        {
-            Icon = "👥",
-            Title = "Nouveaux clients",
-            Description = "7 nouveaux clients ce mois",
-            AlertColor = "#D4EDDA" // Vert clair
+            Priority = "ERREUR",
+            Title = "Erreur de chargement",
+            Description = "Impossible de charger les données en temps réel",
+            AlertColor = "#F8D7DA"
         });
     }
+
+
 
     #endregion
 

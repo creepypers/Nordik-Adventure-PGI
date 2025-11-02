@@ -224,7 +224,8 @@
                             Margin="0,0,10,0"
                             Click="Cancel_Click"/>
                     
-                    <Button Grid.Column="2" 
+                    <Button x:Name="CreateCampaignButton"
+                            Grid.Column="2" 
                             Content="🚀 Créer la Campagne"
                             Style="{StaticResource NordikButtonStyle}"
                             Click="CreateCampaign_Click"/>

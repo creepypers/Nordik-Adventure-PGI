@@ -1,0 +1,7 @@
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI.Tests\bin\Debug\net9.0-windows\CoverletSourceRootsMapping_Nordik Adventure PGI.Tests
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI.Tests\obj\Debug\net9.0-windows\Nordik Adventure PGI.Tests.csproj.AssemblyReference.cache
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI.Tests\obj\Debug\net9.0-windows\Nordik Adventure PGI.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI.Tests\obj\Debug\net9.0-windows\Nordik Adventure PGI.Tests.AssemblyInfoInputs.cache
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI.Tests\obj\Debug\net9.0-windows\Nordik Adventure PGI.Tests.AssemblyInfo.cs
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI.Tests\obj\Debug\net9.0-windows\Nordik Adventure PGI.Tests.csproj.CoreCompileInputs.cache
+C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI.Tests\obj\Debug\net9.0-windows\Nordik Adventure PGI.Tests.sourcelink.json

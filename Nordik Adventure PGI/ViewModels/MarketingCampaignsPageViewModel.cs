@@ -3,125 +3,65 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Media;
+using Nordik_Adventure_PGI.Services;
+using Nordik_Adventure_PGI.Models;
 
 namespace Nordik_Adventure_PGI.ViewModels
 {
-    public class MarketingCampaignsPageViewModel : INotifyPropertyChanged
+    public class MarketingCampaignsPageViewModel : PerformanceOptimizationService.OptimizedViewModelBase
     {
-        private ObservableCollection<MarketingCampaign> _campaigns;
-        private ObservableCollection<MarketingCampaign> _allCampaigns;
-        private ObservableCollection<MarketingAlert> _alerts;
+        private ObservableCollection<MarketingCampaign> _campaigns = new();
+        private ObservableCollection<MarketingCampaign> _allCampaigns = new();
+        private ObservableCollection<MarketingAlert> _alerts = new();
 
         public ObservableCollection<MarketingCampaign> Campaigns
         {
             get => _campaigns;
-            set
-            {
-                _campaigns = value;
-                OnPropertyChanged(nameof(Campaigns));
-            }
+            set => SetProperty(value);
         }
 
         public ObservableCollection<MarketingAlert> Alerts
         {
             get => _alerts;
-            set
-            {
-                _alerts = value;
-                OnPropertyChanged(nameof(Alerts));
-            }
+            set => SetProperty(value);
         }
 
         // KPI Properties
         public string ActiveCampaigns => _allCampaigns?.Count(c => c.Status == "Active").ToString() ?? "0";
         public string TotalBudget => _allCampaigns?.Sum(c => c.Budget).ToString("C") ?? "0 €";
-        public string AverageROI => _allCampaigns?.Any() == true ? _allCampaigns.Average(c => c.ROI).ToString("P1") : "0%";
-        public string TotalConversions => _allCampaigns?.Sum(c => c.Conversions).ToString("N0") ?? "0";
+        public string AverageROI => "N/A"; // ROI calculation would need additional data not available in current model
+        public string TotalConversions => "N/A"; // Conversions would need additional data not available in current model
 
         public MarketingCampaignsPageViewModel()
         {
-            Campaigns = new ObservableCollection<MarketingCampaign>();
-            _allCampaigns = new ObservableCollection<MarketingCampaign>();
-            Alerts = new ObservableCollection<MarketingAlert>();
+            // Utiliser les collections optimisées
+            Campaigns = PerformanceOptimizationService.CreateOptimizedCollection<MarketingCampaign>();
+            _allCampaigns = PerformanceOptimizationService.CreateOptimizedCollection<MarketingCampaign>();
+            Alerts = PerformanceOptimizationService.CreateOptimizedCollection<MarketingAlert>();
         }
 
-        public void LoadSampleData()
+        public void LoadCampaigns()
         {
-            _allCampaigns.Clear();
-            
-            var sampleCampaigns = new[]
+            try
             {
-                new MarketingCampaign
-                {
-                    Id = 1,
-                    Name = "Aventure Hivernale 2024",
-                    Description = "Promotion des activités d'hiver",
-                    Status = "Active",
-                    Budget = 15000,
-                    Spent = 8500,
-                    Impressions = 125000,
-                    Conversions = 342,
-                    ROI = 0.28
-                },
-                new MarketingCampaign
-                {
-                    Id = 2,
-                    Name = "Été Nordique",
-                    Description = "Campagne estivale pour les activités outdoor",
-                    Status = "Active",
-                    Budget = 25000,
-                    Spent = 18200,
-                    Impressions = 198000,
-                    Conversions = 567,
-                    ROI = 0.45
-                },
-                new MarketingCampaign
-                {
-                    Id = 3,
-                    Name = "Black Friday Adventures",
-                    Description = "Offres spéciales Black Friday",
-                    Status = "Terminée",
-                    Budget = 8000,
-                    Spent = 7800,
-                    Impressions = 89000,
-                    Conversions = 234,
-                    ROI = 0.15
-                },
-                new MarketingCampaign
-                {
-                    Id = 4,
-                    Name = "Familles Aventurières",
-                    Description = "Ciblage des familles avec enfants",
-                    Status = "En pause",
-                    Budget = 12000,
-                    Spent = 4500,
-                    Impressions = 67000,
-                    Conversions = 123,
-                    ROI = 0.08
-                },
-                new MarketingCampaign
-                {
-                    Id = 5,
-                    Name = "Expéditions Extrêmes",
-                    Description = "Promotion des activités à sensations fortes",
-                    Status = "Brouillon",
-                    Budget = 20000,
-                    Spent = 0,
-                    Impressions = 0,
-                    Conversions = 0,
-                    ROI = 0
-                }
-            };
-
-            foreach (var campaign in sampleCampaigns)
-            {
-                _allCampaigns.Add(campaign);
+                // Utiliser le cache pour améliorer les performances
+                var campaigns = PerformanceOptimizationService.CacheManager.GetOrSet(
+                    "AllMarketingCampaigns",
+                    () => MarketingCampaignService.GetAllCampaigns());
+                
+                // Mettre à jour les collections de manière optimisée
+                PerformanceOptimizationService.UpdateCollectionOptimized(_allCampaigns, campaigns);
+                PerformanceOptimizationService.UpdateCollectionOptimized(Campaigns, campaigns);
+                
+                LoadSampleAlerts();
+                UpdateKPIs();
+                
+                System.Diagnostics.Debug.WriteLine($"MarketingCampaignsPageViewModel: {campaigns.Count} campagnes chargées (optimisé)");
             }
-
-            Campaigns = new ObservableCollection<MarketingCampaign>(_allCampaigns);
-            
-            LoadSampleAlerts();
-            UpdateKPIs();
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors du chargement des campagnes: {ex.Message}");
+            }
         }
 
         private void LoadSampleAlerts()
@@ -164,22 +104,193 @@ namespace Nordik_Adventure_PGI.ViewModels
 
         public void FilterCampaignsByStatus(string status)
         {
-            if (status == "Toutes les campagnes")
+            try
             {
-                Campaigns = new ObservableCollection<MarketingCampaign>(_allCampaigns);
+                if (status == "Tous les statuts" || status == "Toutes les campagnes")
+                {
+                    PerformanceOptimizationService.UpdateCollectionOptimized(Campaigns, _allCampaigns);
+                }
+                else
+                {
+                    // Map UI status to service status
+                    string serviceStatus = status switch
+                    {
+                        "Actives" => "Active",
+                        "Planifiées" => "Planifiée",
+                        "Terminées" => "Terminée",
+                        "Annulées" => "Annulée",
+                        _ => status
+                    };
+
+                    // Utiliser le filtrage optimisé
+                    var filtered = PerformanceOptimizationService.ApplyFiltersOptimized(
+                        _allCampaigns,
+                        campaign => campaign.Status == serviceStatus);
+                    
+                    PerformanceOptimizationService.UpdateCollectionOptimized(Campaigns, filtered);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                var filtered = _allCampaigns.Where(c => c.Status == status).ToList();
-                Campaigns = new ObservableCollection<MarketingCampaign>(filtered);
+                System.Diagnostics.Debug.WriteLine($"Erreur lors du filtrage des campagnes: {ex.Message}");
+            }
+        }
+
+        public void CreateCampaign(MarketingCampaign campaign)
+        {
+            try
+            {
+                MarketingCampaignService.CreateCampaign(campaign);
+                
+                // Invalider le cache
+                PerformanceOptimizationService.CacheManager.InvalidateCache("AllMarketingCampaigns");
+                
+                // Ajouter de manière optimisée sur le thread UI
+                PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                {
+                    _allCampaigns.Add(campaign);
+                    
+                    // Add to current view if it matches current filter
+                    var currentFilter = GetCurrentStatusFilter();
+                    if (ShouldShowCampaignInFilter(campaign, currentFilter))
+                    {
+                        Campaigns.Add(campaign);
+                    }
+                });
+                
+                UpdateKPIs();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la création de la campagne: {ex.Message}");
+                throw; // Re-throw to let the UI handle the error
+            }
+        }
+
+        public void UpdateCampaign(MarketingCampaign campaign)
+        {
+            try
+            {
+                MarketingCampaignService.UpdateCampaign(campaign);
+                
+                // Invalider le cache
+                PerformanceOptimizationService.CacheManager.InvalidateCache("AllMarketingCampaigns");
+                
+                // Mettre à jour de manière optimisée sur le thread UI
+                PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                {
+                    // Find and update in collections
+                    var existingInAll = _allCampaigns.FirstOrDefault(c => c.CampaignId == campaign.CampaignId);
+                    if (existingInAll != null)
+                    {
+                        var index = _allCampaigns.IndexOf(existingInAll);
+                        _allCampaigns[index] = campaign;
+                    }
+
+                    var existingInFiltered = Campaigns.FirstOrDefault(c => c.CampaignId == campaign.CampaignId);
+                    if (existingInFiltered != null)
+                    {
+                        var index = Campaigns.IndexOf(existingInFiltered);
+                        Campaigns[index] = campaign;
+                    }
+                });
+                
+                UpdateKPIs();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la mise à jour de la campagne: {ex.Message}");
+                throw; // Re-throw to let the UI handle the error
             }
         }
 
         public void DeleteCampaign(MarketingCampaign campaign)
         {
-            _allCampaigns.Remove(campaign);
-            Campaigns.Remove(campaign);
-            UpdateKPIs();
+            try
+            {
+                MarketingCampaignService.DeleteCampaign(campaign.CampaignId);
+                
+                // Invalider le cache
+                PerformanceOptimizationService.CacheManager.InvalidateCache("AllMarketingCampaigns");
+                
+                // Supprimer de manière optimisée sur le thread UI
+                PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                {
+                    _allCampaigns.Remove(campaign);
+                    Campaigns.Remove(campaign);
+                });
+                
+                UpdateKPIs();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la suppression de la campagne: {ex.Message}");
+                throw; // Re-throw to let the UI handle the error
+            }
+        }
+
+        public void FilterCampaignsByType(string type)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(type) || type == "Tous les types")
+                {
+                    PerformanceOptimizationService.UpdateCollectionOptimized(Campaigns, _allCampaigns);
+                }
+                else
+                {
+                    // Utiliser le filtrage optimisé
+                    var filtered = PerformanceOptimizationService.ApplyFiltersOptimized(
+                        _allCampaigns,
+                        campaign => campaign.Type == type);
+                    
+                    PerformanceOptimizationService.UpdateCollectionOptimized(Campaigns, filtered);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors du filtrage des campagnes par type: {ex.Message}");
+            }
+        }
+
+        public List<Customer> GetAvailableCustomers()
+        {
+            try
+            {
+                // Utiliser le cache pour les clients
+                return PerformanceOptimizationService.CacheManager.GetOrSet(
+                    "AllCustomers",
+                    () => CustomerService.GetAllCustomers());
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la récupération des clients: {ex.Message}");
+                return new List<Customer>();
+            }
+        }
+
+        private string GetCurrentStatusFilter()
+        {
+            // This would need to be tracked when filtering is applied
+            // For now, return empty to show all
+            return string.Empty;
+        }
+
+        private bool ShouldShowCampaignInFilter(MarketingCampaign campaign, string filter)
+        {
+            if (string.IsNullOrEmpty(filter) || filter == "Tous les statuts")
+                return true;
+
+            string serviceStatus = filter switch
+            {
+                "Actives" => "Active",
+                "Planifiées" => "Planifiée", 
+                "Terminées" => "Terminée",
+                "Annulées" => "Annulée",
+                _ => filter
+            };
+
+            return campaign.Status == serviceStatus;
         }
 
         public void DismissAlert(MarketingAlert alert)
@@ -195,66 +306,18 @@ namespace Nordik_Adventure_PGI.ViewModels
             OnPropertyChanged(nameof(TotalConversions));
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
+        // PropertyChanged is now handled by OptimizedViewModelBase
     }
 
-    public class MarketingCampaign : INotifyPropertyChanged
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public string Status { get; set; }
-        public decimal Budget { get; set; }
-        public decimal Spent { get; set; }
-        public int Impressions { get; set; }
-        public int Conversions { get; set; }
-        public double ROI { get; set; }
 
-        public double SpentPercentage => Budget > 0 ? (double)(Spent / Budget) : 0;
-
-        public Brush StatusColor
-        {
-            get
-            {
-                return Status switch
-                {
-                    "Active" => new SolidColorBrush(Color.FromRgb(76, 175, 80)),
-                    "En pause" => new SolidColorBrush(Color.FromRgb(255, 152, 0)),
-                    "Terminée" => new SolidColorBrush(Color.FromRgb(96, 125, 139)),
-                    "Brouillon" => new SolidColorBrush(Color.FromRgb(158, 158, 158)),
-                    _ => new SolidColorBrush(Color.FromRgb(96, 125, 139))
-                };
-            }
-        }
-
-        public Brush ROIColor
-        {
-            get
-            {
-                if (ROI >= 0.3) return new SolidColorBrush(Color.FromRgb(76, 175, 80));
-                if (ROI >= 0.15) return new SolidColorBrush(Color.FromRgb(255, 152, 0));
-                return new SolidColorBrush(Color.FromRgb(244, 67, 54));
-            }
-        }
-
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected virtual void OnPropertyChanged(string propertyName)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-    }
 
     public class MarketingAlert : INotifyPropertyChanged
     {
         public int Id { get; set; }
-        public string Title { get; set; }
-        public string Message { get; set; }
-        public string Type { get; set; }
-        public string Icon { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+        public string Type { get; set; } = string.Empty;
+        public string Icon { get; set; } = string.Empty;
 
         public Brush AlertColor
         {
@@ -270,7 +333,7 @@ namespace Nordik_Adventure_PGI.ViewModels
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

@@ -288,9 +288,13 @@
                                                            VerticalAlignment="Center"
                                                            FontWeight="Medium"/>
                                                 
-                                                <TextBlock Grid.Column="1" 
-                                                           Text="{Binding CustomerName}" 
-                                                           VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding CustomerName}" 
+                                                               FontWeight="Medium"/>
+                                                    <TextBlock Text="{Binding CustomerEmail}" 
+                                                               FontSize="10" 
+                                                               Foreground="Gray"/>
+                                                </StackPanel>
                                                 
                                                 <TextBlock Grid.Column="2" 
                                                            Text="{Binding OrderDate, StringFormat='{}{0:dd/MM/yyyy}'}" 
@@ -334,11 +338,13 @@
                                                                Foreground="White"/>
                                                 </Border>
                                                 
-                                                <TextBlock Grid.Column="5" 
-                                                           Text="{Binding TotalAmount, StringFormat='{}{0:C}'}" 
-                                                           HorizontalAlignment="Center" 
-                                                           VerticalAlignment="Center"
-                                                           FontWeight="Medium"/>
+                                                <StackPanel Grid.Column="5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding TotalAmount, StringFormat='{}{0:C}'}" 
+                                                               FontWeight="Medium"/>
+                                                    <TextBlock Text="{Binding PaymentStatus}" 
+                                                               FontSize="10" 
+                                                               Foreground="Gray"/>
+                                                </StackPanel>
                                                 
                                                 <StackPanel Grid.Column="6" 
                                                             Orientation="Horizontal" 

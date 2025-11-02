@@ -1,8 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views.Pages
 {
@@ -11,66 +14,105 @@ namespace Nordik_Adventure_PGI.Views.Pages
     /// </summary>
     public partial class PaymentRecordingPage : UserControl
     {
-        private ObservableCollection<PaymentRecord> _recentPayments;
+        private ObservableCollection<Payment> _recentPayments;
+        private ObservableCollection<InvoiceComboItem> _invoiceItems;
 
         public PaymentRecordingPage()
         {
             InitializeComponent();
-            _recentPayments = new ObservableCollection<PaymentRecord>();
-            RecentPaymentsListView.ItemsSource = _recentPayments;
             
+            // Utiliser les collections optimisées
+            _recentPayments = PerformanceOptimizationService.CreateOptimizedCollection<Payment>();
+            _invoiceItems = PerformanceOptimizationService.CreateOptimizedCollection<InvoiceComboItem>();
+            
+            RecentPaymentsListView.ItemsSource = _recentPayments;
+            InvoiceComboBox.ItemsSource = _invoiceItems;
+            
+            LoadData();
+        }
+
+        private void LoadData()
+        {
+            LoadInvoices();
             LoadRecentPayments();
+        }
+
+        private void LoadInvoices()
+        {
+            try
+            {
+                // Utiliser le cache pour améliorer les performances
+                var invoices = PerformanceOptimizationService.CacheManager.GetOrSet(
+                    "UnpaidInvoices",
+                    () => InvoiceService.GetAllInvoices()
+                        .Where(i => !i.Status.Equals("Payée", StringComparison.OrdinalIgnoreCase))
+                        .OrderBy(i => i.InvoiceNumber)
+                        .ToList());
+
+                var invoiceItems = new List<InvoiceComboItem>();
+
+                foreach (var invoice in invoices)
+                {
+                    var totalPaid = PaymentService.GetTotalPaymentsForInvoice(invoice.InvoiceNumber);
+                    var invoiceTotal = invoice.Sale?.Total ?? 0;
+                    var remaining = invoiceTotal - totalPaid;
+
+                    if (remaining > 0)
+                    {
+                        invoiceItems.Add(new InvoiceComboItem
+                        {
+                            Invoice = invoice,
+                            DisplayText = $"{invoice.InvoiceNumber} - {invoice.CustomerName} - {remaining:C}",
+                            RemainingAmount = remaining,
+                            TotalAmount = invoiceTotal,
+                            PaidAmount = totalPaid
+                        });
+                    }
+                }
+
+                // Mettre à jour la collection de manière optimisée
+                PerformanceOptimizationService.UpdateCollectionOptimized(_invoiceItems, invoiceItems);
+                
+                System.Diagnostics.Debug.WriteLine($"PaymentRecordingPage: {invoiceItems.Count} factures impayées chargées (optimisé)");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors du chargement des factures: {ex.Message}", "Erreur", 
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void LoadRecentPayments()
         {
-            _recentPayments.Clear();
-            
-            // Ajouter des paiements récents d'exemple
-            _recentPayments.Add(new PaymentRecord
+            try
             {
-                InvoiceNumber = "FAC-2025-001",
-                Amount = 850.00m,
-                PaymentDate = DateTime.Today.AddDays(-1),
-                PaymentMethod = "Carte bancaire"
-            });
+                // Utiliser le cache pour améliorer les performances
+                var recentPayments = PerformanceOptimizationService.CacheManager.GetOrSet(
+                    "RecentPayments",
+                    () => PaymentService.GetRecentPayments(30).Take(10).ToList());
 
-            _recentPayments.Add(new PaymentRecord
+                // Mettre à jour la collection de manière optimisée
+                PerformanceOptimizationService.UpdateCollectionOptimized(_recentPayments, recentPayments);
+                
+                System.Diagnostics.Debug.WriteLine($"PaymentRecordingPage: {recentPayments.Count} paiements récents chargés (optimisé)");
+            }
+            catch (Exception ex)
             {
-                InvoiceNumber = "FAC-2025-002",
-                Amount = 600.00m,
-                PaymentDate = DateTime.Today.AddDays(-2),
-                PaymentMethod = "Virement"
-            });
-
-            _recentPayments.Add(new PaymentRecord
-            {
-                InvoiceNumber = "FAC-2025-003",
-                Amount = 650.00m,
-                PaymentDate = DateTime.Today.AddDays(-3),
-                PaymentMethod = "Espèces"
-            });
+                MessageBox.Show($"Erreur lors du chargement des paiements récents: {ex.Message}", "Erreur", 
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void InvoiceComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (InvoiceComboBox.SelectedItem is ComboBoxItem selectedItem && selectedItem.Tag != null)
+            if (InvoiceComboBox.SelectedItem is InvoiceComboItem selectedItem)
             {
-                if (decimal.TryParse(selectedItem.Tag.ToString(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal invoiceTotal))
-                {
-                    InvoiceTotalTextBlock.Text = invoiceTotal.ToString("C");
-                    AmountTextBox.Text = invoiceTotal.ToString("F2");
-                    
-                    // Simuler les paiements déjà effectués (exemple)
-                    decimal alreadyPaid = invoiceTotal * 0.3m; // 30% déjà payé par exemple
-                    AlreadyPaidTextBlock.Text = alreadyPaid.ToString("C");
-                    
-                    decimal remaining = invoiceTotal - alreadyPaid;
-                    RemainingTextBlock.Text = remaining.ToString("C");
-                    
-                    // Mettre à jour le montant suggéré
-                    AmountTextBox.Text = remaining.ToString("F2");
-                }
+                InvoiceTotalTextBlock.Text = selectedItem.TotalAmount.ToString("C");
+                AlreadyPaidTextBlock.Text = selectedItem.PaidAmount.ToString("C");
+                RemainingTextBlock.Text = selectedItem.RemainingAmount.ToString("C");
+                
+                // Suggérer le montant restant à payer
+                AmountTextBox.Text = selectedItem.RemainingAmount.ToString("F2");
             }
             else
             {
@@ -83,21 +125,117 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void SavePayment_Click(object sender, RoutedEventArgs e)
         {
-            // Validation
+            try
+            {
+                // Validation de base
+                if (!ValidateForm())
+                    return;
+
+                var selectedInvoice = (InvoiceComboBox.SelectedItem as InvoiceComboItem)?.Invoice;
+                if (selectedInvoice == null)
+                {
+                    MessageBox.Show("Veuillez sélectionner une facture.", "Validation", 
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                if (!decimal.TryParse(AmountTextBox.Text.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal amount))
+                {
+                    MessageBox.Show("Veuillez saisir un montant valide.", "Validation", 
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    AmountTextBox.Focus();
+                    return;
+                }
+
+                var paymentMethod = MapPaymentMethod((PaymentMethodComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "");
+
+                // Créer le paiement
+                var payment = new Payment
+                {
+                    PaymentDate = PaymentDatePicker.SelectedDate ?? DateTime.Now,
+                    InvoiceNumber = selectedInvoice.InvoiceNumber,
+                    CustomerName = selectedInvoice.CustomerName,
+                    Amount = amount,
+                    PaymentMethod = paymentMethod,
+                    Status = "Reçu",
+                    Reference = ReferenceTextBox.Text.Trim()
+                };
+
+                // Validation supplémentaire des montants
+                var totalPaid = PaymentService.GetTotalPaymentsForInvoice(selectedInvoice.InvoiceNumber);
+                var invoiceTotal = selectedInvoice.Sale?.Total ?? 0;
+                var remainingBalance = invoiceTotal - totalPaid;
+
+                if (amount > remainingBalance)
+                {
+                    var result = MessageBox.Show(
+                        $"Le montant saisi ({amount:C}) dépasse le solde dû ({remainingBalance:C}).\n\n" +
+                        "Voulez-vous continuer avec ce montant ?",
+                        "Montant supérieur au solde",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Question);
+
+                    if (result == MessageBoxResult.No)
+                    {
+                        AmountTextBox.Focus();
+                        return;
+                    }
+                }
+
+                // Enregistrer le paiement via le service
+                PaymentService.RecordPayment(payment);
+
+                // Invalider les caches pour forcer le rechargement
+                PerformanceOptimizationService.CacheManager.InvalidateCache("UnpaidInvoices");
+                PerformanceOptimizationService.CacheManager.InvalidateCache("RecentPayments");
+                PerformanceOptimizationService.CacheManager.InvalidateCache("AllInvoices");
+
+                // Message de confirmation
+                var message = $"Paiement enregistré avec succès !\n\n" +
+                             $"ID Paiement : {payment.PaymentId}\n" +
+                             $"Facture : {payment.InvoiceNumber}\n" +
+                             $"Client : {payment.CustomerName}\n" +
+                             $"Montant : {payment.Amount:C}\n" +
+                             $"Date : {payment.PaymentDate:dd/MM/yyyy}\n" +
+                             $"Mode : {payment.PaymentMethod}";
+
+                if (!string.IsNullOrWhiteSpace(payment.Reference))
+                {
+                    message += $"\nRéférence : {payment.Reference}";
+                }
+
+                MessageBox.Show(message, "Paiement Enregistré", 
+                              MessageBoxButton.OK, MessageBoxImage.Information);
+
+                // Recharger les données pour refléter les changements
+                LoadData();
+
+                // Réinitialiser le formulaire
+                ResetForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors de l'enregistrement du paiement :\n\n{ex.Message}", 
+                              "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private bool ValidateForm()
+        {
             if (InvoiceComboBox.SelectedItem == null)
             {
                 MessageBox.Show("Veuillez sélectionner une facture.", "Validation", 
                               MessageBoxButton.OK, MessageBoxImage.Warning);
                 InvoiceComboBox.Focus();
-                return;
+                return false;
             }
 
             if (!decimal.TryParse(AmountTextBox.Text.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal amount) || amount <= 0)
             {
-                MessageBox.Show("Veuillez saisir un montant valide.", "Validation", 
+                MessageBox.Show("Veuillez saisir un montant valide supérieur à zéro.", "Validation", 
                               MessageBoxButton.OK, MessageBoxImage.Warning);
                 AmountTextBox.Focus();
-                return;
+                return false;
             }
 
             if (!PaymentDatePicker.SelectedDate.HasValue)
@@ -105,7 +243,15 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 MessageBox.Show("Veuillez sélectionner une date de paiement.", "Validation", 
                               MessageBoxButton.OK, MessageBoxImage.Warning);
                 PaymentDatePicker.Focus();
-                return;
+                return false;
+            }
+
+            if (PaymentDatePicker.SelectedDate > DateTime.Now.AddDays(1))
+            {
+                MessageBox.Show("La date de paiement ne peut pas être dans le futur.", "Validation", 
+                              MessageBoxButton.OK, MessageBoxImage.Warning);
+                PaymentDatePicker.Focus();
+                return false;
             }
 
             if (PaymentMethodComboBox.SelectedItem == null)
@@ -113,43 +259,42 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 MessageBox.Show("Veuillez sélectionner un mode de paiement.", "Validation", 
                               MessageBoxButton.OK, MessageBoxImage.Warning);
                 PaymentMethodComboBox.Focus();
-                return;
+                return false;
             }
 
-            // Créer le paiement
-            var invoiceItem = InvoiceComboBox.SelectedItem as ComboBoxItem;
+            // Validation de la référence si nécessaire
             var paymentMethod = (PaymentMethodComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "";
-            
-            var payment = new PaymentRecord
+            if ((paymentMethod == "Chèque" || paymentMethod == "Virement") && string.IsNullOrWhiteSpace(ReferenceTextBox.Text))
             {
-                InvoiceNumber = invoiceItem?.Content?.ToString()?.Split(' ')[0] ?? "",
-                Amount = amount,
-                PaymentDate = PaymentDatePicker.SelectedDate.Value,
-                PaymentMethod = paymentMethod,
-                Reference = ReferenceTextBox.Text,
-                Notes = NotesTextBox.Text
-            };
+                var result = MessageBox.Show(
+                    $"Il est recommandé de saisir une référence pour les paiements par {paymentMethod.ToLower()}.\n\n" +
+                    "Voulez-vous continuer sans référence ?",
+                    "Référence manquante",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
 
-            // Ajouter aux paiements récents
-            _recentPayments.Insert(0, payment);
-
-            // Message de confirmation
-            var message = $"Paiement enregistré avec succès !\n\n" +
-                         $"Facture : {payment.InvoiceNumber}\n" +
-                         $"Montant : {payment.Amount:C}\n" +
-                         $"Date : {payment.PaymentDate:dd/MM/yyyy}\n" +
-                         $"Mode : {payment.PaymentMethod}";
-
-            if (!string.IsNullOrWhiteSpace(payment.Reference))
-            {
-                message += $"\nRéférence : {payment.Reference}";
+                if (result == MessageBoxResult.No)
+                {
+                    ReferenceTextBox.Focus();
+                    return false;
+                }
             }
 
-            MessageBox.Show(message, "Paiement Enregistré", 
-                          MessageBoxButton.OK, MessageBoxImage.Information);
+            return true;
+        }
 
-            // Réinitialiser le formulaire
-            ResetForm();
+        private string MapPaymentMethod(string displayMethod)
+        {
+            return displayMethod switch
+            {
+                "Espèces" => "Comptant",
+                "Carte bancaire" => "Carte de crédit",
+                "Chèque" => "Chèque",
+                "Virement" => "Virement",
+                "PayPal" => "Carte de crédit", // Mapper PayPal vers carte de crédit
+                "Autre" => "Comptant", // Mapper Autre vers comptant par défaut
+                _ => "Comptant"
+            };
         }
 
         private void Reset_Click(object sender, RoutedEventArgs e)
@@ -172,14 +317,20 @@ namespace Nordik_Adventure_PGI.Views.Pages
         }
     }
 
-    // Modèle pour les enregistrements de paiement
-    public class PaymentRecord
+    // Classe helper pour les éléments de la ComboBox des factures
+    public class InvoiceComboItem : System.ComponentModel.INotifyPropertyChanged
     {
-        public string InvoiceNumber { get; set; } = string.Empty;
-        public decimal Amount { get; set; }
-        public DateTime PaymentDate { get; set; }
-        public string PaymentMethod { get; set; } = string.Empty;
-        public string Reference { get; set; } = string.Empty;
-        public string Notes { get; set; } = string.Empty;
+        public Invoice Invoice { get; set; } = new();
+        public string DisplayText { get; set; } = string.Empty;
+        public decimal RemainingAmount { get; set; }
+        public decimal TotalAmount { get; set; }
+        public decimal PaidAmount { get; set; }
+
+        public override string ToString()
+        {
+            return DisplayText;
+        }
+
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
     }
 }

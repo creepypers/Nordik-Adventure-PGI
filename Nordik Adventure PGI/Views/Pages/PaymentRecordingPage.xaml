@@ -67,13 +67,8 @@
                                 <TextBlock Text="Facture *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
                                 <ComboBox x:Name="InvoiceComboBox" 
                                           Style="{StaticResource NordikComboBoxStyle}"
-                                          SelectionChanged="InvoiceComboBox_SelectionChanged">
-                                    <ComboBoxItem Content="FAC-2025-001 - Jean Dupont - 850,00 €" Tag="850.00"/>
-                                    <ComboBoxItem Content="FAC-2025-002 - Marie Martin - 1 200,00 €" Tag="1200.00"/>
-                                    <ComboBoxItem Content="FAC-2025-003 - Pierre Durand - 650,00 €" Tag="650.00"/>
-                                    <ComboBoxItem Content="FAC-2025-004 - Sophie Leroy - 2 100,00 €" Tag="2100.00"/>
-                                    <ComboBoxItem Content="FAC-2025-005 - Luc Bernard - 950,00 €" Tag="950.00"/>
-                                </ComboBox>
+                                          DisplayMemberPath="DisplayText"
+                                          SelectionChanged="InvoiceComboBox_SelectionChanged"/>
                             </StackPanel>
 
                             <Grid Margin="0,0,0,15">
@@ -247,17 +242,33 @@
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBlock Text="{Binding InvoiceNumber}" 
-                                                                   FontWeight="Medium"
-                                                                   FontSize="12"/>
+                                                        <TextBlock FontWeight="Medium" FontSize="12">
+                                                            <Run Text="{Binding InvoiceNumber, Mode=OneWay}"/>
+                                                            <Run Text=" - " Foreground="Gray"/>
+                                                            <Run Text="{Binding CustomerName, Mode=OneWay}" Foreground="Gray"/>
+                                                        </TextBlock>
                                                         <TextBlock Grid.Column="1" 
                                                                    Text="{Binding Amount, StringFormat='{}{0:C}'}" 
                                                                    FontWeight="Bold"
                                                                    FontSize="12"/>
                                                     </Grid>
-                                                    <TextBlock Text="{Binding PaymentDate, StringFormat='{}{0:dd/MM/yyyy} - {1}'}" 
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding PaymentDate, StringFormat='{}{0:dd/MM/yyyy}'}" 
+                                                                   FontSize="10"
+                                                                   Foreground="Gray"/>
+                                                        <TextBlock Grid.Column="1"
+                                                                   Text="{Binding PaymentMethod}" 
+                                                                   FontSize="10"
+                                                                   Foreground="Gray"/>
+                                                    </Grid>
+                                                    <TextBlock Text="{Binding Status}" 
                                                                FontSize="10"
-                                                               Foreground="Gray"/>
+                                                               FontWeight="Medium"
+                                                               Foreground="Green"/>
                                                 </StackPanel>
                                             </Border>
                                         </DataTemplate>

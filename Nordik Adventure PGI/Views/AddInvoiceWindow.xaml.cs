@@ -4,6 +4,8 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views
 {
@@ -19,12 +21,32 @@ namespace Nordik_Adventure_PGI.Views
             
             // Définir la date d'échéance par défaut à 30 jours
             DueDatePicker.SelectedDate = DateTime.Today.AddDays(30);
+            InvoiceDatePicker.SelectedDate = DateTime.Today;
             
             // Écouter les changements dans la liste des articles
             Items.CollectionChanged += Items_CollectionChanged;
             
+            // Charger les clients dans le ComboBox
+            LoadCustomers();
+            
             // Ajouter un article d'exemple
             AddSampleItems();
+        }
+
+        private void LoadCustomers()
+        {
+            try
+            {
+                var customers = CustomerService.GetAllCustomers();
+                ClientComboBox.ItemsSource = customers.Select(c => c.Name).ToList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors du chargement des clients: {ex.Message}", 
+                              "Erreur", 
+                              MessageBoxButton.OK, 
+                              MessageBoxImage.Error);
+            }
         }
 
         private void AddSampleItems()
@@ -91,64 +113,112 @@ namespace Nordik_Adventure_PGI.Views
 
         private void CreateInvoice_Click(object sender, RoutedEventArgs e)
         {
-            // Validation
-            if (string.IsNullOrWhiteSpace(ClientComboBox.Text))
+            try
             {
-                MessageBox.Show("Veuillez sélectionner un client.", "Validation", 
-                              MessageBoxButton.OK, MessageBoxImage.Warning);
-                ClientComboBox.Focus();
-                return;
-            }
+                // Validation
+                if (string.IsNullOrWhiteSpace(ClientComboBox.Text))
+                {
+                    MessageBox.Show("Veuillez sélectionner un client.", "Validation", 
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    ClientComboBox.Focus();
+                    return;
+                }
 
-            if (string.IsNullOrWhiteSpace(InvoiceNumberTextBox.Text))
+                if (!InvoiceDatePicker.SelectedDate.HasValue)
+                {
+                    MessageBox.Show("Veuillez sélectionner une date de facture.", "Validation", 
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    InvoiceDatePicker.Focus();
+                    return;
+                }
+
+                if (!DueDatePicker.SelectedDate.HasValue)
+                {
+                    MessageBox.Show("Veuillez sélectionner une date d'échéance.", "Validation", 
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    DueDatePicker.Focus();
+                    return;
+                }
+
+                if (!Items.Any())
+                {
+                    MessageBox.Show("Veuillez ajouter au moins un article à la facture.", "Validation", 
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Obtenir les informations du client
+                var customer = CustomerService.GetCustomerByName(ClientComboBox.Text);
+                if (customer == null)
+                {
+                    MessageBox.Show("Client non trouvé. Veuillez sélectionner un client valide.", "Validation", 
+                                  MessageBoxButton.OK, MessageBoxImage.Warning);
+                    ClientComboBox.Focus();
+                    return;
+                }
+
+                // Créer une vente fictive pour la facture (car les factures sont liées aux ventes)
+                decimal subtotal = Items.Sum(item => item.Total);
+                decimal tax = subtotal * 0.20m;
+                decimal total = subtotal + tax;
+
+                var sale = new Sale
+                {
+                    SaleId = $"V-{DateTime.Now:yyyy}-{DateTime.Now.Ticks % 10000:D4}",
+                    Date = InvoiceDatePicker.SelectedDate.Value,
+                    CustomerName = customer.Name,
+                    Items = Items.Select(item => new SaleItem
+                    {
+                        ProductName = item.Description,
+                        Quantity = item.Quantity,
+                        UnitPrice = item.UnitPrice,
+                        Total = item.Total
+                    }).ToList(),
+                    PaymentStatus = "En attente"
+                };
+                
+                // Calculer les totaux selon le modèle Sale
+                sale.CalculateTotals();
+
+                // Créer la facture
+                var invoice = new Invoice
+                {
+                    InvoiceNumber = string.IsNullOrWhiteSpace(InvoiceNumberTextBox.Text) ? "" : InvoiceNumberTextBox.Text,
+                    InvoiceDate = InvoiceDatePicker.SelectedDate.Value,
+                    DueDate = DueDatePicker.SelectedDate.Value,
+                    CustomerName = customer.Name,
+                    CustomerAddress = customer.Address,
+                    CustomerEmail = customer.Email,
+                    CustomerPhone = customer.Phone,
+                    Sale = sale,
+                    Status = "Non payée",
+                    Notes = "Facture créée manuellement"
+                };
+
+                // Sauvegarder la facture via le service
+                InvoiceService.CreateInvoice(invoice);
+
+                var message = $"Facture créée avec succès !\n\n" +
+                             $"N° : {invoice.InvoiceNumber}\n" +
+                             $"Client : {invoice.CustomerName}\n" +
+                             $"Date : {invoice.InvoiceDate:dd/MM/yyyy}\n" +
+                             $"Échéance : {invoice.DueDate:dd/MM/yyyy}\n" +
+                             $"Articles : {Items.Count}\n" +
+                             $"Total TTC : {sale.Total:C}";
+
+                MessageBox.Show(message, "Facture Créée", 
+                              MessageBoxButton.OK, MessageBoxImage.Information);
+
+                DialogResult = true;
+                Close();
+            }
+            catch (Exception ex)
             {
-                MessageBox.Show("Veuillez saisir un numéro de facture.", "Validation", 
-                              MessageBoxButton.OK, MessageBoxImage.Warning);
-                InvoiceNumberTextBox.Focus();
-                return;
+                MessageBox.Show($"Erreur lors de la création de la facture: {ex.Message}", 
+                              "Erreur", 
+                              MessageBoxButton.OK, 
+                              MessageBoxImage.Error);
             }
-
-            if (!InvoiceDatePicker.SelectedDate.HasValue)
-            {
-                MessageBox.Show("Veuillez sélectionner une date de facture.", "Validation", 
-                              MessageBoxButton.OK, MessageBoxImage.Warning);
-                InvoiceDatePicker.Focus();
-                return;
-            }
-
-            if (!DueDatePicker.SelectedDate.HasValue)
-            {
-                MessageBox.Show("Veuillez sélectionner une date d'échéance.", "Validation", 
-                              MessageBoxButton.OK, MessageBoxImage.Warning);
-                DueDatePicker.Focus();
-                return;
-            }
-
-            if (!Items.Any())
-            {
-                MessageBox.Show("Veuillez ajouter au moins un article à la facture.", "Validation", 
-                              MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            // Créer la facture
-            decimal subtotal = Items.Sum(item => item.Total);
-            decimal tax = subtotal * 0.20m;
-            decimal total = subtotal + tax;
-
-            var message = $"Facture créée avec succès !\n\n" +
-                         $"N° : {InvoiceNumberTextBox.Text}\n" +
-                         $"Client : {ClientComboBox.Text}\n" +
-                         $"Date : {InvoiceDatePicker.SelectedDate:dd/MM/yyyy}\n" +
-                         $"Échéance : {DueDatePicker.SelectedDate:dd/MM/yyyy}\n" +
-                         $"Articles : {Items.Count}\n" +
-                         $"Total TTC : {total:C}";
-
-            MessageBox.Show(message, "Facture Créée", 
-                          MessageBoxButton.OK, MessageBoxImage.Information);
-
-            DialogResult = true;
-            Close();
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)

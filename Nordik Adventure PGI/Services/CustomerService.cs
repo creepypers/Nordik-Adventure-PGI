@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nordik_Adventure_PGI.Models;
@@ -45,10 +46,44 @@ namespace Nordik_Adventure_PGI.Services
         /// </summary>
         public static void AddCustomer(Customer customer)
         {
-            if (!_customers.Any(c => c.CustomerId.Equals(customer.CustomerId, System.StringComparison.OrdinalIgnoreCase)))
-            {
-                _customers.Add(customer);
-            }
+            if (customer == null)
+                throw new ArgumentNullException(nameof(customer));
+
+            if (string.IsNullOrEmpty(customer.CustomerId))
+                throw new ArgumentException("L'ID du client est requis.");
+
+            if (_customers.Any(c => c.CustomerId.Equals(customer.CustomerId, StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidOperationException($"Un client avec l'ID {customer.CustomerId} existe déjà.");
+
+            _customers.Add(customer);
+        }
+
+        /// <summary>
+        /// Met à jour un client existant
+        /// </summary>
+        public static void UpdateCustomer(Customer customer)
+        {
+            if (customer == null)
+                throw new ArgumentNullException(nameof(customer));
+
+            var existingCustomer = GetCustomerById(customer.CustomerId);
+            if (existingCustomer == null)
+                throw new InvalidOperationException($"Aucun client trouvé avec l'ID {customer.CustomerId}.");
+
+            var index = _customers.IndexOf(existingCustomer);
+            _customers[index] = customer;
+        }
+
+        /// <summary>
+        /// Supprime un client
+        /// </summary>
+        public static void DeleteCustomer(string customerId)
+        {
+            var customer = GetCustomerById(customerId);
+            if (customer == null)
+                throw new InvalidOperationException($"Aucun client trouvé avec l'ID {customerId}.");
+
+            _customers.Remove(customer);
         }
 
         /// <summary>
@@ -61,6 +96,280 @@ namespace Nordik_Adventure_PGI.Services
             {
                 customer.TotalPurchases += amount;
                 customer.TotalOrders++;
+            }
+        }
+
+        /// <summary>
+        /// Met à jour les statistiques d'un client en recalculant depuis les ventes
+        /// </summary>
+        public static void RecalculateCustomerStatistics(string customerName)
+        {
+            var customer = GetCustomerByName(customerName);
+            if (customer == null)
+                return;
+
+            // Obtenir toutes les ventes du client
+            var customerSales = SaleService.GetSalesByCustomer(customerName);
+            
+            // Recalculer les totaux
+            customer.TotalOrders = customerSales.Count;
+            customer.TotalPurchases = customerSales.Sum(s => s.Total);
+        }
+
+        /// <summary>
+        /// Met à jour les statistiques de tous les clients
+        /// </summary>
+        public static void RecalculateAllCustomerStatistics()
+        {
+            foreach (var customer in _customers)
+            {
+                RecalculateCustomerStatistics(customer.Name);
+            }
+        }
+
+        /// <summary>
+        /// Obtient les statistiques détaillées d'un client
+        /// </summary>
+        public static CustomerStatistics GetCustomerStatistics(string customerName)
+        {
+            var customer = GetCustomerByName(customerName);
+            if (customer == null)
+                return new CustomerStatistics();
+
+            var sales = SaleService.GetSalesByCustomer(customerName);
+            var payments = PaymentService.GetPaymentsByCustomer(customerName);
+
+            return new CustomerStatistics
+            {
+                CustomerName = customerName,
+                TotalOrders = sales.Count,
+                TotalPurchases = sales.Sum(s => s.Total),
+                TotalPayments = payments.Where(p => p.Status == "Reçu").Sum(p => p.Amount),
+                OutstandingBalance = sales.Sum(s => s.Total) - payments.Where(p => p.Status == "Reçu").Sum(p => p.Amount),
+                LastOrderDate = sales.Any() ? sales.Max(s => s.Date) : (DateTime?)null,
+                LastPaymentDate = payments.Any() ? payments.Max(p => p.PaymentDate) : (DateTime?)null,
+                AverageOrderValue = sales.Any() ? sales.Average(s => s.Total) : 0,
+                PaidOrders = sales.Count(s => s.PaymentStatus == "Payé"),
+                PendingOrders = sales.Count(s => s.PaymentStatus == "En attente" || s.PaymentStatus == "Partiellement payé")
+            };
+        }
+
+        /// <summary>
+        /// Recherche avancée de clients
+        /// </summary>
+        public static List<Customer> SearchCustomers(string searchTerm)
+        {
+            if (string.IsNullOrEmpty(searchTerm))
+                return GetAllCustomers();
+
+            var term = searchTerm.ToLower();
+            return _customers.Where(c => 
+                c.Name.ToLower().Contains(term) ||
+                c.Company.ToLower().Contains(term) ||
+                c.Email.ToLower().Contains(term) ||
+                c.Phone.Contains(term) ||
+                c.City.ToLower().Contains(term) ||
+                c.CustomerId.ToLower().Contains(term))
+                .OrderBy(c => c.Name)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Filtre les clients par ville
+        /// </summary>
+        public static List<Customer> GetCustomersByCity(string city)
+        {
+            if (string.IsNullOrEmpty(city))
+                return new List<Customer>();
+
+            return _customers.Where(c => c.City.Equals(city, StringComparison.OrdinalIgnoreCase))
+                            .OrderBy(c => c.Name)
+                            .ToList();
+        }
+
+        /// <summary>
+        /// Filtre les clients par province
+        /// </summary>
+        public static List<Customer> GetCustomersByProvince(string province)
+        {
+            if (string.IsNullOrEmpty(province))
+                return new List<Customer>();
+
+            return _customers.Where(c => c.Province.Equals(province, StringComparison.OrdinalIgnoreCase))
+                            .OrderBy(c => c.Name)
+                            .ToList();
+        }
+
+        /// <summary>
+        /// Obtient les clients avec des commandes en attente
+        /// </summary>
+        public static List<Customer> GetCustomersWithPendingOrders()
+        {
+            var customersWithPendingOrders = new List<Customer>();
+            
+            foreach (var customer in _customers)
+            {
+                var sales = SaleService.GetSalesByCustomer(customer.Name);
+                if (sales.Any(s => s.PaymentStatus == "En attente" || s.PaymentStatus == "Partiellement payé"))
+                {
+                    customersWithPendingOrders.Add(customer);
+                }
+            }
+
+            return customersWithPendingOrders.OrderBy(c => c.Name).ToList();
+        }
+
+        /// <summary>
+        /// Obtient les meilleurs clients par montant d'achat
+        /// </summary>
+        public static List<Customer> GetTopCustomersByPurchases(int count = 10)
+        {
+            return _customers.OrderByDescending(c => c.TotalPurchases)
+                            .Take(count)
+                            .ToList();
+        }
+
+        /// <summary>
+        /// Obtient les clients par plage de montant d'achat
+        /// </summary>
+        public static List<Customer> GetCustomersByPurchaseRange(decimal minAmount, decimal maxAmount)
+        {
+            return _customers.Where(c => c.TotalPurchases >= minAmount && c.TotalPurchases <= maxAmount)
+                            .OrderByDescending(c => c.TotalPurchases)
+                            .ToList();
+        }
+
+        /// <summary>
+        /// Obtient les clients créés dans une plage de dates
+        /// </summary>
+        public static List<Customer> GetCustomersByDateRange(DateTime startDate, DateTime endDate)
+        {
+            return _customers.Where(c => c.CreatedDate.Date >= startDate.Date && c.CreatedDate.Date <= endDate.Date)
+                            .OrderByDescending(c => c.CreatedDate)
+                            .ToList();
+        }
+
+        /// <summary>
+        /// Obtient les clients actifs (avec au moins une commande dans les X jours)
+        /// </summary>
+        public static List<Customer> GetActiveCustomers(int days = 90)
+        {
+            var cutoffDate = DateTime.Now.AddDays(-days);
+            var activeCustomers = new List<Customer>();
+
+            foreach (var customer in _customers)
+            {
+                var recentSales = SaleService.GetSalesByCustomer(customer.Name)
+                                           .Where(s => s.Date >= cutoffDate);
+                if (recentSales.Any())
+                {
+                    activeCustomers.Add(customer);
+                }
+            }
+
+            return activeCustomers.OrderBy(c => c.Name).ToList();
+        }
+
+        /// <summary>
+        /// Obtient les clients inactifs (sans commande dans les X jours)
+        /// </summary>
+        public static List<Customer> GetInactiveCustomers(int days = 90)
+        {
+            var cutoffDate = DateTime.Now.AddDays(-days);
+            var inactiveCustomers = new List<Customer>();
+
+            foreach (var customer in _customers)
+            {
+                var recentSales = SaleService.GetSalesByCustomer(customer.Name)
+                                           .Where(s => s.Date >= cutoffDate);
+                if (!recentSales.Any())
+                {
+                    inactiveCustomers.Add(customer);
+                }
+            }
+
+            return inactiveCustomers.OrderBy(c => c.Name).ToList();
+        }
+
+        /// <summary>
+        /// Obtient l'historique complet d'un client (ventes, factures, paiements)
+        /// </summary>
+        public static CustomerHistory GetCustomerHistory(string customerName)
+        {
+            var customer = GetCustomerByName(customerName);
+            if (customer == null)
+                return new CustomerHistory();
+
+            var sales = SaleService.GetSalesByCustomer(customerName);
+            var payments = PaymentService.GetPaymentsByCustomer(customerName);
+            
+            // Obtenir les interactions par ID client
+            var interactions = new List<CustomerInteraction>();
+            if (!string.IsNullOrEmpty(customer.CustomerId))
+            {
+                interactions = InteractionService.GetInteractionsByCustomer(customer.CustomerId);
+            }
+
+            return new CustomerHistory
+            {
+                Customer = customer,
+                Sales = sales,
+                Payments = payments,
+                Interactions = interactions,
+                Statistics = GetCustomerStatistics(customerName)
+            };
+        }
+
+        /// <summary>
+        /// Valide les données d'un client
+        /// </summary>
+        public static void ValidateCustomer(Customer customer)
+        {
+            if (customer == null)
+                throw new ArgumentNullException(nameof(customer));
+
+            if (string.IsNullOrEmpty(customer.Name))
+                throw new ArgumentException("Le nom du client est requis.");
+
+            if (string.IsNullOrEmpty(customer.Email))
+                throw new ArgumentException("L'email du client est requis.");
+
+            if (!IsValidEmail(customer.Email))
+                throw new ArgumentException("L'email du client n'est pas valide.");
+
+            if (string.IsNullOrEmpty(customer.Phone))
+                throw new ArgumentException("Le téléphone du client est requis.");
+        }
+
+        /// <summary>
+        /// Méthode pour forcer la recalculation des statistiques d'un client spécifique
+        /// </summary>
+        public static void ForceRecalculateCustomerStatistics(string customerName)
+        {
+            RecalculateCustomerStatistics(customerName);
+        }
+
+        /// <summary>
+        /// Synchronise les statistiques d'un client avec les données réelles
+        /// </summary>
+        public static void SynchronizeCustomerData(string customerName)
+        {
+            RecalculateCustomerStatistics(customerName);
+        }
+
+        /// <summary>
+        /// Valide un format d'email
+        /// </summary>
+        private static bool IsValidEmail(string email)
+        {
+            try
+            {
+                var addr = new System.Net.Mail.MailAddress(email);
+                return addr.Address == email;
+            }
+            catch
+            {
+                return false;
             }
         }
 
@@ -156,6 +465,9 @@ namespace Nordik_Adventure_PGI.Services
                     TotalOrders = 0
                 }
             };
+
+            // Recalculer les statistiques de tous les clients après le chargement
+            RecalculateAllCustomerStatistics();
         }
     }
 }

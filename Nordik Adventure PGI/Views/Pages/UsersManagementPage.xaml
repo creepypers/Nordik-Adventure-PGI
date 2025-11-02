@@ -89,7 +89,7 @@
                             </Border.Effect>
                             <StackPanel>
                                 <!-- Statistiques -->
-                                <Grid Margin="0,0,0,25">
+                                <Grid x:Name="StatisticsGrid" Margin="0,0,0,25">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="*"/>
@@ -100,28 +100,28 @@
                                     <controls:BlobCard Grid.Column="0"
                                                       Icon="👥"
                                                       Title="Total Utilisateurs"
-                                                      Value="12"
+                                                      Value="0"
                                                       Height="110"
                                                       Margin="0,0,10,0"/>
 
                                     <controls:BlobCard Grid.Column="1"
                                                       Icon="✅"
                                                       Title="Actifs"
-                                                      Value="10"
+                                                      Value="0"
                                                       Height="110"
                                                       Margin="0,0,10,0"/>
 
                                     <controls:BlobCard Grid.Column="2"
                                                       Icon="🔒"
                                                       Title="Administrateurs"
-                                                      Value="3"
+                                                      Value="0"
                                                       Height="110"
                                                       Margin="0,0,10,0"/>
 
                                     <controls:BlobCard Grid.Column="3"
                                                       Icon="📅"
                                                       Title="Nouveaux (30j)"
-                                                      Value="2"
+                                                      Value="0"
                                                       Height="110"
                                                       Margin="0,0,0,0"/>
                                 </Grid>
@@ -147,7 +147,8 @@
                                         <Grid Grid.Column="2" Width="300">
                                             <TextBox x:Name="SearchTextBox"
                                                     Style="{StaticResource NordikTextBoxStyle}"
-                                                    Height="40"/>
+                                                    Height="40"
+                                                    TextChanged="SearchTextBox_TextChanged"/>
                                             <TextBlock Text="🔍 Rechercher..."
                                                       FontFamily="{StaticResource NordikFontFamily}"
                                                       FontSize="14"
@@ -203,8 +204,31 @@
                                         <DataGridTemplateColumn Header="Statut" Width="100">
                                             <DataGridTemplateColumn.CellTemplate>
                                                 <DataTemplate>
-                                                    <Border Background="#E8F5E9" CornerRadius="4" Padding="8,4" HorizontalAlignment="Center">
-                                                        <TextBlock Text="Actif" FontSize="11" FontWeight="SemiBold" Foreground="#2E7D32"/>
+                                                    <Border CornerRadius="4" Padding="8,4" HorizontalAlignment="Center">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Background" Value="#FFEBEE"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                                        <Setter Property="Background" Value="#E8F5E9"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock FontSize="11" FontWeight="SemiBold">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Text" Value="Inactif"/>
+                                                                    <Setter Property="Foreground" Value="#C62828"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                                            <Setter Property="Text" Value="Actif"/>
+                                                                            <Setter Property="Foreground" Value="#2E7D32"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
                                                     </Border>
                                                 </DataTemplate>
                                             </DataGridTemplateColumn.CellTemplate>

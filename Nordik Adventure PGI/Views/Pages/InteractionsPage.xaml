@@ -42,31 +42,31 @@
                         <ColumnDefinition Width="*" MinWidth="220"/>
                     </Grid.ColumnDefinitions>
                     
-                    <controls:BlobCard Grid.Column="0"
+                    <controls:BlobCard x:Name="CallsCard" Grid.Column="0"
                                       Icon="📞"
                                       Title="Appels"
-                                      Value="15"
+                                      Value="0"
                                       Height="130"
                                       Margin="0,0,15,0"/>
                     
-                    <controls:BlobCard Grid.Column="1"
+                    <controls:BlobCard x:Name="EmailsCard" Grid.Column="1"
                                       Icon="📧"
                                       Title="Courriels"
-                                      Value="28"
+                                      Value="0"
                                       Height="130"
                                       Margin="0,0,15,0"/>
                     
-                    <controls:BlobCard Grid.Column="2"
+                    <controls:BlobCard x:Name="MeetingsCard" Grid.Column="2"
                                       Icon="🤝"
                                       Title="Rencontres"
-                                      Value="7"
+                                      Value="0"
                                       Height="130"
                                       Margin="0,0,15,0"/>
                     
-                    <controls:BlobCard Grid.Column="3"
+                    <controls:BlobCard x:Name="TotalCard" Grid.Column="3"
                                       Icon="📋"
                                       Title="Total"
-                                      Value="50"
+                                      Value="0"
                                       Height="130"
                                       Margin="0,0,0,0"/>
                 </Grid>
@@ -161,7 +161,16 @@
                              GridLinesVisibility="Horizontal"
                              RowHeight="45"
                              FontFamily="{StaticResource NordikFontFamily}"
-                             FontSize="13">
+                             FontSize="13"
+                             MouseDoubleClick="InteractionsGrid_MouseDoubleClick">
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="📝 Modifier l'interaction" Click="EditInteraction_Click"/>
+                                <MenuItem Header="🗑️ Supprimer l'interaction" Click="DeleteInteraction_Click"/>
+                                <Separator/>
+                                <MenuItem Header="👤 Voir le client" Click="ViewCustomer_Click"/>
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
                         <DataGrid.ColumnHeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
                                 <Setter Property="Background" Value="{StaticResource SecondaryBackgroundBrush}"/>
@@ -174,7 +183,13 @@
                         </DataGrid.ColumnHeaderStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Width="140" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Client" Binding="{Binding CustomerId}" Width="100" IsReadOnly="True"/>
+                            <DataGridTemplateColumn Header="Client" Width="150" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="CustomerNameBlock" Text="{Binding CustomerId}" Loaded="CustomerNameBlock_Loaded"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="100" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Sujet" Binding="{Binding Subject}" Width="*" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" IsReadOnly="True"/>

@@ -82,18 +82,14 @@ namespace Nordik_Adventure_PGI.Views
 
             Interaction = new CustomerInteraction
             {
-                InteractionId = $"INT-{DateTime.Now:yyyyMMddHHmmss}",
                 CustomerId = selectedCustomer.CustomerId,
                 Date = DatePicker.SelectedDate.Value,
                 Type = (TypeComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content.ToString()?.Replace("📞 ", "").Replace("📧 ", "").Replace("🤝 ", "").Replace("💰 ", "").Replace("💳 ", "").Replace("📋 ", "").Replace("📝 ", "") ?? "Autre",
                 Subject = SubjectTextBox.Text,
                 Description = DescriptionTextBox.Text,
                 DocumentPath = DocumentPathTextBox.Text,
-                CreatedBy = CreatedByTextBox.Text
+                CreatedBy = string.IsNullOrWhiteSpace(CreatedByTextBox.Text) ? Environment.UserName : CreatedByTextBox.Text
             };
-
-            // Ajouter l'interaction au client sélectionné
-            selectedCustomer.Interactions.Add(Interaction);
 
             DialogResult = true;
             Close();

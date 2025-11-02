@@ -71,7 +71,7 @@
                     <controls:BlobCard Grid.Column="3"
                                       Icon="💰"
                                       Title="Montant Total"
-                                      Value="{Binding TotalInvoicesAmount}"
+                                      Value="{Binding TotalInvoicesAmount, StringFormat={}{0:C}}"
                                       Height="140"
                                       Margin="0,0,0,0"/>
                 </Grid>
@@ -131,6 +131,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     
@@ -149,11 +150,18 @@
                            Style="{StaticResource NordikButtonStyle}"
                            Padding="12,8"
                            FontSize="13"
+                           Margin="0,0,10,0"
                            Click="AddInvoiceFromActions_Click"/>
-                 
 
+                    <Button x:Name="CreateFromSaleButton"
+                           Grid.Column="2"
+                           Content="📋 Facturer Vente"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Padding="12,8"
+                           FontSize="13"
+                           Click="CreateInvoiceFromSale_Click"/>
 
-                    <TextBlock Grid.Column="2"
+                    <TextBlock Grid.Column="3"
                               x:Name="SelectionInfo"
                               Text="Sélectionnez une facture pour voir les détails"
                               FontFamily="{StaticResource NordikFontFamily}"
@@ -178,7 +186,7 @@
                     </Border.Effect>
                     
                     <DataGrid x:Name="InvoicesDataGrid"
-                             ItemsSource="{Binding Invoices}"
+                             ItemsSource="{Binding FilteredInvoices}"
                              AutoGenerateColumns="False"
                              CanUserAddRows="False"
                              CanUserDeleteRows="False"
