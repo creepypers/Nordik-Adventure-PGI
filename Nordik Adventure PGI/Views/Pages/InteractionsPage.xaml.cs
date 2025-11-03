@@ -1,9 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using Nordik_Adventure_PGI.Models;
 using Nordik_Adventure_PGI.Services;
 
@@ -307,6 +309,29 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 MessageBox.Show($"Édition d'interaction non implémentée.\n\nDétails:\nID: {selectedInteraction.InteractionId}\nClient: {GetCustomerNameById(selectedInteraction.CustomerId)}\nType: {selectedInteraction.Type}\nSujet: {selectedInteraction.Subject}",
                     "Détails de l'interaction", MessageBoxButton.OK, MessageBoxImage.Information);
             }
+        }
+    }
+
+    // Convertisseur pour comparer les ratings avec un seuil
+    public class RatingComparisonConverter : IValueConverter
+    {
+        public static readonly RatingComparisonConverter Instance = new();
+
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is decimal rating && parameter is string thresholdStr)
+            {
+                if (decimal.TryParse(thresholdStr, out decimal threshold))
+                {
+                    return rating < threshold;
+                }
+            }
+            return false;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
         }
     }
 }

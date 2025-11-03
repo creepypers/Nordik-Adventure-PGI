@@ -64,10 +64,9 @@
                                       Height="130"
                                       MinWidth="280"
                                       Margin="0,0,0,0"/>
+                    
+
                 </Grid>
-                
-                <!-- Alerte clients avec avis faibles -->
-                <controls:CustomerRatingAlertSection DataContext="{Binding}"/>
                 
                 <!-- Barre d'actions -->
                 <Border Background="{StaticResource SecondaryBackgroundBrush}"
@@ -169,34 +168,6 @@
                             <DataGridTextColumn Header="Téléphone" Binding="{Binding Phone}" Width="130" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Ville" Binding="{Binding City}" Width="120" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Total Achats" Binding="{Binding TotalPurchases, StringFormat='{}{0:C}'}" Width="120" IsReadOnly="True"/>
-                            <DataGridTemplateColumn Header="Avis" Width="80">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <StackPanel HorizontalAlignment="Center">
-                                            <!-- Alerte pour avis faible -->
-                                            <Border Background="#FFEBEE" 
-                                                    BorderBrush="#F44336" 
-                                                    BorderThickness="1" 
-                                                    CornerRadius="10" 
-                                                    Padding="5,2"
-                                                    Visibility="{Binding HasLowRating, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                <TextBlock Text="⚠️ ALERTE" 
-                                                           FontSize="9" 
-                                                           FontWeight="Bold"
-                                                           Foreground="#D32F2F"
-                                                           HorizontalAlignment="Center"/>
-                                            </Border>
-                                            <!-- Affichage normal de l'avis moyen -->
-                                            <TextBlock Text="{Binding AverageRating, Mode=OneWay, StringFormat='{}{0:F1}/5'}" 
-                                                       FontSize="11" 
-                                                       FontWeight="Medium"
-                                                       Foreground="{StaticResource TextPrimaryBrush}"
-                                                       HorizontalAlignment="Center"
-                                                       Margin="0,2,0,0"/>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
                             <DataGridTemplateColumn Header="Actions" Width="120">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
