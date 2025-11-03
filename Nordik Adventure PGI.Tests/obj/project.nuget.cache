@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "VvxjwBzRVa4=",
+  "dgSpecHash": "pbCnjVh/XiQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj",
+  "projectFilePath": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Administrateur\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
     "C:\\Users\\Administrateur\\.nuget\\packages\\coverlet.collector\\6.0.0\\coverlet.collector.6.0.0.nupkg.sha512",

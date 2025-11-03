@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj": {}
+    "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj": {
+    "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj",
+        "projectUniqueName": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj",
         "projectName": "Nordik Adventure PGI.Tests",
-        "projectPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj",
+        "projectPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI.Tests\\Nordik Adventure PGI.Tests.csproj",
         "packagesPath": "C:\\Users\\Administrateur\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI.Tests\\obj\\",
+        "outputPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -32,8 +32,8 @@
           "net9.0-windows7.0": {
             "targetAlias": "net9.0-windows",
             "projectReferences": {
-              "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj": {
-                "projectPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj"
+              "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj": {
+                "projectPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj"
               }
             }
           }
@@ -103,14 +103,14 @@
         }
       }
     },
-    "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj": {
+    "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj",
+        "projectUniqueName": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj",
         "projectName": "Nordik Adventure PGI",
-        "projectPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj",
+        "projectPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI\\Nordik Adventure PGI.csproj",
         "packagesPath": "C:\\Users\\Administrateur\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik Adventure PGI\\Nordik Adventure PGI\\obj\\",
+        "outputPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI-master\\Nordik Adventure PGI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

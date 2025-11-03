@@ -437,56 +437,8 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
         Alerts.Clear();
         
         // Alerte pour stock faible
-        if (summary.LowStockProducts > 0)
-        {
-            Alerts.Add(new AlertModel
-            {
-                Icon = "⚠️",
-                Priority = "HAUTE",
-                Title = "Stock faible",
-                Description = $"{summary.LowStockProducts} produits ont un stock inférieur au seuil minimum",
-                AlertColor = "#FFF3CD"
-            });
-        }
-        
-        // Alerte pour croissance positive
-        if (RevenueChange > 0)
-        {
-            Alerts.Add(new AlertModel
-            {
-                Icon = "📈",
-                Priority = "INFO",
-                Title = "Croissance positive",
-                Description = $"Revenus en hausse de {RevenueChange:F1}% ce mois",
-                AlertColor = "#D1ECF1"
-            });
-        }
-        
-        // Alerte pour factures impayées
-        if (summary.OutstandingInvoices > 0)
-        {
-            Alerts.Add(new AlertModel
-            {
-                Icon = "💰",
-                Priority = "MOYENNE",
-                Title = "Factures en attente",
-                Description = $"{summary.OutstandingInvoices:C} en factures impayées",
-                AlertColor = "#F8D7DA"
-            });
-        }
-        
-        // Alerte pour nouveaux clients
-        if (NewCustomersThisMonth > 0)
-        {
-            Alerts.Add(new AlertModel
-            {
-                Icon = "👥",
-                Priority = "INFO",
-                Title = "Nouveaux clients",
-                Description = $"{NewCustomersThisMonth} nouveaux clients ce mois",
-                AlertColor = "#D4EDDA"
-            });
-        }
+        // Charger les alertes réelles depuis les services
+        LoadRealAlertsFromSummary(summary);
     }
 
     /// <summary>
@@ -520,6 +472,151 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
     }
 
     /// <summary>
+    /// Charge les alertes réelles depuis les services
+    /// </summary>
+    private void LoadRealAlertsFromSummary(FinancialDashboardSummary summary)
+    {
+        try
+        {
+            // Alertes de stock depuis StockMovementService
+            var stockAlerts = StockMovementService.GetActiveStockAlerts();
+            foreach (var stockAlert in stockAlerts.Take(5)) // Limiter à 5 alertes
+            {
+                var priority = stockAlert.Severity switch
+                {
+                    StockAlertSeverity.Critical => "CRITIQUE",
+                    StockAlertSeverity.Warning => "HAUTE",
+                    StockAlertSeverity.Info => "INFO",
+                    _ => "MOYENNE"
+                };
+
+                var color = stockAlert.Severity switch
+                {
+                    StockAlertSeverity.Critical => "#F8D7DA",
+                    StockAlertSeverity.Warning => "#FFF3CD",
+                    StockAlertSeverity.Info => "#D1ECF1",
+                    _ => "#F8F9FA"
+                };
+
+                var icon = stockAlert.AlertType switch
+                {
+                    StockAlertType.OutOfStock => "🚫",
+                    StockAlertType.ReorderRequired => "⚠️",
+                    StockAlertType.LowStock => "📦",
+                    _ => "ℹ️"
+                };
+
+                Alerts.Add(new AlertModel
+                {
+                    Icon = icon,
+                    Priority = priority,
+                    Title = GetStockAlertTitle(stockAlert.AlertType),
+                    Description = stockAlert.Message,
+                    AlertColor = color
+                });
+            }
+
+            // Alertes financières basées sur les données réelles
+            if (RevenueChange > 0)
+            {
+                Alerts.Add(new AlertModel
+                {
+                    Icon = "📈",
+                    Priority = "INFO",
+                    Title = "Croissance positive",
+                    Description = $"Revenus en hausse de {RevenueChange:F1}% ce mois",
+                    AlertColor = "#D4EDDA"
+                });
+            }
+            else if (RevenueChange < -10)
+            {
+                Alerts.Add(new AlertModel
+                {
+                    Icon = "📉",
+                    Priority = "HAUTE",
+                    Title = "Baisse de revenus",
+                    Description = $"Revenus en baisse de {Math.Abs(RevenueChange):F1}% ce mois",
+                    AlertColor = "#F8D7DA"
+                });
+            }
+
+            // Alertes pour factures impayées (données réelles)
+            if (summary.OutstandingInvoices > 0)
+            {
+                Alerts.Add(new AlertModel
+                {
+                    Icon = "💰",
+                    Priority = "MOYENNE",
+                    Title = "Factures impayées",
+                    Description = $"{summary.OutstandingInvoices:C} en factures impayées",
+                    AlertColor = "#F8D7DA"
+                });
+            }
+
+            // Alertes pour nouveaux clients
+            if (NewCustomersThisMonth > 0)
+            {
+                Alerts.Add(new AlertModel
+                {
+                    Icon = "👥",
+                    Priority = "INFO",
+                    Title = "Nouveaux clients",
+                    Description = $"{NewCustomersThisMonth} nouveaux clients ce mois",
+                    AlertColor = "#D4EDDA"
+                });
+            }
+
+            // Si aucune alerte, ajouter un message positif
+            if (!Alerts.Any())
+            {
+                Alerts.Add(new AlertModel
+                {
+                    Icon = "✅",
+                    Priority = "INFO",
+                    Title = "Tout va bien",
+                    Description = "Aucune alerte active - Système opérationnel",
+                    AlertColor = "#D4EDDA"
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            ServiceLogger.LogError("FinancialDashboardViewModel", "LoadRealAlerts", 
+                "Erreur lors du chargement des alertes", ex);
+            LoadFallbackAlerts();
+        }
+    }
+
+    /// <summary>
+    /// Obtient le titre d'une alerte de stock selon son type
+    /// </summary>
+    private string GetStockAlertTitle(StockAlertType alertType)
+    {
+        return alertType switch
+        {
+            StockAlertType.OutOfStock => "Stock épuisé",
+            StockAlertType.ReorderRequired => "Réapprovisionnement requis",
+            StockAlertType.LowStock => "Stock faible",
+            _ => "Alerte de stock"
+        };
+    }
+
+    /// <summary>
+    /// Charge des alertes de secours en cas d'erreur
+    /// </summary>
+    private void LoadFallbackAlerts()
+    {
+        Alerts.Add(new AlertModel
+        {
+            Icon = "⚠️",
+            Priority = "ERREUR",
+            Title = "Erreur de chargement",
+            Description = "Impossible de charger les alertes en temps réel",
+            AlertColor = "#F8D7DA"
+        });
+    }
+
+    /// <summary>
     /// Charge des données de secours en cas d'erreur
     /// </summary>
     private void LoadFallbackData()
@@ -530,14 +627,7 @@ public class FinancialDashboardViewModel : INotifyPropertyChanged
         StockValue = 0;
         ActiveCustomers = 0;
         
-        Alerts.Add(new AlertModel
-        {
-            Icon = "⚠️",
-            Priority = "ERREUR",
-            Title = "Erreur de chargement",
-            Description = "Impossible de charger les données en temps réel",
-            AlertColor = "#F8D7DA"
-        });
+        LoadFallbackAlerts();
     }
 
 

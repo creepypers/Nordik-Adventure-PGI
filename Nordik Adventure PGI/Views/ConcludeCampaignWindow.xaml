@@ -1,0 +1,299 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.ConcludeCampaignWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Conclure la Campagne"
+        Height="700"
+        Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="30">
+            <StackPanel>
+                
+                <!-- En-tête -->
+                <Grid Margin="0,0,0,25">
+                    <StackPanel>
+                        <TextBlock Text="✅ Conclure la Campagne"
+                                  Style="{StaticResource NordikHeading1Style}"
+                                  Margin="0,0,0,5"/>
+                        
+                        <TextBlock x:Name="CampaignNameText"
+                                  Text="Nom de la campagne"
+                                  Style="{StaticResource NordikHeading2Style}"
+                                  Foreground="{StaticResource AccentBrush}"
+                                  Margin="0,0,0,5"/>
+                        
+                        <TextBlock Text="Saisissez les résultats finaux de votre campagne marketing"
+                                  Style="{StaticResource NordikBodyTextSecondaryStyle}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Informations de la campagne -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20"
+                       Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.1"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="📋 Informations de la campagne"
+                                  Style="{StaticResource NordikHeading3Style}"
+                                  Margin="0,0,0,15"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                                <TextBlock Text="Type:" Style="{StaticResource NordikCaptionStyle}"/>
+                                <TextBlock x:Name="CampaignTypeText" Style="{StaticResource NordikBodyTextStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,10">
+                                <TextBlock Text="Statut:" Style="{StaticResource NordikCaptionStyle}"/>
+                                <TextBlock x:Name="CampaignStatusText" Style="{StaticResource NordikBodyTextStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,10">
+                                <TextBlock Text="Budget planifié:" Style="{StaticResource NordikCaptionStyle}"/>
+                                <TextBlock x:Name="PlannedBudgetText" Style="{StaticResource NordikBodyTextStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,10">
+                                <TextBlock Text="Période:" Style="{StaticResource NordikCaptionStyle}"/>
+                                <TextBlock x:Name="PeriodText" Style="{StaticResource NordikBodyTextStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,0">
+                                <TextBlock Text="Description:" Style="{StaticResource NordikCaptionStyle}"/>
+                                <TextBlock x:Name="DescriptionText" Style="{StaticResource NordikBodyTextStyle}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Formulaire de conclusion -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20"
+                       Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.1"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="💰 Résultats Financiers"
+                                  Style="{StaticResource NordikHeading3Style}"
+                                  Margin="0,0,0,15"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Montant réellement dépensé *"
+                                          Style="{StaticResource NordikCaptionStyle}"
+                                          Margin="0,0,0,5"/>
+                                <TextBox x:Name="ActualSpentTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"
+                                        FontSize="14"
+                                        Padding="12,10"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="Revenus générés *"
+                                          Style="{StaticResource NordikCaptionStyle}"
+                                          Margin="0,0,0,5"/>
+                                <TextBox x:Name="RevenueGeneratedTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"
+                                        FontSize="14"
+                                        Padding="12,10"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <StackPanel Margin="0,15,0,0">
+                            <TextBlock Text="Nombre de prospects générés *"
+                                      Style="{StaticResource NordikCaptionStyle}"
+                                      Margin="0,0,0,5"/>
+                            <TextBox x:Name="LeadsGeneratedTextBox"
+                                    Style="{StaticResource NordikTextBoxStyle}"
+                                    FontSize="14"
+                                    Padding="12,10"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Données de performance -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20"
+                       Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.1"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="📊 Données de Performance (Optionnel)"
+                                  Style="{StaticResource NordikHeading3Style}"
+                                  Margin="0,0,0,15"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Nombre final d'envois"
+                                          Style="{StaticResource NordikCaptionStyle}"
+                                          Margin="0,0,0,5"/>
+                                <TextBox x:Name="FinalTotalSentTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"
+                                        FontSize="14"
+                                        Padding="12,10"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="Nombre final de réponses"
+                                          Style="{StaticResource NordikCaptionStyle}"
+                                          Margin="0,0,0,5"/>
+                                <TextBox x:Name="FinalTotalResponsesTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"
+                                        FontSize="14"
+                                        Padding="12,10"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Résumé et insights -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20"
+                       Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.1"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="📝 Résumé et Analyse"
+                                  Style="{StaticResource NordikHeading3Style}"
+                                  Margin="0,0,0,15"/>
+                        
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Résumé de conclusion *"
+                                      Style="{StaticResource NordikCaptionStyle}"
+                                      Margin="0,0,0,5"/>
+                            <TextBox x:Name="ConclusionSummaryTextBox"
+                                    Style="{StaticResource NordikTextBoxStyle}"
+                                    FontSize="14"
+                                    Padding="12,10"
+                                    Height="80"
+                                    TextWrapping="Wrap"
+                                    AcceptsReturn="True"
+                                    VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+                        
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Insights clés (optionnel)"
+                                      Style="{StaticResource NordikCaptionStyle}"
+                                      Margin="0,0,0,5"/>
+                            <TextBox x:Name="KeyInsightsTextBox"
+                                    Style="{StaticResource NordikTextBoxStyle}"
+                                    FontSize="14"
+                                    Padding="12,10"
+                                    Height="80"
+                                    TextWrapping="Wrap"
+                                    AcceptsReturn="True"
+                                    VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+                        
+                        <StackPanel>
+                            <TextBlock Text="Recommandations pour le futur (optionnel)"
+                                      Style="{StaticResource NordikCaptionStyle}"
+                                      Margin="0,0,0,5"/>
+                            <TextBox x:Name="RecommendationsTextBox"
+                                    Style="{StaticResource NordikTextBoxStyle}"
+                                    FontSize="14"
+                                    Padding="12,10"
+                                    Height="80"
+                                    TextWrapping="Wrap"
+                                    AcceptsReturn="True"
+                                    VerticalScrollBarVisibility="Auto"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Boutons d'action -->
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0"
+                              Text="* Champs obligatoires"
+                              Style="{StaticResource NordikCaptionStyle}"
+                              VerticalAlignment="Center"
+                              FontStyle="Italic"/>
+                    
+                    <Button Grid.Column="1"
+                           Content="Annuler"
+                           Style="{StaticResource NordikSecondaryButtonStyle}"
+                           Padding="20,10"
+                           FontSize="14"
+                           Margin="0,0,10,0"
+                           Click="Cancel_Click"/>
+                    
+                    <Button Grid.Column="2"
+                           Content="✅ Conclure la Campagne"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Padding="20,10"
+                           FontSize="14"
+                           Click="ConcludeCampaign_Click"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

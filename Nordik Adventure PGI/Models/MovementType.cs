@@ -13,5 +13,10 @@ public enum MovementType
     /// <summary>
     /// Sortie de stock (vente, perte, etc.)
     /// </summary>
-    OUT
+    OUT,
+    
+    /// <summary>
+    /// Ajustement de stock (correction d'inventaire)
+    /// </summary>
+    Adjustment
 }

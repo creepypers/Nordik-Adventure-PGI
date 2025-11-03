@@ -10,6 +10,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Nordik_Adventure_PGI.Models;
 using Nordik_Adventure_PGI.Controls;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.ViewModels;
 
@@ -136,7 +137,7 @@ public class StockDashboardViewModel : INotifyPropertyChanged
     /// <summary>
     /// Nombre de produits actifs
     /// </summary>
-    public int ActiveProductsCount => Products.Count(p => p.Status == ProductStatus.Active);
+    public int ActiveProductsCount => Products.Count(p => p.Status == ProductStatus.Actif);
 
     /// <summary>
     /// Nombre de produits à réapprovisionner
@@ -407,7 +408,7 @@ public class StockDashboardViewModel : INotifyPropertyChanged
                 Supplier = "Outdoor Gear Inc.",
                 SalePrice = 299.99m,
                 CostPrice = 180.00m,
-                Status = ProductStatus.Active
+                Status = ProductStatus.Actif
             },
             new Product
             {
@@ -419,7 +420,7 @@ public class StockDashboardViewModel : INotifyPropertyChanged
                 Supplier = "Mountain Equipment",
                 SalePrice = 199.99m,
                 CostPrice = 120.00m,
-                Status = ProductStatus.Active
+                Status = ProductStatus.Actif
             },
             new Product
             {
@@ -431,7 +432,7 @@ public class StockDashboardViewModel : INotifyPropertyChanged
                 Supplier = "Trail Masters",
                 SalePrice = 149.99m,
                 CostPrice = 90.00m,
-                Status = ProductStatus.Active
+                Status = ProductStatus.Actif
             },
             new Product
             {
@@ -443,7 +444,7 @@ public class StockDashboardViewModel : INotifyPropertyChanged
                 Supplier = "Weather Shield Co.",
                 SalePrice = 89.99m,
                 CostPrice = 55.00m,
-                Status = ProductStatus.Active
+                Status = ProductStatus.Actif
             },
             new Product
             {
@@ -455,7 +456,7 @@ public class StockDashboardViewModel : INotifyPropertyChanged
                 Supplier = "Bright Light Systems",
                 SalePrice = 39.99m,
                 CostPrice = 22.00m,
-                Status = ProductStatus.Active
+                Status = ProductStatus.Actif
             }
         };
 
@@ -464,38 +465,72 @@ public class StockDashboardViewModel : INotifyPropertyChanged
             Products.Add(product);
         }
 
-        // Mouvements de stock de démonstration
+        // Charger les mouvements de stock réels depuis le service
+        LoadRealStockMovements();
+
+        // Générer des données de tendance
+        GenerateTrendData();
+
+        // Mettre à jour les données de synthèse
+        UpdateDashboardSummary();
+    }
+
+    /// <summary>
+    /// Charge les mouvements de stock réels depuis le service
+    /// </summary>
+    private void LoadRealStockMovements()
+    {
+        try
+        {
+            // Récupérer les mouvements récents (30 derniers jours)
+            var recentMovements = StockMovementService.GetRecentMovements(30);
+            
+            StockMovements.Clear();
+            foreach (var movement in recentMovements.OrderByDescending(m => m.Date).Take(50))
+            {
+                StockMovements.Add(movement);
+            }
+            
+            // Si aucun mouvement réel, ajouter quelques exemples pour la démonstration
+            if (!StockMovements.Any())
+            {
+                LoadSampleMovements();
+            }
+        }
+        catch (Exception ex)
+        {
+            ServiceLogger.LogError("StockDashboardViewModel", "LoadRealStockMovements", 
+                "Erreur lors du chargement des mouvements", ex);
+            LoadSampleMovements();
+        }
+    }
+
+    /// <summary>
+    /// Charge des mouvements d'exemple si aucun mouvement réel n'existe
+    /// </summary>
+    private void LoadSampleMovements()
+    {
         var sampleMovements = new[]
         {
             new StockMovement
             {
                 Date = DateTime.Now.AddDays(-1),
-                ProductSKU = "SKU001",
-                ProductName = "Tente 4 saisons",
+                ProductSKU = "DEMO-001",
+                ProductName = "Produit de démonstration",
                 Quantity = 5,
                 Type = MovementType.OUT,
-                Reference = "VTE001",
-                Description = "Vente en ligne"
+                Reference = "DEMO-VTE001",
+                Description = "Mouvement de démonstration - Sortie"
             },
             new StockMovement
             {
                 Date = DateTime.Now.AddDays(-2),
-                ProductSKU = "SKU002",
-                ProductName = "Sac de couchage -20°C",
+                ProductSKU = "DEMO-002",
+                ProductName = "Produit de démonstration 2",
                 Quantity = 10,
                 Type = MovementType.IN,
-                Reference = "CMD001",
-                Description = "Réception commande fournisseur"
-            },
-            new StockMovement
-            {
-                Date = DateTime.Now.AddDays(-3),
-                ProductSKU = "SKU003",
-                ProductName = "Bottes de randonnée",
-                Quantity = 3,
-                Type = MovementType.OUT,
-                Reference = "VTE002",
-                Description = "Vente en magasin"
+                Reference = "DEMO-CMD001",
+                Description = "Mouvement de démonstration - Entrée"
             }
         };
 
@@ -503,12 +538,6 @@ public class StockDashboardViewModel : INotifyPropertyChanged
         {
             StockMovements.Add(movement);
         }
-
-        // Générer des données de tendance
-        GenerateTrendData();
-
-        // Mettre à jour les données de synthèse
-        UpdateDashboardSummary();
     }
 
     /// <summary>

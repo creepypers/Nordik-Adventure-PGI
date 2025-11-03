@@ -14,6 +14,7 @@ namespace Nordik_Adventure_PGI.Models
         private string _documentPath = string.Empty;
         private string _createdBy = string.Empty;
         private decimal? _rating = null; // Avis client sur 5 (optionnel)
+        private bool _isSystemGenerated = false; // Indique si l'interaction a été générée automatiquement par le système
 
         public string InteractionId
         {
@@ -67,6 +68,12 @@ namespace Nordik_Adventure_PGI.Models
         {
             get => _rating;
             set { _rating = value; OnPropertyChanged(nameof(Rating)); OnPropertyChanged(nameof(HasRating)); }
+        }
+
+        public bool IsSystemGenerated
+        {
+            get => _isSystemGenerated;
+            set { _isSystemGenerated = value; OnPropertyChanged(nameof(IsSystemGenerated)); }
         }
 
         public bool HasRating => _rating.HasValue;

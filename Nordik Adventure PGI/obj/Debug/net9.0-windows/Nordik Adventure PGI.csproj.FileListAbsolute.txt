@@ -256,3 +256,15 @@ C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventur
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\ref\Nordik Adventure PGI.dll
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.baml
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.baml
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.baml
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.baml
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.baml
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.baml

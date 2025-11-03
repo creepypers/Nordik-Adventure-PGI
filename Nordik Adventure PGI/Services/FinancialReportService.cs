@@ -34,7 +34,7 @@ namespace Nordik_Adventure_PGI.Services
 
             // Statistiques générales
             summary.TotalCustomers = allCustomers.Count;
-            summary.ActiveProducts = allProducts.Count(p => p.Status == ProductStatus.Active);
+            summary.ActiveProducts = allProducts.Count(p => p.Status == ProductStatus.Actif);
             summary.LowStockProducts = allProducts.Count(p => p.IsLowStock);
 
             // Ventes et paiements récents (derniers 30 jours)

@@ -29,6 +29,8 @@ namespace Nordik_Adventure_PGI.Services
             public const string BUSINESS_RULE_VIOLATION = "BUSINESS_RULE_VIOLATION";
             public const string INVALID_OPERATION = "INVALID_OPERATION";
             public const string DATA_INTEGRITY_ERROR = "DATA_INTEGRITY_ERROR";
+            public const string CALCULATION_ERROR = "CALCULATION_ERROR";
+            public const string REPORT_GENERATION_ERROR = "REPORT_GENERATION_ERROR";
         }
     }
 }

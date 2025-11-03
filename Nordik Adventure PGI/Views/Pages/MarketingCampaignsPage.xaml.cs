@@ -34,6 +34,10 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             var hasSelection = CampaignsDataGrid.SelectedItem != null;
             
+            // Activer/désactiver le bouton de clôture selon la sélection
+            ConcludeCampaignButton.IsEnabled = hasSelection && 
+                CampaignsDataGrid.SelectedItem is MarketingCampaign selectedCampaign && 
+                selectedCampaign.CanBeConcluded;
             
             if (CampaignsDataGrid.SelectedItem is MarketingCampaign campaign)
             {
@@ -225,6 +229,87 @@ namespace Nordik_Adventure_PGI.Views.Pages
                                       MessageBoxButton.OK, 
                                       MessageBoxImage.Error);
                     }
+                }
+            }
+        }
+
+        private void ConcludeCampaign_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is MarketingCampaign campaign)
+            {
+                ConcludeCampaignInternal(campaign);
+            }
+        }
+
+        private void ConcludeCampaignFromToolbar_Click(object sender, RoutedEventArgs e)
+        {
+            if (CampaignsDataGrid.SelectedItem is MarketingCampaign selectedCampaign)
+            {
+                ConcludeCampaignInternal(selectedCampaign);
+            }
+            else
+            {
+                MessageBox.Show("Veuillez sélectionner une campagne à clôturer.", 
+                              "Aucune sélection", 
+                              MessageBoxButton.OK, 
+                              MessageBoxImage.Warning);
+            }
+        }
+
+        private void ConcludeCampaignInternal(MarketingCampaign campaign)
+        {
+            try
+            {
+                // Vérifier si la campagne peut être conclue
+                if (!campaign.CanBeConcluded)
+                {
+                    MessageBox.Show($"La campagne '{campaign.Name}' ne peut pas être conclue dans son état actuel.\n" +
+                                  "Seules les campagnes terminées ou en pause peuvent être conclues.", 
+                                  "Impossible de conclure", 
+                                  MessageBoxButton.OK, 
+                                  MessageBoxImage.Warning);
+                    return;
+                }
+
+                var concludeWindow = new ConcludeCampaignWindow(campaign);
+                concludeWindow.Owner = Window.GetWindow(this);
+                
+                if (concludeWindow.ShowDialog() == true)
+                {
+                    // Recharger les campagnes pour refléter les changements
+                    LoadCampaigns();
+                    
+                    MessageBox.Show("Campagne conclue avec succès !", 
+                                  "Succès", 
+                                  MessageBoxButton.OK, 
+                                  MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors de la conclusion de la campagne: {ex.Message}", 
+                              "Erreur", 
+                              MessageBoxButton.OK, 
+                              MessageBoxImage.Error);
+            }
+        }
+
+        private void ViewResults_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is MarketingCampaign campaign)
+            {
+                try
+                {
+                    var resultsWindow = new CampaignResultsWindow(campaign.CampaignId);
+                    resultsWindow.Owner = Window.GetWindow(this);
+                    resultsWindow.ShowDialog();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Erreur lors de l'affichage des résultats: {ex.Message}", 
+                                  "Erreur", 
+                                  MessageBoxButton.OK, 
+                                  MessageBoxImage.Error);
                 }
             }
         }

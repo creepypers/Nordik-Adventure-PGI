@@ -1,0 +1,5 @@
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0\TestConclusionSimple.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0\TestConclusionSimple.AssemblyInfoInputs.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0\TestConclusionSimple.AssemblyInfo.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0\TestConclusionSimple.csproj.CoreCompileInputs.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0\TestConclusionSimple.sourcelink.json

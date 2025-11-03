@@ -102,7 +102,9 @@ namespace Nordik_Adventure_PGI.Controls
             NavigationItems = new ObservableCollection<NavigationItem>
             {
                 new NavigationItem { Id = "products", Name = "Produits", Icon = "📦", IsSelected = true },
+                new NavigationItem { Id = "categories", Name = "Catégories", Icon = "📂" },
                 new NavigationItem { Id = "suppliers", Name = "Fournisseurs", Icon = "🏢" },
+                new NavigationItem { Id = "purchases", Name = "Achats", Icon = "🛒" },
                 new NavigationItem { Id = "restocking", Name = "Réapprovisionnement", Icon = "📈" },
                 new NavigationItem { Id = "movements", Name = "Mouvements", Icon = "🔄" },
             };

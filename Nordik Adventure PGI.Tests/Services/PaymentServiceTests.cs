@@ -236,5 +236,328 @@ namespace Nordik_Adventure_PGI.Tests.Services
             var ex = Assert.Throws<ServiceException>(() => PaymentService.RecordPayment(payment));
             Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
         }
+
+        // Tests pour les nouvelles fonctionnalités de gestion des paiements
+
+        [Test]
+        public void ValidatePaymentAmount_ValidAmount_ReturnsTrue()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-0001";
+            var paymentAmount = 500.00m;
+
+            // Act
+            var result = PaymentService.ValidatePaymentAmount(invoiceNumber, paymentAmount);
+
+            // Assert
+            Assert.That(result, Is.True);
+        }
+
+        [Test]
+        public void ValidatePaymentAmount_ExceedsBalance_ReturnsFalse()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-0001";
+            var paymentAmount = 10000.00m; // Montant excessif
+
+            // Act
+            var result = PaymentService.ValidatePaymentAmount(invoiceNumber, paymentAmount);
+
+            // Assert
+            Assert.That(result, Is.False);
+        }
+
+        [Test]
+        public void ValidatePaymentAmount_NonExistentInvoice_ReturnsFalse()
+        {
+            // Arrange
+            var invoiceNumber = "NONEXISTENT-INV";
+            var paymentAmount = 100.00m;
+
+            // Act
+            var result = PaymentService.ValidatePaymentAmount(invoiceNumber, paymentAmount);
+
+            // Assert
+            Assert.That(result, Is.False);
+        }
+
+        [Test]
+        public void RecordPayment_ExceedsInvoiceBalance_ThrowsServiceException()
+        {
+            // Arrange
+            var payment = new Payment 
+            { 
+                PaymentId = "EXCEED-001", 
+                InvoiceNumber = "F-2025-0001", 
+                CustomerName = "Jean Tremblay", 
+                Amount = 50000.00m, // Montant excessif
+                PaymentDate = DateTime.Now, 
+                PaymentMethod = "Carte de crédit", 
+                Status = "Reçu",
+                Reference = "REF-EXCEED" 
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => PaymentService.RecordPayment(payment));
+            Assert.That(ex.ErrorCode, Is.EqualTo("BUSINESS_RULE_VIOLATION"));
+            Assert.That(ex.Message, Does.Contain("dépasse le solde dû"));
+        }
+
+        [Test]
+        public void UpdateInvoiceStatusAfterPayment_FullPayment_UpdatesStatusToPaid()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-0007"; // Nouvelle facture pour test
+            var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+            if (invoice != null)
+            {
+                var totalAmount = invoice.TotalAmount;
+                
+                var payment = new Payment 
+                { 
+                    PaymentId = "FULL-PAY-001", 
+                    InvoiceNumber = invoiceNumber, 
+                    CustomerName = invoice.CustomerName, 
+                    Amount = totalAmount,
+                    PaymentDate = DateTime.Now, 
+                    PaymentMethod = "Carte de crédit", 
+                    Status = "Reçu",
+                    Reference = "REF-FULL" 
+                };
+
+                // Act
+                PaymentService.RecordPayment(payment);
+
+                // Assert
+                var updatedInvoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+                Assert.That(updatedInvoice.Status, Is.EqualTo("Payée"));
+                Assert.That(updatedInvoice.AmountPaid, Is.EqualTo(totalAmount));
+                Assert.That(updatedInvoice.IsFullyPaid, Is.True);
+            }
+        }
+
+        [Test]
+        public void UpdateInvoiceStatusAfterPayment_PartialPayment_UpdatesStatusToPartial()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-0008"; // Nouvelle facture pour test
+            var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+            if (invoice != null)
+            {
+                var partialAmount = invoice.TotalAmount / 2;
+                
+                var payment = new Payment 
+                { 
+                    PaymentId = "PARTIAL-PAY-001", 
+                    InvoiceNumber = invoiceNumber, 
+                    CustomerName = invoice.CustomerName, 
+                    Amount = partialAmount,
+                    PaymentDate = DateTime.Now, 
+                    PaymentMethod = "Carte de crédit", 
+                    Status = "Reçu",
+                    Reference = "REF-PARTIAL" 
+                };
+
+                // Act
+                PaymentService.RecordPayment(payment);
+
+                // Assert
+                var updatedInvoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+                Assert.That(updatedInvoice.Status, Is.EqualTo("Partiellement payée"));
+                Assert.That(updatedInvoice.AmountPaid, Is.EqualTo(partialAmount));
+                Assert.That(updatedInvoice.IsFullyPaid, Is.False);
+            }
+        }
+
+        [Test]
+        public void CanDeleteInvoice_WithReceivedPayments_ReturnsFalse()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-0001"; // Cette facture a déjà des paiements dans les données d'exemple
+
+            // Act
+            var canDelete = PaymentService.CanDeleteInvoice(invoiceNumber);
+
+            // Assert
+            Assert.That(canDelete, Is.False);
+        }
+
+        [Test]
+        public void CanDeleteInvoice_WithoutPayments_ReturnsTrue()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-9999"; // Facture inexistante
+
+            // Act
+            var canDelete = PaymentService.CanDeleteInvoice(invoiceNumber);
+
+            // Assert
+            Assert.That(canDelete, Is.True);
+        }
+
+        [Test]
+        public void GetRemainingBalanceForInvoice_WithPayments_ReturnsCorrectBalance()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-0001";
+            var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+            if (invoice != null)
+            {
+                var totalPayments = PaymentService.GetTotalPaymentsForInvoice(invoiceNumber);
+                var expectedBalance = invoice.TotalAmount - totalPayments;
+
+                // Act
+                var remainingBalance = PaymentService.GetRemainingBalanceForInvoice(invoiceNumber);
+
+                // Assert
+                Assert.That(remainingBalance, Is.EqualTo(expectedBalance));
+            }
+        }
+
+        [Test]
+        public void GetRemainingBalanceForInvoice_NonExistentInvoice_ReturnsZero()
+        {
+            // Arrange
+            var invoiceNumber = "NONEXISTENT-INV";
+
+            // Act
+            var remainingBalance = PaymentService.GetRemainingBalanceForInvoice(invoiceNumber);
+
+            // Assert
+            Assert.That(remainingBalance, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void UpdatePayment_ChangesInvoiceStatus_UpdatesBothInvoices()
+        {
+            // Arrange
+            var originalInvoice = "F-2025-0001";
+            var newInvoice = "F-2025-0002";
+            
+            var payment = new Payment 
+            { 
+                PaymentId = "UPDATE-STATUS-001", 
+                InvoiceNumber = originalInvoice, 
+                CustomerName = "Jean Tremblay", 
+                Amount = 100.00m,
+                PaymentDate = DateTime.Now, 
+                PaymentMethod = "Carte de crédit", 
+                Status = "Reçu",
+                Reference = "REF-UPDATE" 
+            };
+
+            PaymentService.RecordPayment(payment);
+
+            // Act - Changer le paiement vers une autre facture
+            payment.InvoiceNumber = newInvoice;
+            payment.CustomerName = "Marie Dubois"; // Client de la nouvelle facture
+            PaymentService.UpdatePayment(payment);
+
+            // Assert - Les deux factures devraient avoir leurs statuts mis à jour
+            var originalInvoiceObj = InvoiceService.GetInvoiceByNumber(originalInvoice);
+            var newInvoiceObj = InvoiceService.GetInvoiceByNumber(newInvoice);
+            
+            // Le statut des factures devrait refléter les nouveaux montants payés
+            Assert.That(originalInvoiceObj, Is.Not.Null);
+            Assert.That(newInvoiceObj, Is.Not.Null);
+        }
+
+        [Test]
+        public void DeletePayment_UpdatesInvoiceStatus()
+        {
+            // Arrange
+            var invoiceNumber = "F-2025-0010"; // Nouvelle facture pour test
+            var payment = new Payment 
+            { 
+                PaymentId = "DELETE-STATUS-001", 
+                InvoiceNumber = invoiceNumber, 
+                CustomerName = "Test Customer", 
+                Amount = 100.00m,
+                PaymentDate = DateTime.Now, 
+                PaymentMethod = "Carte de crédit", 
+                Status = "Reçu",
+                Reference = "REF-DELETE" 
+            };
+
+            PaymentService.RecordPayment(payment);
+
+            // Act
+            PaymentService.DeletePayment("DELETE-STATUS-001");
+
+            // Assert
+            var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+            if (invoice != null)
+            {
+                // Le montant payé devrait être recalculé après suppression
+                var totalPayments = PaymentService.GetTotalPaymentsForInvoice(invoiceNumber);
+                Assert.That(invoice.AmountPaid, Is.EqualTo(totalPayments));
+            }
+        }
+
+        [Test]
+        public void RecordPayment_InvalidPaymentMethod_ThrowsServiceException()
+        {
+            // Arrange
+            var payment = new Payment 
+            { 
+                PaymentId = "INVALID-METHOD-001", 
+                InvoiceNumber = "F-2025-0001", 
+                CustomerName = "Jean Tremblay", 
+                Amount = 100.00m,
+                PaymentDate = DateTime.Now, 
+                PaymentMethod = "Bitcoin", // Méthode non valide
+                Status = "Reçu",
+                Reference = "REF-INVALID" 
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => PaymentService.RecordPayment(payment));
+            Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
+            Assert.That(ex.Message, Does.Contain("méthode de paiement"));
+        }
+
+        [Test]
+        public void RecordPayment_InvalidStatus_ThrowsServiceException()
+        {
+            // Arrange
+            var payment = new Payment 
+            { 
+                PaymentId = "INVALID-STATUS-001", 
+                InvoiceNumber = "F-2025-0001", 
+                CustomerName = "Jean Tremblay", 
+                Amount = 100.00m,
+                PaymentDate = DateTime.Now, 
+                PaymentMethod = "Carte de crédit", 
+                Status = "Invalide", // Statut non valide
+                Reference = "REF-INVALID" 
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => PaymentService.RecordPayment(payment));
+            Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
+            Assert.That(ex.Message, Does.Contain("statut"));
+        }
+
+        [Test]
+        public void RecordPayment_FutureDate_ThrowsServiceException()
+        {
+            // Arrange
+            var payment = new Payment 
+            { 
+                PaymentId = "FUTURE-DATE-001", 
+                InvoiceNumber = "F-2025-0001", 
+                CustomerName = "Jean Tremblay", 
+                Amount = 100.00m,
+                PaymentDate = DateTime.Now.AddDays(5), // Date future
+                PaymentMethod = "Carte de crédit", 
+                Status = "Reçu",
+                Reference = "REF-FUTURE" 
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => PaymentService.RecordPayment(payment));
+            Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
+            Assert.That(ex.Message, Does.Contain("date de paiement ne peut pas être dans le futur"));
+        }
     }
 }

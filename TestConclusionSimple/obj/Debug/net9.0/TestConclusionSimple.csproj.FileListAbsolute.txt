@@ -1,0 +1,15 @@
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\bin\Debug\net9.0\TestConclusionSimple.exe
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\bin\Debug\net9.0\TestConclusionSimple.deps.json
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\bin\Debug\net9.0\TestConclusionSimple.runtimeconfig.json
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\bin\Debug\net9.0\TestConclusionSimple.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\bin\Debug\net9.0\TestConclusionSimple.pdb
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.AssemblyInfoInputs.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.AssemblyInfo.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.csproj.CoreCompileInputs.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.sourcelink.json
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\refint\TestConclusionSimple.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.pdb
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\TestConclusionSimple.genruntimeconfig.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\TestConclusionSimple\obj\Debug\net9.0\ref\TestConclusionSimple.dll

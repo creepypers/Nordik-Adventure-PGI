@@ -22,6 +22,11 @@ namespace Nordik_Adventure_PGI.Models
         private ObservableCollection<CustomerInteraction> _interactions = new();
         private decimal _totalPurchases;
         private int _totalOrders;
+        private CustomerType _type = CustomerType.Particulier;
+        private CustomerStatus _status = CustomerStatus.Prospect;
+        private DateTime _lastActivityDate = DateTime.Now;
+        private decimal _totalSalesAmount;
+        private int _totalOrderCount;
 
         public string CustomerId
         {
@@ -116,6 +121,89 @@ namespace Nordik_Adventure_PGI.Models
         {
             get => _totalOrders;
             set { _totalOrders = value; OnPropertyChanged(nameof(TotalOrders)); }
+        }
+
+        /// <summary>
+        /// Type de client (Particulier/Entreprise)
+        /// </summary>
+        public CustomerType Type
+        {
+            get => _type;
+            set { _type = value; OnPropertyChanged(nameof(Type)); }
+        }
+
+        /// <summary>
+        /// Statut du client (Actif/Inactif/Prospect/Fidèle)
+        /// </summary>
+        public CustomerStatus Status
+        {
+            get => _status;
+            set { _status = value; OnPropertyChanged(nameof(Status)); }
+        }
+
+        /// <summary>
+        /// Date de dernière activité du client
+        /// </summary>
+        public DateTime LastActivityDate
+        {
+            get => _lastActivityDate;
+            set { _lastActivityDate = value; OnPropertyChanged(nameof(LastActivityDate)); }
+        }
+
+        /// <summary>
+        /// Montant total des ventes pour ce client
+        /// </summary>
+        public decimal TotalSalesAmount
+        {
+            get => _totalSalesAmount;
+            set 
+            { 
+                _totalSalesAmount = value; 
+                OnPropertyChanged(nameof(TotalSalesAmount));
+                OnPropertyChanged(nameof(AverageOrderValue));
+                OnPropertyChanged(nameof(CustomerScore));
+            }
+        }
+
+        /// <summary>
+        /// Nombre total de commandes pour ce client
+        /// </summary>
+        public int TotalOrderCount
+        {
+            get => _totalOrderCount;
+            set 
+            { 
+                _totalOrderCount = value; 
+                OnPropertyChanged(nameof(TotalOrderCount));
+                OnPropertyChanged(nameof(AverageOrderValue));
+                OnPropertyChanged(nameof(CustomerScore));
+            }
+        }
+
+        /// <summary>
+        /// Panier moyen du client (Total ventes ÷ Nombre commandes)
+        /// </summary>
+        public decimal AverageOrderValue => TotalOrderCount > 0 ? Math.Round(TotalSalesAmount / TotalOrderCount, 2) : 0;
+
+        /// <summary>
+        /// Score client calculé selon la formule spécifiée
+        /// </summary>
+        public decimal CustomerScore
+        {
+            get
+            {
+                // Calcul simplifié du score client basé sur les données disponibles
+                // Poids d'achat (sur 10) : TotalSalesAmount / 1000 (plafonné à 10)
+                decimal purchaseWeight = Math.Min(TotalSalesAmount / 1000m, 10);
+                
+                // Fréquence d'achat (sur 10) : TotalOrderCount (plafonné à 10)
+                decimal frequencyWeight = Math.Min(TotalOrderCount, 10);
+                
+                // Satisfaction moyenne (sur 10) : AverageRating * 2 (converti sur 10)
+                decimal satisfactionWeight = AverageRating * 2;
+                
+                return Math.Round((purchaseWeight + frequencyWeight + satisfactionWeight) / 3, 2);
+            }
         }
 
         // Propriétés calculées basées sur les interactions avec avis

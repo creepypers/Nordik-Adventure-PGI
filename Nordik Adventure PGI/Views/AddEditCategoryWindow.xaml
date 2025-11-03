@@ -1,0 +1,104 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.AddEditCategoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter / Modifier une catégorie"
+        Height="550" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{StaticResource NordikDialogStyle}">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <Border Background="{StaticResource SecondaryBackgroundBrush}" 
+            CornerRadius="20" 
+            Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="{StaticResource AccentColor}" 
+                             BlurRadius="20" 
+                             ShadowDepth="5" 
+                             Opacity="0.3"/>
+        </Border.Effect>
+        
+        <Border Background="{StaticResource PrimaryBackgroundBrush}" 
+                CornerRadius="18" 
+                Margin="2" 
+                Padding="35">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- En-tête avec icône -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,25">
+                    <Border Background="{StaticResource AccentColorBrush}"
+                            Width="50" Height="50"
+                            CornerRadius="25"
+                            Margin="0,0,15,0">
+                        <TextBlock Text="📂" 
+                                  FontSize="28"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="WindowTitleTextBlock"
+                                  Text="Ajouter une catégorie"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="24" 
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Remplissez les informations de la catégorie"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="12"
+                                  Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <!-- Formulaire -->
+                <StackPanel Grid.Row="1">
+                    <!-- Nom -->
+                    <TextBlock Text="Nom de la catégorie *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="NameTextBox"
+                            Style="{StaticResource NordikTextBoxStyle}"
+                            Margin="0,0,0,15"/>
+                    
+                    <!-- Description -->
+                    <TextBlock Text="Description" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                    <TextBox x:Name="DescriptionTextBox"
+                            Style="{StaticResource NordikTextBoxStyle}"
+                            Height="80"
+                            TextWrapping="Wrap"
+                            AcceptsReturn="True"
+                            VerticalScrollBarVisibility="Auto"
+                            Margin="0,0,0,15"/>
+                    
+                    <!-- Statut -->
+                    <CheckBox x:Name="IsActiveCheckBox"
+                             Content="Catégorie active"
+                             Style="{StaticResource NordikCheckBoxStyle}"
+                             IsChecked="True"
+                             Margin="0,0,0,15"/>
+                </StackPanel>
+                
+                <!-- Boutons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,25,0,0">
+                    <Button Content="✖ Annuler" 
+                           Click="Cancel_Click"
+                           Style="{StaticResource NordikSecondaryButtonStyle}"
+                           Width="120"/>
+                    <Button Content="✓ Enregistrer" 
+                           Click="Save_Click"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Width="140"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Border>
+</Window>

@@ -49,6 +49,7 @@ namespace Nordik_Adventure_PGI.Controls
                 new NavigationItem { Id = "PurchasesPage", Name = "Achats", Icon = "🛒" },
                 new NavigationItem { Id = "ExpensesPage", Name = "Dépenses", Icon = "💸" },
                 new NavigationItem { Id = "AccountingPage", Name = "Comptabilité", Icon = "📚" },
+                new NavigationItem { Id = "TaxConfigurationPage", Name = "Configuration Taxes", Icon = "🏛️" },
                 new NavigationItem { Id = "ReportsPage", Name = "Rapports", Icon = "📈" }
             };
 

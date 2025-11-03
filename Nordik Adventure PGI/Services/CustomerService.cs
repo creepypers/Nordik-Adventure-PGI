@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Nordik_Adventure_PGI.Models;
 
 namespace Nordik_Adventure_PGI.Services
@@ -55,6 +56,9 @@ namespace Nordik_Adventure_PGI.Services
             if (_customers.Any(c => c.CustomerId.Equals(customer.CustomerId, StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidOperationException($"Un client avec l'ID {customer.CustomerId} existe déjà.");
 
+            // Valider les données du client (incluant type et email unique)
+            ValidateCustomer(customer);
+
             _customers.Add(customer);
         }
 
@@ -70,13 +74,57 @@ namespace Nordik_Adventure_PGI.Services
             if (existingCustomer == null)
                 throw new InvalidOperationException($"Aucun client trouvé avec l'ID {customer.CustomerId}.");
 
+            // Valider les données du client (incluant type et email unique)
+            ValidateCustomer(customer);
+
             var index = _customers.IndexOf(existingCustomer);
             _customers[index] = customer;
         }
 
         /// <summary>
-        /// Supprime un client
+        /// Supprime un client après vérification des contraintes métier
+        /// Exigence 9.6: Protection contre suppression de clients avec ventes
         /// </summary>
+        public static async Task<bool> DeleteCustomerAsync(string customerId)
+        {
+            try
+            {
+                // Utiliser le nouveau service de contraintes de suppression
+                var validationResult = await DeletionConstraintsService.ValidateCustomerDeletionAsync(customerId);
+                if (!validationResult.IsValid)
+                {
+                    var customer = GetCustomerById(customerId);
+                    ServiceLogger.LogWarning("CustomerService", "DeleteCustomer", 
+                        $"Tentative de suppression refusée pour le client {customer?.Name} - contraintes métier non respectées: {string.Join(", ", validationResult.Errors)}");
+                    return false;
+                }
+
+                var customerToDelete = GetCustomerById(customerId);
+                if (customerToDelete != null)
+                {
+                    var result = _customers.Remove(customerToDelete);
+                    if (result)
+                    {
+                        ServiceLogger.LogInfo("CustomerService", "DeleteCustomer", 
+                            $"Client {customerToDelete.Name} supprimé avec succès");
+                    }
+                    return result;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("CustomerService", "DeleteCustomer", 
+                    $"Erreur lors de la suppression du client {customerId}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.BUSINESS_RULE_VIOLATION, 
+                    "Erreur lors de la suppression du client", ex);
+            }
+        }
+
+        /// <summary>
+        /// Supprime un client (version synchrone pour compatibilité)
+        /// </summary>
+        [Obsolete("Utiliser DeleteCustomerAsync pour une validation complète des contraintes métier")]
         public static void DeleteCustomer(string customerId)
         {
             var customer = GetCustomerById(customerId);
@@ -339,6 +387,244 @@ namespace Nordik_Adventure_PGI.Services
 
             if (string.IsNullOrEmpty(customer.Phone))
                 throw new ArgumentException("Le téléphone du client est requis.");
+
+            // Validation du type de client (Exigence 5.2)
+            ValidateCustomerType(customer.Type);
+
+            // Validation de l'unicité de l'email (Exigence 5.1)
+            ValidateUniqueEmail(customer.Email, customer.CustomerId);
+        }
+
+        /// <summary>
+        /// Valide le type de client (Particulier/Entreprise)
+        /// Exigence 5.2: Le système DOIT exiger : nom, courriel, téléphone, type de client
+        /// </summary>
+        public static void ValidateCustomerType(CustomerType customerType)
+        {
+            if (!Enum.IsDefined(typeof(CustomerType), customerType))
+            {
+                throw new ArgumentException($"Type de client invalide: {customerType}. Les types valides sont: {string.Join(", ", Enum.GetNames(typeof(CustomerType)))}");
+            }
+        }
+
+        /// <summary>
+        /// Valide l'unicité de l'email client
+        /// Exigence 5.1: Le système DOIT s'assurer qu'il a un identifiant unique et une adresse courriel valide
+        /// </summary>
+        public static void ValidateUniqueEmail(string email, string? excludeCustomerId = null)
+        {
+            if (string.IsNullOrEmpty(email))
+                return;
+
+            var existingCustomer = _customers.FirstOrDefault(c => 
+                c.Email.Equals(email, StringComparison.OrdinalIgnoreCase) && 
+                (excludeCustomerId == null || !c.CustomerId.Equals(excludeCustomerId, StringComparison.OrdinalIgnoreCase)));
+
+            if (existingCustomer != null)
+            {
+                throw new InvalidOperationException($"Un client avec l'email {email} existe déjà (ID: {existingCustomer.CustomerId}).");
+            }
+        }
+
+        /// <summary>
+        /// Vérifie si un client peut passer une commande selon son statut
+        /// Exigence 5.4: QUAND un client inactif tente de passer commande ALORS le système DOIT refuser la commande
+        /// Exigence 5.5: QUAND un prospect tente de passer commande ALORS le système DOIT refuser tant qu'il n'est pas converti en client actif
+        /// </summary>
+        public static bool CanCreateOrder(string customerId)
+        {
+            var customer = GetCustomerById(customerId);
+            if (customer == null)
+                return false;
+
+            // Les clients inactifs et prospects ne peuvent pas passer de commandes
+            return customer.Status != CustomerStatus.Inactif && customer.Status != CustomerStatus.Prospect;
+        }
+
+        /// <summary>
+        /// Traite la première commande d'un prospect et le convertit en client actif
+        /// Exigence 6.1: QUAND un prospect passe sa première commande ALORS le système DOIT automatiquement changer son statut de Prospect à Actif
+        /// </summary>
+        public static void ProcessFirstOrder(string customerId)
+        {
+            var customer = GetCustomerById(customerId);
+            if (customer == null)
+                throw new InvalidOperationException($"Client non trouvé avec l'ID {customerId}.");
+
+            if (customer.Status == CustomerStatus.Prospect)
+            {
+                UpdateCustomerStatus(customerId, CustomerStatus.Actif);
+                
+                // Enregistrer une interaction système pour tracer le changement
+                var interaction = new CustomerInteraction
+                {
+                    InteractionId = Guid.NewGuid().ToString(),
+                    CustomerId = customerId,
+                    Date = DateTime.Now,
+                    Type = "Système",
+                    Subject = "Conversion automatique Prospect → Actif",
+                    Description = "Statut automatiquement changé suite à la première commande",
+                    CreatedBy = "Système",
+                    IsSystemGenerated = true
+                };
+                
+                InteractionService.CreateInteraction(interaction);
+                customer.Interactions.Add(interaction);
+            }
+        }
+
+        /// <summary>
+        /// Met à jour le statut d'un client
+        /// </summary>
+        public static void UpdateCustomerStatus(string customerId, CustomerStatus newStatus)
+        {
+            var customer = GetCustomerById(customerId);
+            if (customer == null)
+                throw new InvalidOperationException($"Client non trouvé avec l'ID {customerId}.");
+
+            var oldStatus = customer.Status;
+            customer.Status = newStatus;
+            customer.LastActivityDate = DateTime.Now;
+
+            // Log du changement de statut
+            Console.WriteLine($"Statut du client {customer.Name} changé de {oldStatus} à {newStatus}");
+        }
+
+        /// <summary>
+        /// Vérifie et met à jour automatiquement le statut de fidélité d'un client
+        /// Exigence 6.2: QUAND un client atteint plus de 5 commandes OU 3000$ de ventes cumulées ALORS le système DOIT automatiquement changer son statut à Fidèle
+        /// </summary>
+        public static void CheckLoyaltyStatus(string customerId)
+        {
+            var customer = GetCustomerById(customerId);
+            if (customer == null)
+                return;
+
+            // Recalculer les statistiques du client
+            RecalculateCustomerStatistics(customer.Name);
+
+            // Vérifier les critères de fidélité
+            if (customer.Status != CustomerStatus.Fidèle && 
+                (customer.TotalOrders > 5 || customer.TotalPurchases >= 3000m))
+            {
+                UpdateCustomerStatus(customerId, CustomerStatus.Fidèle);
+                
+                // Enregistrer une interaction système pour tracer le changement
+                var interaction = new CustomerInteraction
+                {
+                    InteractionId = Guid.NewGuid().ToString(),
+                    CustomerId = customerId,
+                    Date = DateTime.Now,
+                    Type = "Système",
+                    Subject = "Promotion automatique vers statut Fidèle",
+                    Description = $"Statut automatiquement changé - {customer.TotalOrders} commandes, {customer.TotalPurchases:C} de ventes cumulées",
+                    CreatedBy = "Système",
+                    IsSystemGenerated = true
+                };
+                
+                InteractionService.CreateInteraction(interaction);
+                customer.Interactions.Add(interaction);
+            }
+        }
+
+        /// <summary>
+        /// Vérifie et met à jour automatiquement le statut d'inactivité des clients
+        /// Exigence 6.3: QUAND un client n'a aucune activité pendant 12 mois ALORS le système DOIT automatiquement changer son statut à Inactif
+        /// </summary>
+        public static void CheckInactivityStatus()
+        {
+            var cutoffDate = DateTime.Now.AddMonths(-12);
+            
+            foreach (var customer in _customers.Where(c => c.Status == CustomerStatus.Actif || c.Status == CustomerStatus.Fidèle))
+            {
+                // Vérifier la dernière activité (vente)
+                var recentSales = SaleService.GetSalesByCustomer(customer.Name)
+                                           .Where(s => s.Date >= cutoffDate);
+                
+                if (!recentSales.Any())
+                {
+                    UpdateCustomerStatus(customer.CustomerId, CustomerStatus.Inactif);
+                    
+                    // Enregistrer une interaction système pour tracer le changement
+                    var interaction = new CustomerInteraction
+                    {
+                        InteractionId = Guid.NewGuid().ToString(),
+                        CustomerId = customer.CustomerId,
+                        Date = DateTime.Now,
+                        Type = "Système",
+                        Subject = "Changement automatique vers statut Inactif",
+                        Description = "Statut automatiquement changé - aucune activité depuis 12 mois",
+                        CreatedBy = "Système",
+                        IsSystemGenerated = true
+                    };
+                    
+                    InteractionService.CreateInteraction(interaction);
+                    customer.Interactions.Add(interaction);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Met à jour les statistiques d'un client après une vente et vérifie les changements de statut automatiques
+        /// </summary>
+        public static void UpdateCustomerAfterSale(string customerName, decimal saleAmount)
+        {
+            var customer = GetCustomerByName(customerName);
+            if (customer == null)
+                return;
+
+            // Traiter la première commande si c'est un prospect
+            if (customer.Status == CustomerStatus.Prospect)
+            {
+                ProcessFirstOrder(customer.CustomerId);
+            }
+
+            // Mettre à jour les statistiques
+            UpdateCustomerPurchases(customerName, saleAmount);
+            
+            // Vérifier le statut de fidélité
+            CheckLoyaltyStatus(customer.CustomerId);
+            
+            // Mettre à jour la date de dernière activité
+            customer.LastActivityDate = DateTime.Now;
+        }
+
+        /// <summary>
+        /// Obtient les clients par statut
+        /// </summary>
+        public static List<Customer> GetCustomersByStatus(CustomerStatus status)
+        {
+            return _customers.Where(c => c.Status == status)
+                            .OrderBy(c => c.Name)
+                            .ToList();
+        }
+
+        /// <summary>
+        /// Obtient les clients par type
+        /// </summary>
+        public static List<Customer> GetCustomersByType(CustomerType type)
+        {
+            return _customers.Where(c => c.Type == type)
+                            .OrderBy(c => c.Name)
+                            .ToList();
+        }
+
+        /// <summary>
+        /// Obtient les statistiques de répartition des clients par statut
+        /// </summary>
+        public static Dictionary<CustomerStatus, int> GetCustomerStatusDistribution()
+        {
+            return _customers.GroupBy(c => c.Status)
+                            .ToDictionary(g => g.Key, g => g.Count());
+        }
+
+        /// <summary>
+        /// Obtient les statistiques de répartition des clients par type
+        /// </summary>
+        public static Dictionary<CustomerType, int> GetCustomerTypeDistribution()
+        {
+            return _customers.GroupBy(c => c.Type)
+                            .ToDictionary(g => g.Key, g => g.Count());
         }
 
         /// <summary>
@@ -392,7 +678,10 @@ namespace Nordik_Adventure_PGI.Services
                     Province = "QC",
                     PostalCode = "G1R 2S3",
                     TotalPurchases = 1140.00m,
-                    TotalOrders = 2
+                    TotalOrders = 2,
+                    Type = CustomerType.Entreprise, // A une compagnie
+                    Status = CustomerStatus.Actif, // A des commandes
+                    LastActivityDate = DateTime.Now.AddDays(-5)
                 },
                 new Customer
                 {
@@ -406,7 +695,10 @@ namespace Nordik_Adventure_PGI.Services
                     Province = "QC",
                     PostalCode = "H2T 1N6",
                     TotalPurchases = 207.00m,
-                    TotalOrders = 1
+                    TotalOrders = 1,
+                    Type = CustomerType.Entreprise, // A une compagnie
+                    Status = CustomerStatus.Actif, // A des commandes
+                    LastActivityDate = DateTime.Now.AddDays(-3)
                 },
                 new Customer
                 {
@@ -420,7 +712,10 @@ namespace Nordik_Adventure_PGI.Services
                     Province = "QC",
                     PostalCode = "J8T 3K9",
                     TotalPurchases = 0.00m,
-                    TotalOrders = 0
+                    TotalOrders = 0,
+                    Type = CustomerType.Particulier, // Pas de compagnie
+                    Status = CustomerStatus.Prospect, // Pas encore de commandes
+                    LastActivityDate = DateTime.Now.AddDays(-30)
                 },
                 new Customer
                 {
@@ -434,7 +729,10 @@ namespace Nordik_Adventure_PGI.Services
                     Province = "QC",
                     PostalCode = "G7H 5A1",
                     TotalPurchases = 0.00m,
-                    TotalOrders = 0
+                    TotalOrders = 0,
+                    Type = CustomerType.Entreprise, // A une compagnie
+                    Status = CustomerStatus.Prospect, // Pas encore de commandes
+                    LastActivityDate = DateTime.Now.AddDays(-15)
                 },
                 new Customer
                 {
@@ -448,7 +746,10 @@ namespace Nordik_Adventure_PGI.Services
                     Province = "QC",
                     PostalCode = "G3Z 1G5",
                     TotalPurchases = 0.00m,
-                    TotalOrders = 0
+                    TotalOrders = 0,
+                    Type = CustomerType.Entreprise, // A une compagnie
+                    Status = CustomerStatus.Prospect, // Pas encore de commandes
+                    LastActivityDate = DateTime.Now.AddDays(-7)
                 },
                 new Customer
                 {
@@ -462,7 +763,10 @@ namespace Nordik_Adventure_PGI.Services
                     Province = "QC",
                     PostalCode = "J1H 2R4",
                     TotalPurchases = 0.00m,
-                    TotalOrders = 0
+                    TotalOrders = 0,
+                    Type = CustomerType.Particulier, // Pas de compagnie
+                    Status = CustomerStatus.Inactif, // Client inactif pour tester
+                    LastActivityDate = DateTime.Now.AddMonths(-15) // Plus de 12 mois d'inactivité
                 }
             };
 
@@ -651,6 +955,15 @@ namespace Nordik_Adventure_PGI.Services
             {
                 customer.UpdateRatingProperties();
             }
+        }
+
+        /// <summary>
+        /// Remet à zéro les données de test (pour les tests unitaires)
+        /// </summary>
+        public static void ResetData()
+        {
+            _customers.Clear();
+            LoadSampleCustomers();
         }
     }
 }

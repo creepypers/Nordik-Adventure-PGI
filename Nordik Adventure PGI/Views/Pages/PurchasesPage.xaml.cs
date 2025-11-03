@@ -8,24 +8,21 @@ namespace Nordik_Adventure_PGI.Views.Pages
 {
     public partial class PurchasesPage : UserControl
     {
-        private FinancialDashboardViewModel? _viewModel;
+        public PurchasesPageViewModel ViewModel { get; private set; }
 
         public PurchasesPage()
         {
             InitializeComponent();
+            
+            // Initialiser le ViewModel
+            ViewModel = new PurchasesPageViewModel();
+            DataContext = ViewModel;
+            
             Loaded += PurchasesPage_Loaded;
         }
 
         private void PurchasesPage_Loaded(object sender, RoutedEventArgs e)
         {
-            // Récupérer le ViewModel du parent (FinancialDashboardView)
-            var window = Window.GetWindow(this);
-            if (window?.DataContext is FinancialDashboardViewModel viewModel)
-            {
-                _viewModel = viewModel;
-                DataContext = _viewModel;
-            }
-            
             // Gérer la sélection
             PurchaseOrdersDataGrid.SelectionChanged += PurchaseOrdersDataGrid_SelectionChanged;
         }
@@ -64,8 +61,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
                 if (result == MessageBoxResult.Yes)
                 {
-                    order.Status = "Confirmée";
-                    PurchaseOrdersDataGrid.Items.Refresh();
+                    ViewModel.ConfirmOrder(order);
                     ConfirmSelectedButton.IsEnabled = false;
                     
                     MessageBox.Show(
@@ -106,10 +102,10 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (_viewModel == null) return;
+            if (ViewModel == null) return;
 
             var searchText = SearchBox.Text.ToLower();
-            var filtered = _viewModel.PurchaseOrders.Where(po =>
+            var filtered = ViewModel.PurchaseOrders.Where(po =>
                 po.OrderId.ToLower().Contains(searchText) ||
                 po.SupplierName.ToLower().Contains(searchText)
             ).ToList();
@@ -119,17 +115,17 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void StatusFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_viewModel == null || StatusFilter.SelectedItem == null) return;
+            if (ViewModel == null || StatusFilter.SelectedItem == null) return;
 
             var selectedStatus = (StatusFilter.SelectedItem as ComboBoxItem)?.Content.ToString();
             
             if (selectedStatus == "Tous les statuts")
             {
-                PurchaseOrdersDataGrid.ItemsSource = _viewModel.PurchaseOrders;
+                PurchaseOrdersDataGrid.ItemsSource = ViewModel.PurchaseOrders;
             }
             else
             {
-                var filtered = _viewModel.PurchaseOrders.Where(po => po.Status == selectedStatus).ToList();
+                var filtered = ViewModel.PurchaseOrders.Where(po => po.Status == selectedStatus).ToList();
                 PurchaseOrdersDataGrid.ItemsSource = filtered;
             }
         }

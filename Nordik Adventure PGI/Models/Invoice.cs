@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 
 namespace Nordik_Adventure_PGI.Models
 {
@@ -15,6 +17,12 @@ namespace Nordik_Adventure_PGI.Models
         private Sale? _sale;
         private string _status = "Non payée";
         private string _notes = string.Empty;
+        private decimal _subtotal;
+        private decimal _tps;
+        private decimal _tvq;
+        private decimal _totalAmount;
+        private decimal _amountPaid;
+        private List<InvoiceLineItem> _lineItems = new();
 
         public string InvoiceNumber
         {
@@ -75,6 +83,100 @@ namespace Nordik_Adventure_PGI.Models
             get => _notes;
             set { _notes = value; OnPropertyChanged(nameof(Notes)); }
         }
+
+        /// <summary>
+        /// Sous-total de la facture (avant taxes)
+        /// </summary>
+        public decimal Subtotal
+        {
+            get => _subtotal;
+            set 
+            { 
+                _subtotal = value; 
+                OnPropertyChanged(nameof(Subtotal));
+                OnPropertyChanged(nameof(AmountDue));
+            }
+        }
+
+        /// <summary>
+        /// Montant de la TPS (5%)
+        /// </summary>
+        public decimal TPS
+        {
+            get => _tps;
+            set 
+            { 
+                _tps = value; 
+                OnPropertyChanged(nameof(TPS));
+                OnPropertyChanged(nameof(AmountDue));
+            }
+        }
+
+        /// <summary>
+        /// Montant de la TVQ (9.975%)
+        /// </summary>
+        public decimal TVQ
+        {
+            get => _tvq;
+            set 
+            { 
+                _tvq = value; 
+                OnPropertyChanged(nameof(TVQ));
+                OnPropertyChanged(nameof(AmountDue));
+            }
+        }
+
+        /// <summary>
+        /// Montant total de la facture (sous-total + taxes)
+        /// </summary>
+        public decimal TotalAmount
+        {
+            get => _totalAmount;
+            set 
+            { 
+                _totalAmount = value; 
+                OnPropertyChanged(nameof(TotalAmount));
+                OnPropertyChanged(nameof(AmountDue));
+            }
+        }
+
+        /// <summary>
+        /// Montant déjà payé
+        /// </summary>
+        public decimal AmountPaid
+        {
+            get => _amountPaid;
+            set 
+            { 
+                _amountPaid = value; 
+                OnPropertyChanged(nameof(AmountPaid));
+                OnPropertyChanged(nameof(AmountDue));
+                OnPropertyChanged(nameof(IsFullyPaid));
+            }
+        }
+
+        /// <summary>
+        /// Liste des lignes de facture
+        /// </summary>
+        public List<InvoiceLineItem> LineItems
+        {
+            get => _lineItems;
+            set 
+            { 
+                _lineItems = value; 
+                OnPropertyChanged(nameof(LineItems));
+            }
+        }
+
+        /// <summary>
+        /// Montant restant à payer
+        /// </summary>
+        public decimal AmountDue => Math.Max(0, TotalAmount - AmountPaid);
+
+        /// <summary>
+        /// Indique si la facture est entièrement payée
+        /// </summary>
+        public bool IsFullyPaid => AmountDue <= 0.01m; // Tolérance pour les arrondis
 
         public event PropertyChangedEventHandler? PropertyChanged;
 

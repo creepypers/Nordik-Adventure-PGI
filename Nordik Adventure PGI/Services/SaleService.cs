@@ -561,5 +561,15 @@ namespace Nordik_Adventure_PGI.Services
             // Mettre à jour le compteur pour les prochains IDs
             _nextSaleNumber = 7;
         }
+
+        /// <summary>
+        /// Remet à zéro les données de test (pour les tests unitaires)
+        /// </summary>
+        public static void ResetData()
+        {
+            _sales.Clear();
+            _nextSaleNumber = 1;
+            LoadSampleSales();
+        }
     }
 }

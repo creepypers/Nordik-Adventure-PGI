@@ -70,7 +70,7 @@ namespace Nordik_Adventure_PGI.Services
         }
 
         /// <summary>
-        /// Enregistre un nouveau paiement
+        /// Enregistre un nouveau paiement avec mise à jour automatique du statut de facture
         /// </summary>
         public static void RecordPayment(Payment payment)
         {
@@ -91,11 +91,17 @@ namespace Nordik_Adventure_PGI.Services
                         $"Un paiement avec l'ID {payment.PaymentId} existe déjà.");
                 }
 
-                // Valider les données du paiement
+                // Valider les données du paiement (inclut la validation du montant vs montant dû)
                 ValidatePaymentData(payment);
 
                 // Ajouter le paiement
                 _payments.Add(payment);
+
+                // Mettre à jour automatiquement le statut de la facture si applicable
+                if (!string.IsNullOrEmpty(payment.InvoiceNumber) && payment.Status == "Reçu")
+                {
+                    UpdateInvoiceStatusAfterPayment(payment.InvoiceNumber);
+                }
 
                 // Déclencher la mise à jour de cohérence des données
                 DataConsistencyService.OnPaymentRecorded(payment);
@@ -116,7 +122,7 @@ namespace Nordik_Adventure_PGI.Services
         }
 
         /// <summary>
-        /// Met à jour un paiement existant
+        /// Met à jour un paiement existant avec mise à jour automatique du statut de facture
         /// </summary>
         public static void UpdatePayment(Payment payment)
         {
@@ -132,12 +138,25 @@ namespace Nordik_Adventure_PGI.Services
                         $"Aucun paiement trouvé avec l'ID {payment.PaymentId}.");
                 }
 
-                // Valider les données du paiement
+                // Valider les données du paiement (inclut la validation du montant vs montant dû)
                 ValidatePaymentData(payment);
+
+                // Sauvegarder l'ancien numéro de facture pour mise à jour du statut
+                var oldInvoiceNumber = existingPayment.InvoiceNumber;
 
                 // Remplacer le paiement existant
                 var index = _payments.IndexOf(existingPayment);
                 _payments[index] = payment;
+
+                // Mettre à jour automatiquement le statut des factures affectées
+                if (!string.IsNullOrEmpty(oldInvoiceNumber))
+                {
+                    UpdateInvoiceStatusAfterPayment(oldInvoiceNumber);
+                }
+                if (!string.IsNullOrEmpty(payment.InvoiceNumber) && payment.InvoiceNumber != oldInvoiceNumber)
+                {
+                    UpdateInvoiceStatusAfterPayment(payment.InvoiceNumber);
+                }
 
                 // Déclencher la mise à jour de cohérence des données
                 DataConsistencyService.OnPaymentUpdated(existingPayment, payment);
@@ -158,7 +177,7 @@ namespace Nordik_Adventure_PGI.Services
         }
 
         /// <summary>
-        /// Supprime un paiement
+        /// Supprime un paiement avec mise à jour automatique du statut de facture
         /// </summary>
         public static void DeletePayment(string paymentId)
         {
@@ -173,7 +192,16 @@ namespace Nordik_Adventure_PGI.Services
                         $"Aucun paiement trouvé avec l'ID {paymentId}.");
                 }
 
+                // Sauvegarder le numéro de facture pour mise à jour du statut
+                var invoiceNumber = payment.InvoiceNumber;
+
                 _payments.Remove(payment);
+
+                // Mettre à jour automatiquement le statut de la facture si applicable
+                if (!string.IsNullOrEmpty(invoiceNumber))
+                {
+                    UpdateInvoiceStatusAfterPayment(invoiceNumber);
+                }
 
                 // Déclencher la restauration de cohérence des données
                 DataConsistencyService.OnPaymentDeleted(payment);
@@ -309,6 +337,162 @@ namespace Nordik_Adventure_PGI.Services
         }
 
         /// <summary>
+        /// Valide que le montant du paiement n'excède pas le montant dû pour une facture
+        /// </summary>
+        /// <param name="invoiceNumber">Numéro de facture</param>
+        /// <param name="paymentAmount">Montant du paiement</param>
+        /// <param name="excludePaymentId">ID du paiement à exclure (pour les mises à jour)</param>
+        /// <returns>True si le montant est valide</returns>
+        public static bool ValidatePaymentAmount(string invoiceNumber, decimal paymentAmount, string? excludePaymentId = null)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(invoiceNumber) || paymentAmount <= 0)
+                    return false;
+
+                var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+                if (invoice == null)
+                    return false;
+
+                // Calculer le montant total des paiements existants (excluant le paiement en cours de modification)
+                var totalExistingPayments = _payments
+                    .Where(p => p.InvoiceNumber.Equals(invoiceNumber, StringComparison.OrdinalIgnoreCase) &&
+                               p.Status.Equals("Reçu", StringComparison.OrdinalIgnoreCase) &&
+                               (excludePaymentId == null || !p.PaymentId.Equals(excludePaymentId, StringComparison.OrdinalIgnoreCase)))
+                    .Sum(p => p.Amount);
+
+                var remainingBalance = invoice.TotalAmount - totalExistingPayments;
+                return paymentAmount <= remainingBalance;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("PaymentService", "ValidatePaymentAmount", 
+                    $"Erreur lors de la validation du montant pour la facture {invoiceNumber}", ex);
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Met à jour automatiquement le statut d'une facture après un paiement
+        /// </summary>
+        /// <param name="invoiceNumber">Numéro de facture</param>
+        public static void UpdateInvoiceStatusAfterPayment(string invoiceNumber)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(invoiceNumber))
+                    return;
+
+                var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+                if (invoice == null)
+                {
+                    ServiceLogger.LogWarning("PaymentService", "UpdateInvoiceStatusAfterPayment", 
+                        $"Facture non trouvée: {invoiceNumber}");
+                    return;
+                }
+
+                // Calculer le montant total des paiements reçus pour cette facture
+                var totalPayments = GetTotalPaymentsForInvoice(invoiceNumber);
+                
+                // Mettre à jour le montant payé dans la facture
+                invoice.AmountPaid = totalPayments;
+
+                // Déterminer le nouveau statut
+                string newStatus;
+                if (totalPayments >= invoice.TotalAmount)
+                {
+                    newStatus = "Payée";
+                }
+                else if (totalPayments > 0)
+                {
+                    newStatus = "Partiellement payée";
+                }
+                else
+                {
+                    newStatus = "Non payée";
+                }
+
+                // Mettre à jour le statut si nécessaire
+                if (invoice.Status != newStatus)
+                {
+                    invoice.Status = newStatus;
+                    ServiceLogger.LogInfo("PaymentService", "UpdateInvoiceStatusAfterPayment", 
+                        $"Statut de la facture {invoiceNumber} mis à jour: {newStatus} (montant payé: {totalPayments:C}/{invoice.TotalAmount:C})");
+                }
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("PaymentService", "UpdateInvoiceStatusAfterPayment", 
+                    $"Erreur lors de la mise à jour du statut de la facture {invoiceNumber}", ex);
+            }
+        }
+
+        /// <summary>
+        /// Vérifie si une facture peut être supprimée (contrainte: factures non payées seulement)
+        /// </summary>
+        /// <param name="invoiceNumber">Numéro de facture</param>
+        /// <returns>True si la facture peut être supprimée</returns>
+        public static bool CanDeleteInvoice(string invoiceNumber)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(invoiceNumber))
+                    return false;
+
+                var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+                if (invoice == null)
+                    return true; // Si la facture n'existe pas, pas de contrainte
+
+                // Vérifier s'il y a des paiements reçus pour cette facture
+                var hasReceivedPayments = _payments.Any(p => 
+                    p.InvoiceNumber.Equals(invoiceNumber, StringComparison.OrdinalIgnoreCase) &&
+                    p.Status.Equals("Reçu", StringComparison.OrdinalIgnoreCase));
+
+                if (hasReceivedPayments)
+                {
+                    ServiceLogger.LogWarning("PaymentService", "CanDeleteInvoice", 
+                        $"Suppression refusée pour la facture {invoiceNumber}: des paiements ont été reçus");
+                    return false;
+                }
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("PaymentService", "CanDeleteInvoice", 
+                    $"Erreur lors de la vérification des contraintes de suppression pour la facture {invoiceNumber}", ex);
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Obtient le montant restant à payer pour une facture
+        /// </summary>
+        /// <param name="invoiceNumber">Numéro de facture</param>
+        /// <returns>Montant restant à payer</returns>
+        public static decimal GetRemainingBalanceForInvoice(string invoiceNumber)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(invoiceNumber))
+                    return 0;
+
+                var invoice = InvoiceService.GetInvoiceByNumber(invoiceNumber);
+                if (invoice == null)
+                    return 0;
+
+                var totalPayments = GetTotalPaymentsForInvoice(invoiceNumber);
+                return Math.Max(0, invoice.TotalAmount - totalPayments);
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("PaymentService", "GetRemainingBalanceForInvoice", 
+                    $"Erreur lors du calcul du solde restant pour la facture {invoiceNumber}", ex);
+                return 0;
+            }
+        }
+
+        /// <summary>
         /// Génère le prochain ID de paiement
         /// </summary>
         private static string GenerateNextPaymentId()
@@ -391,19 +575,17 @@ namespace Nordik_Adventure_PGI.Services
                     }
 
                     // Vérifier que le montant ne dépasse pas le solde dû
-                    var totalPayments = GetTotalPaymentsForInvoice(payment.InvoiceNumber);
-                    var invoiceTotal = invoice.Sale?.Total ?? 0;
-                    var remainingBalance = invoiceTotal - totalPayments;
-
-                    // Si c'est une mise à jour, soustraire l'ancien montant
-                    var existingPayment = GetPaymentById(payment.PaymentId);
-                    if (existingPayment != null && existingPayment.InvoiceNumber == payment.InvoiceNumber)
+                    if (!ValidatePaymentAmount(payment.InvoiceNumber, payment.Amount, payment.PaymentId))
                     {
-                        remainingBalance += existingPayment.Amount;
-                    }
+                        var remainingBalance = GetRemainingBalanceForInvoice(payment.InvoiceNumber);
+                        
+                        // Si c'est une mise à jour, ajuster le solde restant
+                        var existingPayment = GetPaymentById(payment.PaymentId);
+                        if (existingPayment != null && existingPayment.InvoiceNumber == payment.InvoiceNumber)
+                        {
+                            remainingBalance += existingPayment.Amount;
+                        }
 
-                    if (payment.Amount > remainingBalance)
-                    {
                         throw new ServiceException(ServiceException.ErrorCodes.BUSINESS_RULE_VIOLATION, 
                             $"Le montant du paiement ({payment.Amount:C}) dépasse le solde dû ({remainingBalance:C}) pour la facture {payment.InvoiceNumber}.");
                     }
@@ -426,7 +608,17 @@ namespace Nordik_Adventure_PGI.Services
 
 
  
-       /// <summary>
+        /// <summary>
+        /// Remet à zéro les données de test (pour les tests unitaires)
+        /// </summary>
+        public static void ResetData()
+        {
+            _payments.Clear();
+            _nextPaymentId = 1;
+            LoadSamplePayments();
+        }
+
+        /// <summary>
         /// Charge des paiements d'exemple
         /// </summary>
         private static void LoadSamplePayments()

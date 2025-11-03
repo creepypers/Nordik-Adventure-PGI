@@ -293,6 +293,64 @@ namespace Nordik_Adventure_PGI.ViewModels
             return campaign.Status == serviceStatus;
         }
 
+        public void ConcludeCampaign(string campaignId, CampaignConclusionData conclusionData)
+        {
+            try
+            {
+                MarketingCampaignService.ConcludeCampaign(campaignId, conclusionData);
+                
+                // Invalider le cache
+                PerformanceOptimizationService.CacheManager.InvalidateCache("AllMarketingCampaigns");
+                
+                // Recharger les campagnes pour refléter les changements
+                LoadCampaigns();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la conclusion de la campagne: {ex.Message}");
+                throw; // Re-throw to let the UI handle the error
+            }
+        }
+
+        public CampaignResultsReport GetCampaignResults(string campaignId)
+        {
+            try
+            {
+                return MarketingCampaignService.GetCampaignResults(campaignId);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la récupération des résultats: {ex.Message}");
+                throw; // Re-throw to let the UI handle the error
+            }
+        }
+
+        public List<MarketingCampaign> GetCampaignsPendingConclusion()
+        {
+            try
+            {
+                return MarketingCampaignService.GetCampaignsPendingConclusion();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la récupération des campagnes en attente: {ex.Message}");
+                return new List<MarketingCampaign>();
+            }
+        }
+
+        public List<MarketingCampaign> GetConcludedCampaigns()
+        {
+            try
+            {
+                return MarketingCampaignService.GetConcludedCampaigns();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erreur lors de la récupération des campagnes conclues: {ex.Message}");
+                return new List<MarketingCampaign>();
+            }
+        }
+
         public void DismissAlert(MarketingAlert alert)
         {
             Alerts.Remove(alert);

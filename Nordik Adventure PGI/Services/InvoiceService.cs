@@ -154,8 +154,53 @@ namespace Nordik_Adventure_PGI.Services
         }
 
         /// <summary>
-        /// Supprime une facture
+        /// Supprime une facture après validation des contraintes métier
+        /// Exigence 9.1: Empêcher la suppression des factures non payées
         /// </summary>
+        public static async Task<bool> DeleteInvoiceAsync(string invoiceNumber)
+        {
+            try
+            {
+                ValidationHelper.ValidateNotNullOrWhiteSpace(invoiceNumber, nameof(invoiceNumber));
+                
+                // Utiliser le nouveau service de contraintes de suppression
+                var validationResult = await DeletionConstraintsService.ValidateInvoiceDeletionAsync(invoiceNumber);
+                if (!validationResult.IsValid)
+                {
+                    ServiceLogger.LogWarning("InvoiceService", "DeleteInvoice", 
+                        $"Tentative de suppression refusée pour la facture {invoiceNumber} - contraintes métier non respectées: {string.Join(", ", validationResult.Errors)}");
+                    return false;
+                }
+
+                var invoice = GetInvoiceByNumber(invoiceNumber);
+                if (invoice != null)
+                {
+                    var result = _invoices.Remove(invoice);
+                    if (result)
+                    {
+                        ServiceLogger.LogCritical("InvoiceService", "DeleteInvoice", 
+                            $"Facture supprimée: {invoiceNumber}");
+                    }
+                    return result;
+                }
+                return false;
+            }
+            catch (ServiceException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "DeleteInvoice", $"Erreur lors de la suppression de la facture {invoiceNumber}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.DATA_INTEGRITY_ERROR, 
+                    $"Erreur lors de la suppression de la facture {invoiceNumber}", ex);
+            }
+        }
+
+        /// <summary>
+        /// Supprime une facture (version synchrone pour compatibilité)
+        /// </summary>
+        [Obsolete("Utiliser DeleteInvoiceAsync pour une validation complète des contraintes métier")]
         public static void DeleteInvoice(string invoiceNumber)
         {
             try
@@ -167,6 +212,13 @@ namespace Nordik_Adventure_PGI.Services
                 {
                     throw new ServiceException(ServiceException.ErrorCodes.NOT_FOUND, 
                         $"Aucune facture trouvée avec le numéro {invoiceNumber}.");
+                }
+
+                // Vérifier les contraintes de suppression
+                if (!CanDeleteInvoice(invoiceNumber))
+                {
+                    throw new ServiceException(ServiceException.ErrorCodes.BUSINESS_RULE_VIOLATION,
+                        $"La facture {invoiceNumber} ne peut pas être supprimée car elle n'est pas entièrement payée (Solde restant: {invoice.AmountDue:C})");
                 }
 
                 _invoices.Remove(invoice);
@@ -235,34 +287,67 @@ namespace Nordik_Adventure_PGI.Services
         }
 
         /// <summary>
-        /// Crée une facture à partir d'une vente
+        /// Crée une facture à partir d'une vente avec calculs fiscaux automatiques
+        /// Exigences 3.6, 4.1, 4.2: Génération automatique de facture lors d'une vente avec calculs fiscaux
         /// </summary>
         public static Invoice CreateInvoiceFromSale(Sale sale)
         {
-            if (sale == null)
-                throw new ArgumentNullException(nameof(sale));
-
-            // Obtenir les informations du client
-            var customer = CustomerService.GetCustomerByName(sale.CustomerName);
-            if (customer == null)
-                throw new InvalidOperationException($"Le client '{sale.CustomerName}' n'existe pas.");
-
-            var invoice = new Invoice
+            try
             {
-                InvoiceNumber = GenerateNextInvoiceNumber(),
-                InvoiceDate = DateTime.Now,
-                DueDate = DateTime.Now.AddDays(30), // Échéance à 30 jours par défaut
-                CustomerName = customer.Name,
-                CustomerAddress = customer.Address,
-                CustomerEmail = customer.Email,
-                CustomerPhone = customer.Phone,
-                Sale = sale,
-                Status = "Non payée",
-                Notes = $"Facture générée automatiquement pour la vente {sale.SaleId}"
-            };
+                ValidationHelper.ValidateNotNull(sale, nameof(sale));
 
-            CreateInvoice(invoice);
-            return invoice;
+                // Valider que le stock est suffisant avant de créer la facture
+                // Exigence 3.1: Vérifier que le stock est suffisant pour chaque produit
+                if (!ValidateStockAvailabilityForSale(sale))
+                {
+                    throw new ServiceException(ServiceException.ErrorCodes.INSUFFICIENT_STOCK,
+                        "Stock insuffisant pour un ou plusieurs produits de la vente");
+                }
+
+                // Obtenir les informations du client
+                var customer = CustomerService.GetCustomerByName(sale.CustomerName);
+                if (customer == null)
+                    throw new ServiceException(ServiceException.ErrorCodes.NOT_FOUND,
+                        $"Le client '{sale.CustomerName}' n'existe pas.");
+
+                var invoice = new Invoice
+                {
+                    InvoiceNumber = GenerateUniqueInvoiceNumber(),
+                    InvoiceDate = DateTime.Now,
+                    DueDate = DateTime.Now.AddDays(30), // Échéance à 30 jours par défaut
+                    CustomerName = customer.Name,
+                    CustomerAddress = customer.Address,
+                    CustomerEmail = customer.Email,
+                    CustomerPhone = customer.Phone,
+                    Sale = sale,
+                    Status = "Non payée",
+                    Notes = $"Facture générée automatiquement pour la vente {sale.SaleId}"
+                };
+
+                // Créer les lignes de facture à partir des articles de vente
+                CreateInvoiceLineItems(invoice, sale);
+
+                // Calculer les taxes automatiquement
+                CalculateInvoiceTaxes(invoice);
+
+                CreateInvoice(invoice);
+                
+                ServiceLogger.LogInfo("InvoiceService", "CreateInvoiceFromSale",
+                    $"Facture {invoice.InvoiceNumber} créée automatiquement pour la vente {sale.SaleId}, montant total: {invoice.TotalAmount:C}");
+                
+                return invoice;
+            }
+            catch (ServiceException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "CreateInvoiceFromSale", 
+                    $"Erreur lors de la création de facture pour la vente {sale?.SaleId}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.DATA_INTEGRITY_ERROR,
+                    "Erreur lors de la création automatique de la facture", ex);
+            }
         }
 
         /// <summary>
@@ -313,6 +398,298 @@ namespace Nordik_Adventure_PGI.Services
                 (i.Notes != null && i.Notes.ToLower().Contains(term)))
                 .OrderByDescending(i => i.InvoiceDate)
                 .ToList();
+        }
+
+        // ===== NOUVELLES MÉTHODES POUR LES CALCULS FISCAUX =====
+
+        /// <summary>
+        /// Calcule automatiquement les taxes TPS (5%) et TVQ (9.975%)
+        /// Exigence 4.1: Appliquer TPS = 5% du sous-total et TVQ = 9,975% du sous-total
+        /// </summary>
+        /// <param name="subtotal">Sous-total avant taxes</param>
+        /// <returns>Tuple contenant (TPS, TVQ, Total)</returns>
+        public static (decimal TPS, decimal TVQ, decimal Total) CalculateTaxes(decimal subtotal)
+        {
+            try
+            {
+                ValidationHelper.ValidateNonNegativeAmount(subtotal, nameof(subtotal));
+
+                // Calcul des taxes selon les taux québécois
+                var tps = Math.Round(subtotal * 0.05m, 2);      // TPS = 5%
+                var tvq = Math.Round(subtotal * 0.09975m, 2);   // TVQ = 9.975%
+                var total = subtotal + tps + tvq;
+
+                ServiceLogger.LogInfo("InvoiceService", "CalculateTaxes",
+                    $"Calcul des taxes - Sous-total: {subtotal:C}, TPS: {tps:C}, TVQ: {tvq:C}, Total: {total:C}");
+
+                return (tps, tvq, total);
+            }
+            catch (ServiceException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "CalculateTaxes", 
+                    $"Erreur lors du calcul des taxes pour le sous-total {subtotal:C}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.CALCULATION_ERROR,
+                    "Erreur lors du calcul des taxes", ex);
+            }
+        }
+
+        /// <summary>
+        /// Génère un numéro de facture séquentiel et unique
+        /// Exigence 3.3: Numéro de facture unique et séquentiel
+        /// </summary>
+        /// <returns>Numéro de facture unique</returns>
+        public static string GenerateUniqueInvoiceNumber()
+        {
+            try
+            {
+                var year = DateTime.Now.Year;
+                string invoiceNumber;
+                
+                do
+                {
+                    invoiceNumber = $"F-{year}-{_nextInvoiceNumber:D4}";
+                    _nextInvoiceNumber++;
+                }
+                while (_invoices.Any(i => i.InvoiceNumber.Equals(invoiceNumber, StringComparison.OrdinalIgnoreCase)));
+
+                ServiceLogger.LogInfo("InvoiceService", "GenerateUniqueInvoiceNumber",
+                    $"Numéro de facture généré: {invoiceNumber}");
+
+                return invoiceNumber;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "GenerateUniqueInvoiceNumber", 
+                    "Erreur lors de la génération du numéro de facture", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.DATA_INTEGRITY_ERROR,
+                    "Erreur lors de la génération du numéro de facture", ex);
+            }
+        }
+
+        /// <summary>
+        /// Valide que le stock est suffisant pour une vente avant validation
+        /// Exigence 3.1: Vérifier que le stock est suffisant pour chaque produit
+        /// </summary>
+        /// <param name="sale">Vente à valider</param>
+        /// <returns>True si le stock est suffisant</returns>
+        public static bool ValidateStockAvailabilityForSale(Sale sale)
+        {
+            try
+            {
+                ValidationHelper.ValidateNotNull(sale, nameof(sale));
+
+                if (sale.Items == null || !sale.Items.Any())
+                {
+                    ServiceLogger.LogWarning("InvoiceService", "ValidateStockAvailabilityForSale",
+                        "Aucun article dans la vente");
+                    return false;
+                }
+
+                foreach (var item in sale.Items)
+                {
+                    var product = ProductService.GetProductBySku(item.ProductSku);
+                    if (product == null)
+                    {
+                        ServiceLogger.LogWarning("InvoiceService", "ValidateStockAvailabilityForSale",
+                            $"Produit non trouvé: {item.ProductSku}");
+                        return false;
+                    }
+
+                    if (product.AvailableStock < item.Quantity)
+                    {
+                        ServiceLogger.LogWarning("InvoiceService", "ValidateStockAvailabilityForSale",
+                            $"Stock insuffisant pour {item.ProductSku}: disponible={product.AvailableStock}, demandé={item.Quantity}");
+                        return false;
+                    }
+                }
+
+                ServiceLogger.LogInfo("InvoiceService", "ValidateStockAvailabilityForSale",
+                    $"Stock suffisant validé pour la vente {sale.SaleId}");
+                return true;
+            }
+            catch (ServiceException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "ValidateStockAvailabilityForSale", 
+                    $"Erreur lors de la validation du stock pour la vente {sale?.SaleId}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.VALIDATION_ERROR,
+                    "Erreur lors de la validation de la disponibilité du stock", ex);
+            }
+        }
+
+        /// <summary>
+        /// Met à jour le statut d'une facture lors d'un paiement
+        /// Exigence 3.7: Mise à jour automatique du statut de facture lors des paiements
+        /// </summary>
+        /// <param name="invoiceNumber">Numéro de facture</param>
+        /// <param name="paymentAmount">Montant du paiement</param>
+        /// <returns>Nouveau statut de la facture</returns>
+        public static string UpdateInvoiceStatusAfterPayment(string invoiceNumber, decimal paymentAmount)
+        {
+            try
+            {
+                ValidationHelper.ValidateNotNullOrWhiteSpace(invoiceNumber, nameof(invoiceNumber));
+                ValidationHelper.ValidatePositiveAmount(paymentAmount, nameof(paymentAmount));
+
+                var invoice = GetInvoiceByNumber(invoiceNumber);
+                if (invoice == null)
+                {
+                    throw new ServiceException(ServiceException.ErrorCodes.NOT_FOUND,
+                        $"Facture non trouvée: {invoiceNumber}");
+                }
+
+                // Valider que le paiement n'excède pas le montant dû
+                if (paymentAmount > invoice.AmountDue)
+                {
+                    throw new ServiceException(ServiceException.ErrorCodes.VALIDATION_ERROR,
+                        $"Le paiement ({paymentAmount:C}) excède le montant dû ({invoice.AmountDue:C})");
+                }
+
+                // Mettre à jour le montant payé
+                invoice.AmountPaid += paymentAmount;
+
+                // Déterminer le nouveau statut
+                string newStatus;
+                if (invoice.IsFullyPaid)
+                {
+                    newStatus = "Payée";
+                }
+                else if (invoice.AmountPaid > 0)
+                {
+                    newStatus = "Partiellement payée";
+                }
+                else
+                {
+                    newStatus = "Non payée";
+                }
+
+                invoice.Status = newStatus;
+
+                ServiceLogger.LogCritical("InvoiceService", "UpdateInvoiceStatusAfterPayment",
+                    $"Facture {invoiceNumber} - Paiement de {paymentAmount:C} reçu, nouveau statut: {newStatus}, solde restant: {invoice.AmountDue:C}");
+
+                return newStatus;
+            }
+            catch (ServiceException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "UpdateInvoiceStatusAfterPayment", 
+                    $"Erreur lors de la mise à jour du statut de la facture {invoiceNumber}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.DATA_INTEGRITY_ERROR,
+                    "Erreur lors de la mise à jour du statut de la facture", ex);
+            }
+        }
+
+        /// <summary>
+        /// Valide qu'une facture peut être supprimée (doit être entièrement payée)
+        /// Exigence 9.1: Empêcher la suppression des factures non payées
+        /// </summary>
+        /// <param name="invoiceNumber">Numéro de facture</param>
+        /// <returns>True si la facture peut être supprimée</returns>
+        public static bool CanDeleteInvoice(string invoiceNumber)
+        {
+            try
+            {
+                ValidationHelper.ValidateNotNullOrWhiteSpace(invoiceNumber, nameof(invoiceNumber));
+
+                var invoice = GetInvoiceByNumber(invoiceNumber);
+                if (invoice == null)
+                {
+                    ServiceLogger.LogWarning("InvoiceService", "CanDeleteInvoice",
+                        $"Facture non trouvée: {invoiceNumber}");
+                    return true; // Si elle n'existe pas, elle peut être "supprimée"
+                }
+
+                var canDelete = invoice.IsFullyPaid;
+                
+                ServiceLogger.LogInfo("InvoiceService", "CanDeleteInvoice",
+                    $"Facture {invoiceNumber} - Peut être supprimée: {canDelete} (Statut: {invoice.Status}, Solde: {invoice.AmountDue:C})");
+
+                return canDelete;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "CanDeleteInvoice", 
+                    $"Erreur lors de la vérification de suppression pour la facture {invoiceNumber}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.VALIDATION_ERROR,
+                    "Erreur lors de la vérification des contraintes de suppression", ex);
+            }
+        }
+
+        /// <summary>
+        /// Crée les lignes de facture à partir des articles de vente
+        /// </summary>
+        /// <param name="invoice">Facture à remplir</param>
+        /// <param name="sale">Vente source</param>
+        private static void CreateInvoiceLineItems(Invoice invoice, Sale sale)
+        {
+            try
+            {
+                invoice.LineItems = new List<InvoiceLineItem>();
+                decimal subtotal = 0;
+
+                foreach (var saleItem in sale.Items)
+                {
+                    var lineItem = new InvoiceLineItem
+                    {
+                        ProductSKU = saleItem.ProductSku,
+                        ProductName = saleItem.ProductName,
+                        Quantity = saleItem.Quantity,
+                        UnitPrice = saleItem.UnitPrice
+                    };
+
+                    invoice.LineItems.Add(lineItem);
+                    subtotal += lineItem.LineTotal;
+                }
+
+                invoice.Subtotal = subtotal;
+
+                ServiceLogger.LogInfo("InvoiceService", "CreateInvoiceLineItems",
+                    $"Créé {invoice.LineItems.Count} lignes de facture, sous-total: {subtotal:C}");
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "CreateInvoiceLineItems", 
+                    "Erreur lors de la création des lignes de facture", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.DATA_INTEGRITY_ERROR,
+                    "Erreur lors de la création des lignes de facture", ex);
+            }
+        }
+
+        /// <summary>
+        /// Calcule et applique les taxes à une facture
+        /// </summary>
+        /// <param name="invoice">Facture à calculer</param>
+        private static void CalculateInvoiceTaxes(Invoice invoice)
+        {
+            try
+            {
+                var (tps, tvq, total) = CalculateTaxes(invoice.Subtotal);
+                
+                invoice.TPS = tps;
+                invoice.TVQ = tvq;
+                invoice.TotalAmount = total;
+
+                ServiceLogger.LogInfo("InvoiceService", "CalculateInvoiceTaxes",
+                    $"Taxes calculées pour facture {invoice.InvoiceNumber}: TPS={tps:C}, TVQ={tvq:C}, Total={total:C}");
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("InvoiceService", "CalculateInvoiceTaxes", 
+                    $"Erreur lors du calcul des taxes pour la facture {invoice?.InvoiceNumber}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.CALCULATION_ERROR,
+                    "Erreur lors du calcul des taxes de la facture", ex);
+            }
         }
 
         /// <summary>
@@ -390,6 +767,47 @@ namespace Nordik_Adventure_PGI.Services
                     ValidationHelper.ValidateNonNegativeAmount(invoice.Sale.Total, "Montant de la vente associée");
                 }
 
+                // Valider les montants de la facture
+                ValidationHelper.ValidateNonNegativeAmount(invoice.Subtotal, nameof(invoice.Subtotal));
+                ValidationHelper.ValidateNonNegativeAmount(invoice.TPS, nameof(invoice.TPS));
+                ValidationHelper.ValidateNonNegativeAmount(invoice.TVQ, nameof(invoice.TVQ));
+                ValidationHelper.ValidateNonNegativeAmount(invoice.TotalAmount, nameof(invoice.TotalAmount));
+                ValidationHelper.ValidateNonNegativeAmount(invoice.AmountPaid, nameof(invoice.AmountPaid));
+
+                // Valider la cohérence des calculs fiscaux si les montants sont définis
+                if (invoice.Subtotal > 0)
+                {
+                    var (expectedTPS, expectedTVQ, expectedTotal) = CalculateTaxes(invoice.Subtotal);
+                    
+                    // Tolérance pour les arrondis
+                    const decimal tolerance = 0.01m;
+                    
+                    if (Math.Abs(invoice.TPS - expectedTPS) > tolerance)
+                    {
+                        throw new ServiceException(ServiceException.ErrorCodes.VALIDATION_ERROR,
+                            $"Le montant TPS ({invoice.TPS:C}) ne correspond pas au calcul attendu ({expectedTPS:C})");
+                    }
+                    
+                    if (Math.Abs(invoice.TVQ - expectedTVQ) > tolerance)
+                    {
+                        throw new ServiceException(ServiceException.ErrorCodes.VALIDATION_ERROR,
+                            $"Le montant TVQ ({invoice.TVQ:C}) ne correspond pas au calcul attendu ({expectedTVQ:C})");
+                    }
+                    
+                    if (Math.Abs(invoice.TotalAmount - expectedTotal) > tolerance)
+                    {
+                        throw new ServiceException(ServiceException.ErrorCodes.VALIDATION_ERROR,
+                            $"Le montant total ({invoice.TotalAmount:C}) ne correspond pas au calcul attendu ({expectedTotal:C})");
+                    }
+                }
+
+                // Valider que le montant payé ne dépasse pas le montant total
+                if (invoice.AmountPaid > invoice.TotalAmount)
+                {
+                    throw new ServiceException(ServiceException.ErrorCodes.VALIDATION_ERROR,
+                        $"Le montant payé ({invoice.AmountPaid:C}) ne peut pas dépasser le montant total ({invoice.TotalAmount:C})");
+                }
+
                 ServiceLogger.LogInfo("InvoiceService", "ValidateInvoiceData", 
                     $"Validation réussie pour la facture {invoice.InvoiceNumber ?? "nouvelle"} - Client: {invoice.CustomerName}, Statut: {invoice.Status}");
             }
@@ -405,7 +823,17 @@ namespace Nordik_Adventure_PGI.Services
             }
         }
   
-      /// <summary>
+        /// <summary>
+        /// Remet à zéro les données de test (pour les tests unitaires)
+        /// </summary>
+        public static void ResetData()
+        {
+            _invoices.Clear();
+            _nextInvoiceNumber = 1;
+            LoadSampleInvoices();
+        }
+
+        /// <summary>
         /// Charge des factures d'exemple
         /// </summary>
         private static void LoadSampleInvoices()
@@ -433,6 +861,12 @@ namespace Nordik_Adventure_PGI.Services
                     Status = "Payée",
                     Notes = "Facture payée par carte de crédit"
                 };
+                
+                // Créer les lignes de facture et calculer les taxes
+                CreateInvoiceLineItems(invoice1, sale1);
+                CalculateInvoiceTaxes(invoice1);
+                invoice1.AmountPaid = invoice1.TotalAmount; // Marquer comme payée
+                
                 _invoices.Add(invoice1);
             }
 
@@ -454,6 +888,11 @@ namespace Nordik_Adventure_PGI.Services
                     Status = "Non payée",
                     Notes = "En attente de paiement par virement"
                 };
+                
+                // Créer les lignes de facture et calculer les taxes
+                CreateInvoiceLineItems(invoice2, sale2);
+                CalculateInvoiceTaxes(invoice2);
+                
                 _invoices.Add(invoice2);
             }
 
@@ -475,6 +914,12 @@ namespace Nordik_Adventure_PGI.Services
                     Status = "Payée",
                     Notes = "Paiement comptant reçu"
                 };
+                
+                // Créer les lignes de facture et calculer les taxes
+                CreateInvoiceLineItems(invoice3, sale3);
+                CalculateInvoiceTaxes(invoice3);
+                invoice3.AmountPaid = invoice3.TotalAmount; // Marquer comme payée
+                
                 _invoices.Add(invoice3);
             }
 
@@ -496,6 +941,12 @@ namespace Nordik_Adventure_PGI.Services
                     Status = "Partiellement payée",
                     Notes = "Paiement partiel reçu, solde en attente"
                 };
+                
+                // Créer les lignes de facture et calculer les taxes
+                CreateInvoiceLineItems(invoice4, sale4);
+                CalculateInvoiceTaxes(invoice4);
+                invoice4.AmountPaid = invoice4.TotalAmount * 0.5m; // Paiement partiel (50%)
+                
                 _invoices.Add(invoice4);
             }
 
@@ -517,6 +968,12 @@ namespace Nordik_Adventure_PGI.Services
                     Status = "En retard",
                     Notes = "Facture en retard, relance nécessaire"
                 };
+                
+                // Créer les lignes de facture et calculer les taxes
+                CreateInvoiceLineItems(invoice5, sale5);
+                CalculateInvoiceTaxes(invoice5);
+                // Pas de paiement reçu (en retard)
+                
                 _invoices.Add(invoice5);
             }
 
@@ -538,6 +995,12 @@ namespace Nordik_Adventure_PGI.Services
                     Status = "Payée",
                     Notes = "Paiement par carte de débit"
                 };
+                
+                // Créer les lignes de facture et calculer les taxes
+                CreateInvoiceLineItems(invoice6, sale6);
+                CalculateInvoiceTaxes(invoice6);
+                invoice6.AmountPaid = invoice6.TotalAmount; // Marquer comme payée
+                
                 _invoices.Add(invoice6);
             }
 

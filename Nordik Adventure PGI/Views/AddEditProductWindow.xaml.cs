@@ -1,5 +1,6 @@
 using System.Windows;
 using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views;
 
@@ -7,10 +8,17 @@ public partial class AddEditProductWindow : Window
 {
     public Product Product { get; set; }
     public bool IsEditMode { get; set; }
+    private readonly CategoryService _categoryService;
+    private readonly SupplierService _supplierService;
     
     public AddEditProductWindow(Product? product = null)
     {
         InitializeComponent();
+        
+        _categoryService = new CategoryService();
+        _supplierService = new SupplierService();
+        
+        LoadComboBoxData();
         
         if (product != null)
         {
@@ -28,18 +36,31 @@ public partial class AddEditProductWindow : Window
                 Status = product.Status
             };
             Title = "Modifier le produit";
+            WindowTitleTextBlock.Text = "Modifier un produit";
         }
         else
         {
             IsEditMode = false;
             Product = new Product
             {
-                Status = ProductStatus.Active
+                Status = ProductStatus.Actif
             };
             Title = "Ajouter un produit";
+            WindowTitleTextBlock.Text = "Ajouter un produit";
         }
         
         DataContext = Product;
+    }
+    
+    private void LoadComboBoxData()
+    {
+        // Charger les catégories actives
+        var categories = _categoryService.GetActiveCategories();
+        CategoryComboBox.ItemsSource = categories;
+        
+        // Charger les fournisseurs actifs
+        var suppliers = _supplierService.GetActiveSuppliers();
+        SupplierComboBox.ItemsSource = suppliers;
     }
     
     private void Save_Click(object sender, RoutedEventArgs e)

@@ -263,5 +263,308 @@ namespace Nordik_Adventure_PGI.Tests.Services
             var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.CreateCampaign(campaign));
             Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
         }
+
+        [Test]
+        public void UpdateCampaign_TerminatedCampaign_ThrowsServiceException()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "TERMINATED-001", 
+                Name = "Terminated Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-30), 
+                EndDate = DateTime.Now.AddDays(-1), 
+                Budget = 1000m, 
+                Status = "Terminée", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+            MarketingCampaignService.CreateCampaign(campaign);
+
+            // Act & Assert
+            campaign.Name = "Updated Name";
+            var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.UpdateCampaign(campaign));
+            Assert.That(ex.ErrorCode, Is.EqualTo("BUSINESS_RULE_VIOLATION"));
+            Assert.That(ex.Message, Does.Contain("terminée ne peut pas être modifiée"));
+        }
+
+        [Test]
+        public void UpdateCampaign_ArchivedCampaign_ThrowsServiceException()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "ARCHIVED-001", 
+                Name = "Archived Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-30), 
+                EndDate = DateTime.Now.AddDays(-1), 
+                Budget = 1000m, 
+                Status = "Terminée", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User",
+                IsArchived = true,
+                ArchivedDate = DateTime.Now.AddDays(-5)
+            };
+            MarketingCampaignService.CreateCampaign(campaign);
+
+            // Act & Assert
+            campaign.Name = "Updated Name";
+            var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.UpdateCampaign(campaign));
+            Assert.That(ex.ErrorCode, Is.EqualTo("BUSINESS_RULE_VIOLATION"));
+            Assert.That(ex.Message, Does.Contain("archivée ne peut pas être modifiée"));
+        }
+
+        [Test]
+        public void CalculateResponseRate_TerminatedCampaign_CalculatesCorrectly()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "RESPONSE-001", 
+                Name = "Response Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-30), 
+                EndDate = DateTime.Now.AddDays(-1), 
+                Budget = 1000m, 
+                Status = "Terminée", 
+                Type = "Email", 
+                TargetCustomers = new List<string> { "Customer1", "Customer2", "Customer3" }, 
+                CreatedBy = "User",
+                TotalSent = 100,
+                TotalResponses = 15
+            };
+
+            // Act
+            MarketingCampaignService.CalculateResponseRate(campaign);
+
+            // Assert
+            Assert.That(campaign.ResponseRate, Is.EqualTo(15.0m));
+        }
+
+        [Test]
+        public void CalculateResponseRate_NonTerminatedCampaign_ThrowsServiceException()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "ACTIVE-RESPONSE-001", 
+                Name = "Active Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-5), 
+                EndDate = DateTime.Now.AddDays(25), 
+                Budget = 1000m, 
+                Status = "Active", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.CalculateResponseRate(campaign));
+            Assert.That(ex.ErrorCode, Is.EqualTo("BUSINESS_RULE_VIOLATION"));
+        }
+
+        [Test]
+        public void ArchiveCampaign_TerminatedCampaign_ArchivesSuccessfully()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "ARCHIVE-001", 
+                Name = "Archive Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-30), 
+                EndDate = DateTime.Now.AddDays(-1), 
+                Budget = 1000m, 
+                Status = "Terminée", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+            MarketingCampaignService.CreateCampaign(campaign);
+
+            // Act
+            MarketingCampaignService.ArchiveCampaign("ARCHIVE-001");
+
+            // Assert
+            var archivedCampaign = MarketingCampaignService.GetCampaignById("ARCHIVE-001");
+            Assert.That(archivedCampaign.IsArchived, Is.True);
+            Assert.That(archivedCampaign.ArchivedDate, Is.Not.Null);
+            Assert.That(archivedCampaign.ArchivedDate.Value.Date, Is.EqualTo(DateTime.Now.Date));
+        }
+
+        [Test]
+        public void ArchiveCampaign_NonTerminatedCampaign_ThrowsServiceException()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "ACTIVE-ARCHIVE-001", 
+                Name = "Active Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-5), 
+                EndDate = DateTime.Now.AddDays(25), 
+                Budget = 1000m, 
+                Status = "Active", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+            MarketingCampaignService.CreateCampaign(campaign);
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.ArchiveCampaign("ACTIVE-ARCHIVE-001"));
+            Assert.That(ex.ErrorCode, Is.EqualTo("BUSINESS_RULE_VIOLATION"));
+        }
+
+        [Test]
+        public void GetArchivedCampaigns_HasArchivedCampaigns_ReturnsArchivedOnly()
+        {
+            // Arrange
+            var activeCampaign = new MarketingCampaign 
+            { 
+                CampaignId = "ACTIVE-002", 
+                Name = "Active Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-5), 
+                EndDate = DateTime.Now.AddDays(25), 
+                Budget = 1000m, 
+                Status = "Active", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+            
+            var archivedCampaign = new MarketingCampaign 
+            { 
+                CampaignId = "ARCHIVED-002", 
+                Name = "Archived Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-30), 
+                EndDate = DateTime.Now.AddDays(-1), 
+                Budget = 1000m, 
+                Status = "Terminée", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User",
+                IsArchived = true,
+                ArchivedDate = DateTime.Now.AddDays(-5)
+            };
+
+            MarketingCampaignService.CreateCampaign(activeCampaign);
+            MarketingCampaignService.CreateCampaign(archivedCampaign);
+
+            // Act
+            var archivedCampaigns = MarketingCampaignService.GetArchivedCampaigns();
+
+            // Assert
+            Assert.That(archivedCampaigns.Any(c => c.CampaignId == "ARCHIVED-002"), Is.True);
+            Assert.That(archivedCampaigns.Any(c => c.CampaignId == "ACTIVE-002"), Is.False);
+        }
+
+        [Test]
+        public void UpdateCampaignResponseData_ValidData_UpdatesCorrectly()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "RESPONSE-DATA-001", 
+                Name = "Response Data Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-10), 
+                EndDate = DateTime.Now.AddDays(20), 
+                Budget = 1000m, 
+                Status = "Active", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+            MarketingCampaignService.CreateCampaign(campaign);
+
+            // Act
+            MarketingCampaignService.UpdateCampaignResponseData("RESPONSE-DATA-001", 200, 30);
+
+            // Assert
+            var updatedCampaign = MarketingCampaignService.GetCampaignById("RESPONSE-DATA-001");
+            Assert.That(updatedCampaign.TotalSent, Is.EqualTo(200));
+            Assert.That(updatedCampaign.TotalResponses, Is.EqualTo(30));
+            Assert.That(updatedCampaign.ResponseRate, Is.EqualTo(15.0m));
+        }
+
+        [Test]
+        public void UpdateCampaignResponseData_ResponsesExceedSent_ThrowsServiceException()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "INVALID-RESPONSE-001", 
+                Name = "Invalid Response Campaign", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(-10), 
+                EndDate = DateTime.Now.AddDays(20), 
+                Budget = 1000m, 
+                Status = "Active", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+            MarketingCampaignService.CreateCampaign(campaign);
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.UpdateCampaignResponseData("INVALID-RESPONSE-001", 100, 150));
+            Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
+        }
+
+        [Test]
+        public void CreateCampaign_EventTooSoon_ThrowsServiceException()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "EVENT-SOON-001", 
+                Name = "Event Too Soon", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(3), 
+                EndDate = DateTime.Now.AddDays(4), 
+                Budget = 1000m, 
+                Status = "Planifiée", 
+                Type = "Événement", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.CreateCampaign(campaign));
+            Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
+            Assert.That(ex.Message, Does.Contain("7 jours à l'avance"));
+        }
+
+        [Test]
+        public void CreateCampaign_EmailTooLong_ThrowsServiceException()
+        {
+            // Arrange
+            var campaign = new MarketingCampaign 
+            { 
+                CampaignId = "EMAIL-LONG-001", 
+                Name = "Email Too Long", 
+                Description = "Description", 
+                StartDate = DateTime.Now.AddDays(10), 
+                EndDate = DateTime.Now.AddDays(100), 
+                Budget = 1000m, 
+                Status = "Planifiée", 
+                Type = "Email", 
+                TargetCustomers = new List<string>(), 
+                CreatedBy = "User" 
+            };
+
+            // Act & Assert
+            var ex = Assert.Throws<ServiceException>(() => MarketingCampaignService.CreateCampaign(campaign));
+            Assert.That(ex.ErrorCode, Is.EqualTo("VALIDATION_ERROR"));
+            Assert.That(ex.Message, Does.Contain("90 jours"));
+        }
     }
 }

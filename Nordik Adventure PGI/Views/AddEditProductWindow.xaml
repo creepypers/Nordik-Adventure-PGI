@@ -78,15 +78,12 @@
                         
                         <!-- Catégorie -->
                         <TextBlock Text="Catégorie *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
-                        <ComboBox SelectedItem="{Binding Category}"
+                        <ComboBox x:Name="CategoryComboBox"
+                                 DisplayMemberPath="Name"
+                                 SelectedValuePath="Name"
+                                 SelectedValue="{Binding Category}"
                                  Style="{StaticResource NordikComboBoxStyle}"
-                                 Margin="0,0,0,15">
-                            <ComboBoxItem Content="Camping"/>
-                            <ComboBoxItem Content="Chaussures"/>
-                            <ComboBoxItem Content="Vêtements"/>
-                            <ComboBoxItem Content="Éclairage"/>
-                            <ComboBoxItem Content="Accessoires"/>
-                        </ComboBox>
+                                 Margin="0,0,0,15"/>
                         
                         <!-- Quantité et Seuil sur la même ligne -->
                         <Grid Margin="0,0,0,15">
@@ -111,9 +108,12 @@
                         
                         <!-- Fournisseur -->
                         <TextBlock Text="Fournisseur *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
-                        <TextBox Text="{Binding Supplier, UpdateSourceTrigger=PropertyChanged}"
-                                Style="{StaticResource NordikTextBoxStyle}"
-                                Margin="0,0,0,15"/>
+                        <ComboBox x:Name="SupplierComboBox"
+                                 DisplayMemberPath="Name"
+                                 SelectedValuePath="Name"
+                                 SelectedValue="{Binding Supplier}"
+                                 Style="{StaticResource NordikComboBoxStyle}"
+                                 Margin="0,0,0,15"/>
                     </StackPanel>
                 </ScrollViewer>
                 

@@ -145,14 +145,23 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     
-             
-                    
-                    <Button x:Name="AddCampaignButton"
-                           Content="➕ Ajouter Campagne"
-                           Style="{StaticResource NordikButtonStyle}"
-                           Padding="12,8"
-                           FontSize="13"
-                           Click="AddCampaign_Click"/>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <Button x:Name="AddCampaignButton"
+                               Content="➕ Ajouter Campagne"
+                               Style="{StaticResource NordikButtonStyle}"
+                               Padding="12,8"
+                               FontSize="13"
+                               Margin="0,0,10,0"
+                               Click="AddCampaign_Click"/>
+                        
+                        <Button x:Name="ConcludeCampaignButton"
+                               Content="✅ Clôturer Campagne"
+                               Style="{StaticResource NordikSecondaryButtonStyle}"
+                               Padding="12,8"
+                               FontSize="13"
+                               Click="ConcludeCampaignFromToolbar_Click"
+                               IsEnabled="False"/>
+                    </StackPanel>
                     
                     <TextBlock Grid.Column="2"
                               x:Name="SelectionInfo"
@@ -306,6 +315,51 @@
                             <DataGridTextColumn Header="Période" Binding="{Binding PeriodText}" Width="200"/>
                             <DataGridTextColumn Header="Clients Ciblés" Binding="{Binding TargetCustomersCount}" Width="120"/>
                             
+                            <DataGridTemplateColumn Header="Conclusion" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="12" Padding="8,4" HorizontalAlignment="Center">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsConcluded}" Value="True">
+                                                            <Setter Property="Background" Value="#E8F5E9"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding CanBeConcluded}" Value="True">
+                                                            <Setter Property="Background" Value="#FFF3E0"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Active">
+                                                            <Setter Property="Background" Value="#F5F5F5"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="Planifiée">
+                                                            <Setter Property="Background" Value="#F5F5F5"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock FontWeight="SemiBold" FontSize="12">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text" Value="Non applicable"/>
+                                                        <Setter Property="Foreground" Value="#757575"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsConcluded}" Value="True">
+                                                                <Setter Property="Text" Value="✅ Conclue"/>
+                                                                <Setter Property="Foreground" Value="#4CAF50"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding CanBeConcluded}" Value="True">
+                                                                <Setter Property="Text" Value="⏳ En attente"/>
+                                                                <Setter Property="Foreground" Value="#FF9800"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            
                             <DataGridTemplateColumn Header="Actions" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -323,7 +377,24 @@
                                                     Margin="2"
                                                     ToolTip="Modifier"
                                                     Click="EditCampaign_Click"
-                                                    Tag="{Binding}"/>
+                                                    Tag="{Binding}"
+                                                    Visibility="{Binding CanBeModified, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                            <Button Content="✅" 
+                                                    Style="{StaticResource NavigationButtonStyle}"
+                                                    Padding="8"
+                                                    Margin="2"
+                                                    ToolTip="Conclure la campagne"
+                                                    Click="ConcludeCampaign_Click"
+                                                    Tag="{Binding}"
+                                                    Visibility="{Binding CanBeConcluded, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                            <Button Content="📊" 
+                                                    Style="{StaticResource NavigationButtonStyle}"
+                                                    Padding="8"
+                                                    Margin="2"
+                                                    ToolTip="Voir les résultats"
+                                                    Click="ViewResults_Click"
+                                                    Tag="{Binding}"
+                                                    Visibility="{Binding IsConcluded, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                                             <Button Content="🗑️" 
                                                     Style="{StaticResource NavigationButtonStyle}"
                                                     Padding="8"

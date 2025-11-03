@@ -14,10 +14,9 @@ public class StatusToBrushConverter : IValueConverter
         {
             return status switch
             {
-                ProductStatus.Active => new SolidColorBrush(Color.FromRgb(76, 175, 80)),
-                ProductStatus.OutOfStock => new SolidColorBrush(Color.FromRgb(255, 152, 0)),
-                ProductStatus.Discontinued => new SolidColorBrush(Color.FromRgb(244, 67, 54)),
-                ProductStatus.PendingRestock => new SolidColorBrush(Color.FromRgb(33, 150, 243)),
+                ProductStatus.Actif => new SolidColorBrush(Color.FromRgb(76, 175, 80)),
+                ProductStatus.Inactif => new SolidColorBrush(Color.FromRgb(255, 152, 0)),
+                ProductStatus.Discontinué => new SolidColorBrush(Color.FromRgb(244, 67, 54)),
                 _ => new SolidColorBrush(Color.FromRgb(74, 74, 74))
             };
         }

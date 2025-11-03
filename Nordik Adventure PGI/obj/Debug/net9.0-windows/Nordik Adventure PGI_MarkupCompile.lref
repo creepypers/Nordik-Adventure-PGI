@@ -7,10 +7,12 @@ FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventu
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Controls\SummaryCardsSection.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\MainWindow.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Resources\NordikAdventuresTheme.xaml;;
+FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\CampaignResultsWindow.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\CRMDashboardView.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\CustomerDetailsWindow.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\FinancialDashboardView.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\AccountingPage.xaml;;
+FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\CategoriesPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\CRMOverviewPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\CustomerSalesReportsPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\CustomersPage.xaml;;
@@ -24,9 +26,11 @@ FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventu
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\PaymentsPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\ProductsPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\PurchasesPage.xaml;;
+FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\ReportsPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\RestockingPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\SalesPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\SuppliersPage.xaml;;
+FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\TaxConfigurationPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\Pages\UsersManagementPage.xaml;;
 FC:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\Views\StockDashboardView.xaml;;
 

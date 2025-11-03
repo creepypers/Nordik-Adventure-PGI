@@ -1,0 +1,294 @@
+<UserControl x:Class="Nordik_Adventure_PGI.Views.Pages.ReportsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:Nordik_Adventure_PGI.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+                <!-- En-tête -->
+                <TextBlock Text="📊 Rapports et Analyses"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="28"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,0,0,10"/>
+                
+                <TextBlock Text="Consultez les rapports détaillés et analyses de performance de votre entreprise"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="14"
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          Margin="0,0,0,30"/>
+                
+                <!-- Sélection de période -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                       CornerRadius="12"
+                       Padding="20"
+                       Margin="0,0,0,30">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0" Text="📅 Période:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <DatePicker Grid.Column="1" x:Name="StartDatePicker" 
+                                   Margin="0,0,20,0"/>
+                        
+                        <TextBlock Grid.Column="2" Text="au" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <DatePicker Grid.Column="3" x:Name="EndDatePicker" 
+                                   Margin="0,0,20,0"/>
+                        
+                        <TextBlock Grid.Column="4" Text="Type:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox Grid.Column="5" x:Name="ReportTypeComboBox" 
+                                 Style="{StaticResource NordikComboBoxStyle}"
+                                 Margin="0,0,20,0">
+                            <ComboBoxItem Content="Tous les rapports" IsSelected="True"/>
+                            <ComboBoxItem Content="Financier"/>
+                            <ComboBoxItem Content="Stock"/>
+                            <ComboBoxItem Content="CRM"/>
+                        </ComboBox>
+                        
+                        <Button Grid.Column="7"
+                               Content="🔍 Générer"
+                               Style="{StaticResource NordikButtonStyle}"
+                               Click="GenerateReports_Click"/>
+                    </Grid>
+                </Border>
+                
+                <!-- Rapports financiers -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20"
+                       Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.2"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="💰 Rapports Financiers"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="18"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  Margin="0,0,0,20"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <controls:BlobCard Grid.Column="0"
+                                              Icon="💵"
+                                              Title="Chiffre d'Affaires"
+                                              Value="{Binding TotalRevenue, StringFormat=C}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="1"
+                                              Icon="📈"
+                                              Title="Profit Brut"
+                                              Value="{Binding GrossProfit, StringFormat=C}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="2"
+                                              Icon="💎"
+                                              Title="Profit Net"
+                                              Value="{Binding NetProfit, StringFormat=C}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="3"
+                                              Icon="📊"
+                                              Title="Marge Nette"
+                                              Value="{Binding NetMargin, StringFormat={}{0:F1}%}"/>
+                        </Grid>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                            <Button Content="📄 Rapport Détaillé"
+                                   Style="{StaticResource NordikButtonStyle}"
+                                   Click="ViewFinancialReport_Click"
+                                   Margin="0,0,15,0"/>
+                            
+                            <Button Content="📊 Graphiques"
+                                   Style="{StaticResource NordikSecondaryButtonStyle}"
+                                   Click="ViewFinancialCharts_Click"
+                                   Margin="0,0,15,0"/>
+                            
+                            <Button Content="💾 Exporter"
+                                   Style="{StaticResource NordikSecondaryButtonStyle}"
+                                   Click="ExportFinancialReport_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Rapports de stock -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20"
+                       Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.2"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="📦 Rapports de Stock"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="18"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  Margin="0,0,0,20"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <controls:BlobCard Grid.Column="0"
+                                              Icon="📦"
+                                              Title="Valeur Stock"
+                                              Value="{Binding TotalStockValue, StringFormat=C}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="1"
+                                              Icon="🔄"
+                                              Title="Rotation Stock"
+                                              Value="{Binding StockTurnover, StringFormat={}{0:F1}x}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="2"
+                                              Icon="⚠️"
+                                              Title="Alertes Actives"
+                                              Value="{Binding ActiveStockAlerts}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="3"
+                                              Icon="📈"
+                                              Title="Mouvements"
+                                              Value="{Binding TotalMovements}"/>
+                        </Grid>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                            <Button Content="📋 Inventaire Détaillé"
+                                   Style="{StaticResource NordikButtonStyle}"
+                                   Click="ViewInventoryReport_Click"
+                                   Margin="0,0,15,0"/>
+                            
+                            <Button Content="📊 Analyse ABC"
+                                   Style="{StaticResource NordikSecondaryButtonStyle}"
+                                   Click="ViewABCAnalysis_Click"
+                                   Margin="0,0,15,0"/>
+                            
+                            <Button Content="💾 Exporter"
+                                   Style="{StaticResource NordikSecondaryButtonStyle}"
+                                   Click="ExportStockReport_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Rapports CRM -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.2"/>
+                    </Border.Effect>
+                    
+                    <StackPanel>
+                        <TextBlock Text="👥 Rapports CRM"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="18"
+                                  FontWeight="SemiBold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  Margin="0,0,0,20"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <controls:BlobCard Grid.Column="0"
+                                              Icon="👥"
+                                              Title="Clients Actifs"
+                                              Value="{Binding ActiveCustomers}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="1"
+                                              Icon="💰"
+                                              Title="Panier Moyen"
+                                              Value="{Binding AverageBasket, StringFormat=C}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="2"
+                                              Icon="🔄"
+                                              Title="Taux Fidélisation"
+                                              Value="{Binding RetentionRate, StringFormat={}{0:F1}%}"
+                                              Margin="0,0,15,0"/>
+                            
+                            <controls:BlobCard Grid.Column="3"
+                                              Icon="⭐"
+                                              Title="Satisfaction Moy."
+                                              Value="{Binding AverageSatisfaction, StringFormat={}{0:F1}/5}"/>
+                        </Grid>
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                            <Button Content="📊 Analyse Clients"
+                                   Style="{StaticResource NordikButtonStyle}"
+                                   Click="ViewCustomerAnalysis_Click"
+                                   Margin="0,0,15,0"/>
+                            
+                            <Button Content="🎯 Segmentation"
+                                   Style="{StaticResource NordikSecondaryButtonStyle}"
+                                   Click="ViewCustomerSegmentation_Click"
+                                   Margin="0,0,15,0"/>
+                            
+                            <Button Content="💾 Exporter"
+                                   Style="{StaticResource NordikSecondaryButtonStyle}"
+                                   Click="ExportCRMReport_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

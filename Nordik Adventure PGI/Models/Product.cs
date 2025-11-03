@@ -17,6 +17,10 @@ public class Product : INotifyPropertyChanged
     private decimal _salePrice;
     private decimal _costPrice;
     private ProductStatus _status;
+    private int _reservedQuantity;
+    private int _minimumStock;
+    private string _supplierId = string.Empty;
+    private DateTime _lastUpdated = DateTime.Now;
 
     /// <summary>
     /// Code SKU unique du produit
@@ -112,6 +116,54 @@ public class Product : INotifyPropertyChanged
     }
 
     /// <summary>
+    /// Quantité réservée (commandes en cours)
+    /// </summary>
+    public int ReservedQuantity
+    {
+        get => _reservedQuantity;
+        set
+        {
+            if (SetProperty(ref _reservedQuantity, value))
+            {
+                OnPropertyChanged(nameof(AvailableStock));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Stock minimum requis
+    /// </summary>
+    public int MinimumStock
+    {
+        get => _minimumStock;
+        set
+        {
+            if (SetProperty(ref _minimumStock, value))
+            {
+                OnPropertyChanged(nameof(NeedsReorder));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Identifiant du fournisseur
+    /// </summary>
+    public string SupplierId
+    {
+        get => _supplierId;
+        set => SetProperty(ref _supplierId, value);
+    }
+
+    /// <summary>
+    /// Date de dernière mise à jour
+    /// </summary>
+    public DateTime LastUpdated
+    {
+        get => _lastUpdated;
+        set => SetProperty(ref _lastUpdated, value);
+    }
+
+    /// <summary>
     /// Indique si le produit est en stock faible (quantité <= seuil)
     /// </summary>
     public bool IsLowStock => Quantity <= Threshold;
@@ -126,6 +178,21 @@ public class Product : INotifyPropertyChanged
     /// Calculée comme le double du seuil moins la quantité actuelle
     /// </summary>
     public int SuggestedOrderQuantity => Math.Max(0, (Threshold * 2) - Quantity);
+
+    /// <summary>
+    /// Marge brute en pourcentage selon la formule : ((Prix de vente − Coût d'achat) ÷ Prix de vente) × 100
+    /// </summary>
+    public decimal GrossMarginPercent => SalePrice > 0 ? Math.Round(((SalePrice - CostPrice) / SalePrice) * 100, 2) : 0;
+
+    /// <summary>
+    /// Stock disponible (quantité en entrepôt - quantité réservée)
+    /// </summary>
+    public int AvailableStock => Math.Max(0, Quantity - ReservedQuantity);
+
+    /// <summary>
+    /// Indique si le produit nécessite un réapprovisionnement
+    /// </summary>
+    public bool NeedsReorder => AvailableStock <= MinimumStock;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

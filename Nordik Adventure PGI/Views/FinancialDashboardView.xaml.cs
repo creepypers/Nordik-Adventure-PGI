@@ -47,6 +47,7 @@ public partial class FinancialDashboardView : Window
             "PurchasesPage" => new PurchasesPage(),
             "ExpensesPage" => new ExpensesPage(),
             "AccountingPage" => new AccountingPage(),
+            "TaxConfigurationPage" => new TaxConfigurationPage(),
             "ReportsPage" => new FinancialReportsPage(),
             "overview" => new FinancialOverviewPage(),
             "financial-reports" => new FinancialReportsPage(),

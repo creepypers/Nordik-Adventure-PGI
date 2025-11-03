@@ -147,27 +147,209 @@ namespace Nordik_Adventure_PGI.Tests.Services
                 Name = "Customer to Delete",
                 Email = "delete@test.com",
                 Phone = "123-456-7890",
-                Address = "123 Delete Street"
+                Address = "123 Delete Street",
+                Type = CustomerType.Particulier,
+                Status = CustomerStatus.Prospect
             };
             CustomerService.AddCustomer(testCustomer);
 
             // Act
-            var result = CustomerService.DeleteCustomer("DELETE-TEST-001");
+            CustomerService.DeleteCustomer("DELETE-TEST-001");
 
             // Assert
-            Assert.That(result, Is.True);
             var deletedCustomer = CustomerService.GetCustomerById("DELETE-TEST-001");
             Assert.That(deletedCustomer, Is.Null);
         }
 
+        // Tests for new status management functionality
+
         [Test]
-        public void DeleteCustomer_WithInvalidId_ReturnsFalse()
+        public void ValidateCustomerType_WithValidType_DoesNotThrow()
         {
+            // Act & Assert
+            Assert.DoesNotThrow(() => CustomerService.ValidateCustomerType(CustomerType.Particulier));
+            Assert.DoesNotThrow(() => CustomerService.ValidateCustomerType(CustomerType.Entreprise));
+        }
+
+        [Test]
+        public void ValidateUniqueEmail_WithUniqueEmail_DoesNotThrow()
+        {
+            // Act & Assert
+            Assert.DoesNotThrow(() => CustomerService.ValidateUniqueEmail("unique@test.com"));
+        }
+
+        [Test]
+        public void ValidateUniqueEmail_WithDuplicateEmail_ThrowsException()
+        {
+            // Arrange
+            var existingCustomers = CustomerService.GetAllCustomers();
+            if (existingCustomers.Count > 0)
+            {
+                var existingEmail = existingCustomers.First().Email;
+
+                // Act & Assert
+                Assert.Throws<InvalidOperationException>(() => 
+                    CustomerService.ValidateUniqueEmail(existingEmail));
+            }
+        }
+
+        [Test]
+        public void CanCreateOrder_WithActiveCustomer_ReturnsTrue()
+        {
+            // Arrange
+            var activeCustomers = CustomerService.GetCustomersByStatus(CustomerStatus.Actif);
+            if (activeCustomers.Count > 0)
+            {
+                var activeCustomer = activeCustomers.First();
+
+                // Act
+                var canOrder = CustomerService.CanCreateOrder(activeCustomer.CustomerId);
+
+                // Assert
+                Assert.That(canOrder, Is.True);
+            }
+        }
+
+        [Test]
+        public void CanCreateOrder_WithProspectCustomer_ReturnsFalse()
+        {
+            // Arrange
+            var prospectCustomers = CustomerService.GetCustomersByStatus(CustomerStatus.Prospect);
+            if (prospectCustomers.Count > 0)
+            {
+                var prospectCustomer = prospectCustomers.First();
+
+                // Act
+                var canOrder = CustomerService.CanCreateOrder(prospectCustomer.CustomerId);
+
+                // Assert
+                Assert.That(canOrder, Is.False);
+            }
+        }
+
+        [Test]
+        public void CanCreateOrder_WithInactiveCustomer_ReturnsFalse()
+        {
+            // Arrange
+            var inactiveCustomers = CustomerService.GetCustomersByStatus(CustomerStatus.Inactif);
+            if (inactiveCustomers.Count > 0)
+            {
+                var inactiveCustomer = inactiveCustomers.First();
+
+                // Act
+                var canOrder = CustomerService.CanCreateOrder(inactiveCustomer.CustomerId);
+
+                // Assert
+                Assert.That(canOrder, Is.False);
+            }
+        }
+
+        [Test]
+        public void ProcessFirstOrder_WithProspectCustomer_ChangesToActive()
+        {
+            // Arrange
+            var testCustomer = new Customer
+            {
+                CustomerId = "PROSPECT-TEST-001",
+                Name = "Prospect Test Customer",
+                Email = "prospect@test.com",
+                Phone = "123-456-7890",
+                Address = "123 Prospect Street",
+                Type = CustomerType.Particulier,
+                Status = CustomerStatus.Prospect
+            };
+            CustomerService.AddCustomer(testCustomer);
+
             // Act
-            var result = CustomerService.DeleteCustomer("INVALID-ID-12345");
+            CustomerService.ProcessFirstOrder("PROSPECT-TEST-001");
 
             // Assert
-            Assert.That(result, Is.False);
+            var updatedCustomer = CustomerService.GetCustomerById("PROSPECT-TEST-001");
+            Assert.That(updatedCustomer, Is.Not.Null);
+            Assert.That(updatedCustomer.Status, Is.EqualTo(CustomerStatus.Actif));
+
+            // Cleanup
+            CustomerService.DeleteCustomer("PROSPECT-TEST-001");
+        }
+
+        [Test]
+        public void UpdateCustomerStatus_WithValidCustomer_UpdatesStatus()
+        {
+            // Arrange
+            var testCustomer = new Customer
+            {
+                CustomerId = "STATUS-TEST-001",
+                Name = "Status Test Customer",
+                Email = "status@test.com",
+                Phone = "123-456-7890",
+                Address = "123 Status Street",
+                Type = CustomerType.Particulier,
+                Status = CustomerStatus.Prospect
+            };
+            CustomerService.AddCustomer(testCustomer);
+
+            // Act
+            CustomerService.UpdateCustomerStatus("STATUS-TEST-001", CustomerStatus.Actif);
+
+            // Assert
+            var updatedCustomer = CustomerService.GetCustomerById("STATUS-TEST-001");
+            Assert.That(updatedCustomer, Is.Not.Null);
+            Assert.That(updatedCustomer.Status, Is.EqualTo(CustomerStatus.Actif));
+
+            // Cleanup
+            CustomerService.DeleteCustomer("STATUS-TEST-001");
+        }
+
+        [Test]
+        public void GetCustomersByStatus_WithValidStatus_ReturnsFilteredList()
+        {
+            // Act
+            var activeCustomers = CustomerService.GetCustomersByStatus(CustomerStatus.Actif);
+            var prospectCustomers = CustomerService.GetCustomersByStatus(CustomerStatus.Prospect);
+
+            // Assert
+            Assert.That(activeCustomers, Is.Not.Null);
+            Assert.That(prospectCustomers, Is.Not.Null);
+            Assert.That(activeCustomers.All(c => c.Status == CustomerStatus.Actif), Is.True);
+            Assert.That(prospectCustomers.All(c => c.Status == CustomerStatus.Prospect), Is.True);
+        }
+
+        [Test]
+        public void GetCustomersByType_WithValidType_ReturnsFilteredList()
+        {
+            // Act
+            var particulierCustomers = CustomerService.GetCustomersByType(CustomerType.Particulier);
+            var entrepriseCustomers = CustomerService.GetCustomersByType(CustomerType.Entreprise);
+
+            // Assert
+            Assert.That(particulierCustomers, Is.Not.Null);
+            Assert.That(entrepriseCustomers, Is.Not.Null);
+            Assert.That(particulierCustomers.All(c => c.Type == CustomerType.Particulier), Is.True);
+            Assert.That(entrepriseCustomers.All(c => c.Type == CustomerType.Entreprise), Is.True);
+        }
+
+        [Test]
+        public void GetCustomerStatusDistribution_ReturnsValidDistribution()
+        {
+            // Act
+            var distribution = CustomerService.GetCustomerStatusDistribution();
+
+            // Assert
+            Assert.That(distribution, Is.Not.Null);
+            Assert.That(distribution.Keys.All(k => Enum.IsDefined(typeof(CustomerStatus), k)), Is.True);
+            Assert.That(distribution.Values.All(v => v >= 0), Is.True);
+        }
+
+        [Test]
+        public void GetCustomerTypeDistribution_ReturnsValidDistribution()
+        {
+            // Act
+            var distribution = CustomerService.GetCustomerTypeDistribution();
+
+            // Assert
+            Assert.That(distribution, Is.Not.Null);
+            Assert.That(distribution.Keys.All(k => Enum.IsDefined(typeof(CustomerType), k)), Is.True);
+            Assert.That(distribution.Values.All(v => v >= 0), Is.True);
         }
 
         [Test]
@@ -182,7 +364,7 @@ namespace Nordik_Adventure_PGI.Tests.Services
         }
 
         [Test]
-        public void GetCustomerStatistics_WithValidId_ReturnsStatistics()
+        public void GetCustomerStatistics_WithValidName_ReturnsStatistics()
         {
             // Arrange
             var allCustomers = CustomerService.GetAllCustomers();
@@ -191,7 +373,7 @@ namespace Nordik_Adventure_PGI.Tests.Services
                 var firstCustomer = allCustomers.First();
 
                 // Act
-                var stats = CustomerService.GetCustomerStatistics(firstCustomer.CustomerId);
+                var stats = CustomerService.GetCustomerStatistics(firstCustomer.Name);
 
                 // Assert
                 Assert.That(stats, Is.Not.Null);

@@ -8,20 +8,15 @@ public enum ProductStatus
     /// <summary>
     /// Produit actif et disponible
     /// </summary>
-    Active,
+    Actif,
     
     /// <summary>
-    /// Produit en rupture de stock
+    /// Produit inactif (temporairement indisponible)
     /// </summary>
-    OutOfStock,
+    Inactif,
     
     /// <summary>
-    /// Produit discontinué
+    /// Produit discontinué (définitivement retiré)
     /// </summary>
-    Discontinued,
-    
-    /// <summary>
-    /// Produit en attente de réapprovisionnement
-    /// </summary>
-    PendingRestock
+    Discontinué
 }

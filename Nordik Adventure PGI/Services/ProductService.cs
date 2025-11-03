@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
+
 using Nordik_Adventure_PGI.Models;
 
 namespace Nordik_Adventure_PGI.Services
@@ -31,7 +33,7 @@ namespace Nordik_Adventure_PGI.Services
         /// </summary>
         public static List<Product> GetAvailableProducts()
         {
-            return _products.Where(p => p.Status == ProductStatus.Active && p.Quantity > 0).ToList();
+            return _products.Where(p => p.Status == ProductStatus.Actif && p.Quantity > 0).ToList();
         }
 
         /// <summary>
@@ -73,8 +75,48 @@ namespace Nordik_Adventure_PGI.Services
         }
 
         /// <summary>
-        /// Supprime un produit
+        /// Supprime un produit après vérification des contraintes métier
+        /// Exigence 1.4: Vérifier les contraintes avant suppression de produit
         /// </summary>
+        public static async Task<bool> DeleteProductAsync(string sku)
+        {
+            try
+            {
+                // Utiliser le nouveau service de contraintes de suppression
+                var validationResult = await DeletionConstraintsService.ValidateProductDeletionAsync(sku);
+                if (!validationResult.IsValid)
+                {
+                    ServiceLogger.LogWarning("ProductService", "DeleteProduct", 
+                        $"Tentative de suppression refusée pour le produit {sku} - contraintes métier non respectées: {string.Join(", ", validationResult.Errors)}");
+                    return false;
+                }
+
+                var product = GetProductBySku(sku);
+                if (product != null)
+                {
+                    var result = _products.Remove(product);
+                    if (result)
+                    {
+                        ServiceLogger.LogInfo("ProductService", "DeleteProduct", 
+                            $"Produit {sku} supprimé avec succès");
+                    }
+                    return result;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("ProductService", "DeleteProduct", 
+                    $"Erreur lors de la suppression du produit {sku}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.BUSINESS_RULE_VIOLATION, 
+                    "Erreur lors de la suppression du produit", ex);
+            }
+        }
+
+        /// <summary>
+        /// Supprime un produit (version synchrone pour compatibilité)
+        /// </summary>
+        [Obsolete("Utiliser DeleteProductAsync pour une validation complète des contraintes métier")]
         public static bool DeleteProduct(string sku)
         {
             var product = GetProductBySku(sku);
@@ -83,6 +125,206 @@ namespace Nordik_Adventure_PGI.Services
                 return _products.Remove(product);
             }
             return false;
+        }
+
+        // ===== NOUVELLES RÈGLES MÉTIER =====
+
+        /// <summary>
+        /// Valide que les seuils de stock sont des valeurs positives
+        /// Exigence 1.3: Validation des seuils de stock positifs
+        /// </summary>
+        /// <param name="threshold">Seuil de réapprovisionnement</param>
+        /// <param name="minimumStock">Stock minimum</param>
+        /// <returns>True si les seuils sont valides</returns>
+        public static bool ValidateStockThresholds(int threshold, int minimumStock)
+        {
+            return ValidationService.ValidateStockThresholds(threshold, minimumStock);
+        }
+
+        /// <summary>
+        /// Vérifie si un produit peut être supprimé selon les contraintes métier
+        /// Exigence 1.4: Vérification des contraintes avant suppression de produit
+        /// </summary>
+        /// <param name="sku">SKU du produit</param>
+        /// <returns>True si le produit peut être supprimé</returns>
+        public static async Task<bool> CanDeleteProductAsync(string sku)
+        {
+            return await ValidationService.CanDeleteProductAsync(sku);
+        }
+
+        /// <summary>
+        /// Calcule la marge brute d'un produit selon la formule spécifiée
+        /// Exigence 2.1: Calcul de la marge brute selon la formule : ((Prix de vente − Coût d'achat) ÷ Prix de vente) × 100
+        /// </summary>
+        /// <param name="salePrice">Prix de vente</param>
+        /// <param name="costPrice">Coût d'achat</param>
+        /// <returns>Marge brute en pourcentage</returns>
+        public static decimal CalculateGrossMargin(decimal salePrice, decimal costPrice)
+        {
+            if (salePrice <= 0)
+                return 0;
+
+            return Math.Round(((salePrice - costPrice) / salePrice) * 100, 2);
+        }
+
+        /// <summary>
+        /// Calcule la marge brute d'un produit existant
+        /// Exigence 2.1: Calcul de la marge brute selon la formule spécifiée
+        /// </summary>
+        /// <param name="sku">SKU du produit</param>
+        /// <returns>Marge brute en pourcentage, ou null si le produit n'existe pas</returns>
+        public static decimal? CalculateProductGrossMargin(string sku)
+        {
+            var product = GetProductBySku(sku);
+            if (product == null)
+                return null;
+
+            return CalculateGrossMargin(product.SalePrice, product.CostPrice);
+        }
+
+        /// <summary>
+        /// Calcule la valeur totale du stock selon la formule spécifiée
+        /// Exigence 2.2: Calcul de la valeur totale du stock comme la somme de (Quantité × Coût d'achat) pour tous les produits
+        /// </summary>
+        /// <returns>Valeur totale du stock</returns>
+        public static decimal CalculateTotalStockValue()
+        {
+            try
+            {
+                var totalValue = _products.Sum(p => p.Quantity * p.CostPrice);
+                ServiceLogger.LogInfo("ProductService", "CalculateTotalStockValue", 
+                    $"Valeur totale du stock calculée: {totalValue:C}");
+                return totalValue;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("ProductService", "CalculateTotalStockValue", 
+                    "Erreur lors du calcul de la valeur totale du stock", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.CALCULATION_ERROR, 
+                    "Erreur lors du calcul de la valeur totale du stock", ex);
+            }
+        }
+
+        /// <summary>
+        /// Calcule la valeur totale du stock par catégorie
+        /// </summary>
+        /// <returns>Dictionnaire avec la valeur du stock par catégorie</returns>
+        public static Dictionary<string, decimal> CalculateStockValueByCategory()
+        {
+            try
+            {
+                var valueByCategory = _products
+                    .GroupBy(p => p.Category)
+                    .ToDictionary(
+                        g => g.Key,
+                        g => g.Sum(p => p.Quantity * p.CostPrice)
+                    );
+
+                ServiceLogger.LogInfo("ProductService", "CalculateStockValueByCategory", 
+                    $"Valeur du stock calculée pour {valueByCategory.Count} catégories");
+                return valueByCategory;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("ProductService", "CalculateStockValueByCategory", 
+                    "Erreur lors du calcul de la valeur du stock par catégorie", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.CALCULATION_ERROR, 
+                    "Erreur lors du calcul de la valeur du stock par catégorie", ex);
+            }
+        }
+
+        /// <summary>
+        /// Valide toutes les règles métier avant la création ou mise à jour d'un produit
+        /// Exigences 1.1, 1.2, 1.3: Validation complète des règles métier
+        /// </summary>
+        /// <param name="product">Produit à valider</param>
+        /// <param name="isUpdate">True si c'est une mise à jour</param>
+        /// <returns>Résultat de validation</returns>
+        public static async Task<ValidationResult> ValidateProductBusinessRulesAsync(Product product, bool isUpdate = false)
+        {
+            return await ValidationService.ValidateProductAsync(product, isUpdate);
+        }
+
+        /// <summary>
+        /// Crée un nouveau produit avec validation complète des règles métier
+        /// Exigences 1.1, 1.2, 1.3: Application de toutes les règles de validation
+        /// </summary>
+        /// <param name="product">Produit à créer</param>
+        /// <returns>True si le produit a été créé avec succès</returns>
+        public static async Task<bool> CreateProductAsync(Product product)
+        {
+            try
+            {
+                // Valider toutes les règles métier
+                var validationResult = await ValidateProductBusinessRulesAsync(product, false);
+                if (!validationResult.IsValid)
+                {
+                    ServiceLogger.LogWarning("ProductService", "CreateProduct", 
+                        $"Validation échouée pour le produit {product.SKU}: {string.Join(", ", validationResult.Errors)}");
+                    return false;
+                }
+
+                // Ajouter le produit
+                _products.Add(product);
+                ServiceLogger.LogInfo("ProductService", "CreateProduct", 
+                    $"Produit {product.SKU} créé avec succès");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("ProductService", "CreateProduct", 
+                    $"Erreur lors de la création du produit {product.SKU}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.BUSINESS_RULE_VIOLATION, 
+                    "Erreur lors de la création du produit", ex);
+            }
+        }
+
+        /// <summary>
+        /// Met à jour un produit avec validation complète des règles métier
+        /// Exigences 1.1, 1.2, 1.3: Application de toutes les règles de validation
+        /// </summary>
+        /// <param name="product">Produit à mettre à jour</param>
+        /// <returns>True si le produit a été mis à jour avec succès</returns>
+        public static async Task<bool> UpdateProductAsync(Product product)
+        {
+            try
+            {
+                // Valider toutes les règles métier
+                var validationResult = await ValidateProductBusinessRulesAsync(product, true);
+                if (!validationResult.IsValid)
+                {
+                    ServiceLogger.LogWarning("ProductService", "UpdateProduct", 
+                        $"Validation échouée pour le produit {product.SKU}: {string.Join(", ", validationResult.Errors)}");
+                    return false;
+                }
+
+                // Mettre à jour le produit
+                var existingProduct = GetProductBySku(product.SKU);
+                if (existingProduct != null)
+                {
+                    existingProduct.Name = product.Name;
+                    existingProduct.Category = product.Category;
+                    existingProduct.Supplier = product.Supplier;
+                    existingProduct.SalePrice = product.SalePrice;
+                    existingProduct.CostPrice = product.CostPrice;
+                    existingProduct.Threshold = product.Threshold;
+                    existingProduct.MinimumStock = product.MinimumStock;
+                    existingProduct.Status = product.Status;
+                    existingProduct.LastUpdated = DateTime.Now;
+                    
+                    ServiceLogger.LogInfo("ProductService", "UpdateProduct", 
+                        $"Produit {product.SKU} mis à jour avec succès");
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                ServiceLogger.LogError("ProductService", "UpdateProduct", 
+                    $"Erreur lors de la mise à jour du produit {product.SKU}", ex);
+                throw new ServiceException(ServiceException.ErrorCodes.BUSINESS_RULE_VIOLATION, 
+                    "Erreur lors de la mise à jour du produit", ex);
+            }
         }
 
         // ===== MÉTHODES DE RECHERCHE ET FILTRAGE AVANCÉES =====
@@ -137,7 +379,7 @@ namespace Nordik_Adventure_PGI.Services
         /// </summary>
         public static List<Product> GetLowStockProducts()
         {
-            return _products.Where(p => p.IsLowStock && p.Status != ProductStatus.Discontinued).ToList();
+            return _products.Where(p => p.IsLowStock && p.Status != ProductStatus.Discontinué).ToList();
         }
 
         /// <summary>
@@ -145,7 +387,7 @@ namespace Nordik_Adventure_PGI.Services
         /// </summary>
         public static List<Product> GetOutOfStockProducts()
         {
-            return _products.Where(p => p.Quantity == 0 && p.Status != ProductStatus.Discontinued).ToList();
+            return _products.Where(p => p.Quantity == 0 && p.Status != ProductStatus.Discontinué).ToList();
         }
 
         /// <summary>
@@ -345,17 +587,10 @@ namespace Nordik_Adventure_PGI.Services
         /// </summary>
         private static void UpdateProductStatus(Product product)
         {
-            if (product.Quantity == 0)
+            // Avec les nouveaux statuts, on ne change que si le produit n'est pas discontinué
+            if (product.Status != ProductStatus.Discontinué)
             {
-                product.Status = ProductStatus.OutOfStock;
-            }
-            else if (product.Quantity <= product.Threshold)
-            {
-                product.Status = ProductStatus.PendingRestock;
-            }
-            else if (product.Status != ProductStatus.Active && product.Status != ProductStatus.Discontinued)
-            {
-                product.Status = ProductStatus.Active;
+                product.Status = ProductStatus.Actif;
             }
         }
 
@@ -549,15 +784,15 @@ namespace Nordik_Adventure_PGI.Services
         public static List<Product> GetProductsNeedingRestock()
         {
             return _products
-                .Where(p => p.Status == ProductStatus.OutOfStock || 
-                           (p.Status == ProductStatus.PendingRestock && p.IsLowStock))
+                .Where(p => p.Status == ProductStatus.Actif && p.IsLowStock)
                 .OrderBy(p => p.Quantity)
                 .ToList();
         }
 
         /// <summary>
-        /// Calcule la valeur totale du stock
+        /// Calcule la valeur totale du stock (méthode héritée)
         /// </summary>
+        [Obsolete("Utiliser CalculateTotalStockValue() pour une gestion d'erreur complète")]
         public static decimal GetTotalStockValue()
         {
             return _products.Sum(p => p.TotalStockValue);
@@ -603,7 +838,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Outdoor Gear Inc.",
                     SalePrice = 450.00m,
                     CostPrice = 300.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 },
                 new Product
                 {
@@ -615,7 +850,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Sleep Systems Ltd.",
                     SalePrice = 120.00m,
                     CostPrice = 80.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 },
                 new Product
                 {
@@ -627,7 +862,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Mountain Footwear",
                     SalePrice = 180.00m,
                     CostPrice = 120.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 },
                 new Product
                 {
@@ -639,7 +874,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Adventure Packs Co.",
                     SalePrice = 220.00m,
                     CostPrice = 150.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 },
                 new Product
                 {
@@ -651,7 +886,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Weather Protection Inc.",
                     SalePrice = 350.00m,
                     CostPrice = 230.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 },
                 new Product
                 {
@@ -663,7 +898,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Camp Kitchen Ltd.",
                     SalePrice = 85.00m,
                     CostPrice = 55.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 },
                 new Product
                 {
@@ -675,7 +910,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Bright Light Systems",
                     SalePrice = 65.00m,
                     CostPrice = 40.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 },
                 new Product
                 {
@@ -687,7 +922,7 @@ namespace Nordik_Adventure_PGI.Services
                     Supplier = "Climbing Gear Pro",
                     SalePrice = 280.00m,
                     CostPrice = 180.00m,
-                    Status = ProductStatus.Active
+                    Status = ProductStatus.Actif
                 }
             };
         }
@@ -780,6 +1015,17 @@ namespace Nordik_Adventure_PGI.Services
                     Description = "Vente - Commande express"
                 }
             };
+        }
+
+        /// <summary>
+        /// Remet à zéro les données de test (pour les tests unitaires)
+        /// </summary>
+        public static void ResetData()
+        {
+            _products.Clear();
+            _stockMovements.Clear();
+            LoadSampleProducts();
+            LoadSampleStockMovements();
         }
     }
 }
