@@ -195,40 +195,12 @@
                             <DataGridTextColumn Header="Sujet" Binding="{Binding Subject}" Width="*" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Créé par" Binding="{Binding CreatedBy}" Width="120" IsReadOnly="True"/>
-                            <DataGridTemplateColumn Header="Avis" Width="120">
+                            <DataGridTemplateColumn Header="Avis" Width="100">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel HorizontalAlignment="Center">
-                                            <!-- Alerte pour avis très faible (< 2) -->
-                                            <Border Background="#FFCDD2" 
-                                                    BorderBrush="#F44336" 
-                                                    BorderThickness="2" 
-                                                    CornerRadius="8" 
-                                                    Padding="4,2"
-                                                    Margin="0,0,0,2">
-                                                <Border.Style>
-                                                    <Style TargetType="Border">
-                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                        <Style.Triggers>
-                                                            <MultiDataTrigger>
-                                                                <MultiDataTrigger.Conditions>
-                                                                    <Condition Binding="{Binding HasRating}" Value="True"/>
-                                                                    <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=2}" Value="True"/>
-                                                                </MultiDataTrigger.Conditions>
-                                                                <Setter Property="Visibility" Value="Visible"/>
-                                                            </MultiDataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Border.Style>
-                                                <TextBlock Text="⚠️ ALERTE" 
-                                                           FontSize="9" 
-                                                           FontWeight="Bold"
-                                                           Foreground="#D32F2F"
-                                                           HorizontalAlignment="Center"/>
-                                            </Border>
-                                            
                                             <!-- Avis avec couleur selon la note -->
-                                            <Border Padding="8,4" CornerRadius="15" Margin="2">
+                                            <Border Padding="8,4" CornerRadius="15">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
                                                         <Setter Property="Background" Value="#E8F5E8"/>
@@ -250,7 +222,7 @@
                                                                 <Setter Property="BorderBrush" Value="#F44336"/>
                                                                 <Setter Property="BorderThickness" Value="2"/>
                                                             </MultiDataTrigger>
-                                                            <!-- Avis moyen (2-3) -->
+                                                            <!-- Avis moyen (2-3.9) -->
                                                             <MultiDataTrigger>
                                                                 <MultiDataTrigger.Conditions>
                                                                     <Condition Binding="{Binding HasRating}" Value="True"/>
@@ -263,41 +235,63 @@
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Border.Style>
-                                                <TextBlock Text="{Binding RatingDisplay}" 
-                                                           FontSize="11" 
-                                                           FontWeight="Medium"
-                                                           HorizontalAlignment="Center">
-                                                    <TextBlock.Style>
-                                                        <Style TargetType="TextBlock">
-                                                            <Setter Property="Foreground" Value="#2E7D32"/>
-                                                            <Style.Triggers>
-                                                                <!-- Pas d'avis -->
-                                                                <DataTrigger Binding="{Binding HasRating}" Value="False">
-                                                                    <Setter Property="Foreground" Value="#757575"/>
-                                                                </DataTrigger>
-                                                                <!-- Avis négatif -->
-                                                                <MultiDataTrigger>
-                                                                    <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding HasRating}" Value="True"/>
-                                                                        <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=2}" Value="True"/>
-                                                                    </MultiDataTrigger.Conditions>
-                                                                    <Setter Property="Foreground" Value="#D32F2F"/>
-                                                                    <Setter Property="FontWeight" Value="Bold"/>
-                                                                </MultiDataTrigger>
-                                                                <!-- Avis moyen -->
-                                                                <MultiDataTrigger>
-                                                                    <MultiDataTrigger.Conditions>
-                                                                        <Condition Binding="{Binding HasRating}" Value="True"/>
-                                                                        <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=2}" Value="False"/>
-                                                                        <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=4}" Value="True"/>
-                                                                    </MultiDataTrigger.Conditions>
-                                                                    <Setter Property="Foreground" Value="#F57C00"/>
-                                                                    <Setter Property="FontWeight" Value="Medium"/>
-                                                                </MultiDataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </TextBlock.Style>
-                                                </TextBlock>
+                                                
+                                                <!-- Contenu du Border avec emoji conditionnel -->
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                    <!-- Emoji d'alerte pour avis faible (< 2) -->
+                                                    <TextBlock FontSize="12" Margin="0,0,3,0">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Text" Value=""/>
+                                                                <Style.Triggers>
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding HasRating}" Value="True"/>
+                                                                            <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=2}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Text" Value="⚠️"/>
+                                                                    </MultiDataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    
+                                                    <!-- Note -->
+                                                    <TextBlock Text="{Binding RatingDisplay}" 
+                                                               FontSize="11" 
+                                                               FontWeight="Medium">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#2E7D32"/>
+                                                                <Style.Triggers>
+                                                                    <!-- Pas d'avis -->
+                                                                    <DataTrigger Binding="{Binding HasRating}" Value="False">
+                                                                        <Setter Property="Foreground" Value="#757575"/>
+                                                                    </DataTrigger>
+                                                                    <!-- Avis négatif -->
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding HasRating}" Value="True"/>
+                                                                            <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=2}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Foreground" Value="#D32F2F"/>
+                                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                                    </MultiDataTrigger>
+                                                                    <!-- Avis moyen -->
+                                                                    <MultiDataTrigger>
+                                                                        <MultiDataTrigger.Conditions>
+                                                                            <Condition Binding="{Binding HasRating}" Value="True"/>
+                                                                            <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=2}" Value="False"/>
+                                                                            <Condition Binding="{Binding Rating, Converter={x:Static local:RatingComparisonConverter.Instance}, ConverterParameter=4}" Value="True"/>
+                                                                        </MultiDataTrigger.Conditions>
+                                                                        <Setter Property="Foreground" Value="#F57C00"/>
+                                                                        <Setter Property="FontWeight" Value="Medium"/>
+                                                                    </MultiDataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
                                             </Border>
                                         </StackPanel>
                                     </DataTemplate>
