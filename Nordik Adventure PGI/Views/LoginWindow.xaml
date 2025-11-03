@@ -1,0 +1,168 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nordik Adventures PGI - Connexion" 
+        Height="750" Width="500"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border Background="{StaticResource PrimaryBackgroundBrush}" 
+            CornerRadius="20" 
+            Padding="50">
+        <Border.Effect>
+            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                              BlurRadius="20" 
+                              ShadowDepth="5" 
+                              Opacity="0.4"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- En-tête avec logo et fermeture -->
+            <Grid Grid.Row="0" Margin="0,0,0,40">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                    <TextBlock Text="🏔️" 
+                               FontSize="50" 
+                               HorizontalAlignment="Center" 
+                               Margin="0,0,0,10"/>
+                    
+                    <TextBlock Text="Nordik Adventures" 
+                               Style="{StaticResource NordikHeading2Style}"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,5"/>
+                    
+                    <TextBlock Text="PGI - Système de Gestion" 
+                               Style="{StaticResource NordikCaptionStyle}"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+                
+                <Button Grid.Column="1" 
+                        Content="✕" 
+                        Click="Close_Click"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        FontSize="16"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        Cursor="Hand"
+                        Width="25"
+                        Height="25"
+                        VerticalAlignment="Top"/>
+            </Grid>
+
+            <!-- Formulaire de connexion -->
+            <Border Grid.Row="1" 
+                    Background="{StaticResource SecondaryBackgroundBrush}"
+                    CornerRadius="15"
+                    Padding="30"
+                    Margin="0,0,0,20">
+                <Border.Effect>
+                    <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                      BlurRadius="8" 
+                                      ShadowDepth="2" 
+                                      Opacity="0.2"/>
+                </Border.Effect>
+                
+                <StackPanel>
+                    <TextBlock Text="🔐 Connexion" 
+                               Style="{StaticResource NordikHeading3Style}"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,30"/>
+
+                    <!-- Nom d'utilisateur -->
+                    <TextBlock Text="Utilisateur" 
+                               Style="{StaticResource NordikLabelStyle}"
+                               Margin="0,0,0,5"/>
+                    <TextBox x:Name="UsernameTextBox"
+                             Style="{StaticResource NordikTextBoxStyle}"
+                             Text="admin"
+                             Margin="0,0,0,20"/>
+
+                    <!-- Mot de passe -->
+                    <TextBlock Text="Mot de passe" 
+                               Style="{StaticResource NordikLabelStyle}"
+                               Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="PasswordBox"
+                                 FontFamily="{StaticResource NordikFontFamily}"
+                                 FontSize="14"
+                                 Height="35"
+                                 Padding="10,8"
+                                 Background="White"
+                                 BorderBrush="{StaticResource InterfaceElementsBrush}"
+                                 BorderThickness="1"
+                                 Margin="0,0,0,25">
+                        <PasswordBox.Style>
+                            <Style TargetType="PasswordBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="PasswordBox">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="8">
+                                                <ScrollViewer x:Name="PART_ContentHost" 
+                                                              Margin="0"
+                                                              Padding="{TemplateBinding Padding}"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsFocused" Value="True">
+                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentColorBrush}"/>
+                                                    <Setter Property="BorderThickness" Value="2"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </PasswordBox.Style>
+                    </PasswordBox>
+
+                 
+
+                    <!-- Bouton de connexion -->
+                    <Button Content="🚀 Se connecter" 
+                            Click="Login_Click"
+                            Style="{StaticResource NordikButtonStyle}"
+                            Height="45"
+                            FontSize="15"
+                            FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Pied de page -->
+            <StackPanel Grid.Row="2" 
+                        HorizontalAlignment="Center"
+                        Margin="0,25,0,0">
+                <TextBlock Text="Aventures • Gestion • Performance" 
+                           Style="{StaticResource NordikCaptionStyle}"
+                           HorizontalAlignment="Center"
+                           FontStyle="Italic"
+                           Margin="0,0,0,5"/>
+                <TextBlock Text="© 2025 Nordik Adventures" 
+                           Style="{StaticResource NordikCaptionStyle}"
+                           HorizontalAlignment="Center"
+                           Opacity="0.7"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

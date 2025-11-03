@@ -1,0 +1,329 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.AddInvoiceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter une Facture - Nordik Adventures PGI"
+        Height="700" Width="800"
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource NordikDialogStyle}"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="30">
+            <StackPanel>
+                
+                <!-- En-tête -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="16"
+                        Padding="25"
+                        Margin="0,0,0,25">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="8" 
+                                          ShadowDepth="2" 
+                                          Opacity="0.3"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="📄 Nouvelle Facture" 
+                                   Style="{StaticResource NordikHeading2Style}"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Créez une nouvelle facture pour vos clients" 
+                                   Style="{StaticResource NordikBodyTextSecondaryStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Informations Client -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="6" 
+                                          ShadowDepth="1" 
+                                          Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="👤 Informations Client" 
+                                   Style="{StaticResource NordikHeading3Style}"
+                                   Margin="0,0,0,15"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Client -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="Client *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="ClientComboBox" 
+                                          Style="{StaticResource NordikComboBoxStyle}"
+                                          IsEditable="True">
+                                    <ComboBoxItem Content="Aventures Nordiques SARL"/>
+                                    <ComboBoxItem Content="Expéditions Polaires Inc."/>
+                                    <ComboBoxItem Content="Randonnées Extrêmes Ltd"/>
+                                    <ComboBoxItem Content="Camping Sauvage Co."/>
+                                    <ComboBoxItem Content="Sports d'Hiver Pro"/>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <!-- Numéro de facture -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="N° Facture *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="InvoiceNumberTextBox" 
+                                         Style="{StaticResource NordikTextBoxStyle}"
+                                         Text="FAC-2025-001"/>
+                            </StackPanel>
+                            
+                            <!-- Date de facture -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="Date de Facture *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <DatePicker x:Name="InvoiceDatePicker" 
+                                            FontFamily="{StaticResource NordikFontFamily}"
+                                            FontSize="14"
+                                            Height="35"
+                                            SelectedDate="{x:Static sys:DateTime.Today}"
+                                            xmlns:sys="clr-namespace:System;assembly=mscorlib"/>
+                            </StackPanel>
+                            
+                            <!-- Date d'échéance -->
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="Date d'Échéance *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <DatePicker x:Name="DueDatePicker" 
+                                            FontFamily="{StaticResource NordikFontFamily}"
+                                            FontSize="14"
+                                            Height="35"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Articles/Services -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="6" 
+                                          ShadowDepth="1" 
+                                          Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBlock Text="🛍️ Articles et Services" 
+                                       Style="{StaticResource NordikHeading3Style}"/>
+                            
+                            <Button Grid.Column="1" 
+                                    Content="➕ Ajouter Article"
+                                    Style="{StaticResource NordikSecondaryButtonStyle}"
+                                    Click="AddItem_Click"/>
+                        </Grid>
+                        
+                        <!-- En-tête du tableau -->
+                        <Border Background="{StaticResource AccentColorBrush}"
+                                CornerRadius="8,8,0,0"
+                                Padding="15,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="60"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBlock Grid.Column="0" 
+                                           Text="Description" 
+                                           FontWeight="Bold" 
+                                           Foreground="White"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="1" 
+                                           Text="Quantité" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="2" 
+                                           Text="Prix Unitaire" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="3" 
+                                           Text="Total" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
+                                
+                                <TextBlock Grid.Column="4" 
+                                           Text="🗑️" 
+                                           FontWeight="Bold" 
+                                           Foreground="White" 
+                                           HorizontalAlignment="Center"
+                                           FontSize="14"/>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Liste des articles avec scroll -->
+                        <Border Background="White"
+                                BorderBrush="{StaticResource InterfaceElementsBrush}"
+                                BorderThickness="1,0,1,1"
+                                CornerRadius="0,0,8,8"
+                                Height="200">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                                          HorizontalScrollBarVisibility="Disabled">
+                                <ListView x:Name="ItemsListView"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Padding="15,12"
+                                                    BorderBrush="{StaticResource InterfaceElementsBrush}"
+                                                    BorderThickness="0,0,0,1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="300"/>
+                                                        <ColumnDefinition Width="100"/>
+                                                        <ColumnDefinition Width="120"/>
+                                                        <ColumnDefinition Width="120"/>
+                                                        <ColumnDefinition Width="60"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    
+                                                    <TextBlock Grid.Column="0" 
+                                                               Text="{Binding Description}" 
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               FontWeight="Medium"/>
+                                                    
+                                                    <TextBlock Grid.Column="1" 
+                                                               Text="{Binding Quantity}" 
+                                                               HorizontalAlignment="Center" 
+                                                               VerticalAlignment="Center"
+                                                               FontSize="14"/>
+                                                    
+                                                    <TextBlock Grid.Column="2" 
+                                                               Text="{Binding UnitPrice, StringFormat='{}{0:C}'}" 
+                                                               HorizontalAlignment="Center" 
+                                                               VerticalAlignment="Center"
+                                                               FontSize="14"/>
+                                                    
+                                                    <TextBlock Grid.Column="3" 
+                                                               Text="{Binding Total, StringFormat='{}{0:C}'}" 
+                                                               HorizontalAlignment="Center" 
+                                                               VerticalAlignment="Center" 
+                                                               FontWeight="Bold"
+                                                               FontSize="14"
+                                                               Foreground="{StaticResource AccentColorBrush}"/>
+                                                    
+                                                    <Button Grid.Column="4" 
+                                                            Content="🗑️" 
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Padding="8"
+                                                            Cursor="Hand"
+                                                            Click="RemoveItem_Click"
+                                                            Tag="{Binding}"
+                                                            ToolTip="Supprimer cet article"
+                                                            HorizontalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Totaux -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,25">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="6" 
+                                          ShadowDepth="1" 
+                                          Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="💰 Récapitulatif" 
+                                   Style="{StaticResource NordikHeading3Style}"
+                                   Margin="0,0,0,15"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Sous-total HT :" Style="{StaticResource NordikBodyTextStyle}" Margin="0,5"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="SubtotalTextBlock" Text="0,00 €" Style="{StaticResource NordikBodyTextStyle}" HorizontalAlignment="Right" Margin="0,5"/>
+                            
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="TVA (20%) :" Style="{StaticResource NordikBodyTextStyle}" Margin="0,5"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TaxTextBlock" Text="0,00 €" Style="{StaticResource NordikBodyTextStyle}" HorizontalAlignment="Right" Margin="0,5"/>
+                            
+                            <Separator Grid.Row="2" Grid.ColumnSpan="2" Margin="0,10"/>
+                            
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Total TTC :" Style="{StaticResource NordikHeading3Style}" Margin="0,5"/>
+                            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="TotalTextBlock" Text="0,00 €" Style="{StaticResource NordikHeading3Style}" HorizontalAlignment="Right" Margin="0,5"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Boutons d'action -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="1" 
+                            Content="❌ Annuler"
+                            Style="{StaticResource NordikSecondaryButtonStyle}"
+                            Margin="0,0,10,0"
+                            Click="Cancel_Click"/>
+                    
+                    <Button Grid.Column="2" 
+                            Content="💾 Créer la Facture"
+                            Style="{StaticResource NordikButtonStyle}"
+                            Click="CreateInvoice_Click"/>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

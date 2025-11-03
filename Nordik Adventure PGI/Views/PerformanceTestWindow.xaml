@@ -1,0 +1,145 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.PerformanceTestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tests de Performance - Optimisations Interface"
+        Height="600" Width="800"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <ScrollViewer Padding="20">
+            <StackPanel>
+                <!-- En-tête -->
+                <TextBlock Text="🚀 Tests de Performance"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="24"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,0,0,10"/>
+                
+                <TextBlock Text="Validation des optimisations de performance et réactivité de l'interface"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="14"
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          Margin="0,0,0,30"/>
+                
+                <!-- Boutons de test -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="0"
+                           Content="🔄 Test Collections"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Margin="0,0,10,0"
+                           Click="TestCollections_Click"/>
+                    
+                    <Button Grid.Column="1"
+                           Content="🔍 Test Recherche"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Margin="0,0,10,0"
+                           Click="TestSearch_Click"/>
+                    
+                    <Button Grid.Column="2"
+                           Content="🚀 Tous les Tests"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Click="RunAllTests_Click"/>
+                </Grid>
+                
+                <!-- Zone de résultats -->
+                <Border Background="White"
+                       BorderBrush="{StaticResource InterfaceElementsBrush}"
+                       BorderThickness="1"
+                       CornerRadius="12"
+                       Padding="20"
+                       MinHeight="300">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                         BlurRadius="10"
+                                         ShadowDepth="3"
+                                         Opacity="0.2"/>
+                    </Border.Effect>
+                    
+                    <ScrollViewer>
+                        <TextBlock x:Name="ResultsTextBlock"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="12"
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  Text="Cliquez sur un bouton pour lancer les tests de performance..."
+                                  TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                </Border>
+                
+                <!-- Démonstration en temps réel -->
+                <TextBlock Text="📊 Démonstration en Temps Réel"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="18"
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,30,0,15"/>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Zone de recherche -->
+                    <Border Grid.Column="0"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="8"
+                           Padding="15"
+                           Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Recherche Optimisée"
+                                      FontWeight="SemiBold"
+                                      Margin="0,0,0,10"/>
+                            
+                            <TextBox x:Name="SearchBox"
+                                    Style="{StaticResource NordikTextBoxStyle}"
+                                    TextChanged="SearchBox_TextChanged"
+                                    Margin="0,0,0,10"/>
+                            
+                            <TextBlock x:Name="SearchResultsText"
+                                      Text="Tapez pour voir la recherche en action..."
+                                      FontSize="11"
+                                      Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Statistiques -->
+                    <Border Grid.Column="1"
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="8"
+                           Padding="15"
+                           Margin="10,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Statistiques Performance"
+                                      FontWeight="SemiBold"
+                                      Margin="0,0,0,10"/>
+                            
+                            <TextBlock x:Name="StatsText"
+                                      Text="Collections: 0 éléments&#x0a;Cache: 0 entrées&#x0a;Recherches: 0"
+                                      FontSize="11"
+                                      Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

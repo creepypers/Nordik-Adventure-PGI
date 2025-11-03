@@ -1,0 +1,102 @@
+<UserControl x:Class="Nordik_Adventure_PGI.Controls.BarChartSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="600">
+    
+    <UserControl.Resources>
+        <!-- Style pour le conteneur blob du graphique -->
+        <Style x:Key="BarChartBlobContainerStyle" TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#FAF7F3" Offset="0"/>
+                        <GradientStop Color="#F0E4D3" Offset="1"/>
+                    </RadialGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="CornerRadius" Value="25"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#DCC5B2" 
+                                    Direction="315" 
+                                    ShadowDepth="8" 
+                                    BlurRadius="15" 
+                                    Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style pour le titre du graphique -->
+        <Style x:Key="BarChartTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#4A4A4A"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <!-- Style pour les barres -->
+        <Style x:Key="BarStyle" TargetType="Rectangle">
+            <Setter Property="RadiusX" Value="4"/>
+            <Setter Property="RadiusY" Value="4"/>
+            <Setter Property="Margin" Value="2,0"/>
+        </Style>
+
+        <!-- Style pour les labels -->
+        <Style x:Key="BarLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Nunito, Inter, Poppins, Segoe UI"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="#6B6B6B"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource BarChartBlobContainerStyle}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Titre du graphique -->
+            <TextBlock Grid.Row="0" 
+                       Text="Quantités par catégorie" 
+                       Style="{StaticResource BarChartTitleStyle}"/>
+            
+            <!-- Zone du graphique -->
+            <Canvas Grid.Row="1" 
+                    x:Name="BarChartCanvas"
+                    Background="Transparent"
+                    Height="250"
+                    Margin="20,10"/>
+            
+            <!-- Axe X avec labels des catégories -->
+            <ItemsControl Grid.Row="2" 
+                         x:Name="CategoryLabels"
+                         ItemsSource="{Binding CategoryStockData}"
+                         Margin="20,10,20,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Category}" 
+                                  Style="{StaticResource BarLabelStyle}"
+                                  TextWrapping="Wrap"
+                                  MaxWidth="80"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+    </Border>
+</UserControl>

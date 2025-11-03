@@ -1,0 +1,155 @@
+<UserControl x:Class="Nordik_Adventure_PGI.Controls.CustomerRatingAlertSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="800">
+    
+    <UserControl.Resources>
+        <!-- Style pour le conteneur d'alerte -->
+        <Style x:Key="RatingAlertContainerStyle" TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <SolidColorBrush Color="#F44336" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#F44336"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#F44336" 
+                                    BlurRadius="8" 
+                                    ShadowDepth="2" 
+                                    Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Template pour chaque client avec avis faible -->
+        <DataTemplate x:Key="LowRatingCustomerTemplate">
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="15"
+                    Margin="0,5"
+                    BorderBrush="#FFCDD2"
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Icône client -->
+                    <TextBlock Grid.Column="0" 
+                             Text="👤" 
+                             FontSize="20" 
+                             VerticalAlignment="Center"
+                             Margin="0,0,15,0"/>
+
+                    <!-- Informations du client -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" 
+                                 FontWeight="SemiBold" 
+                                 FontSize="14"
+                                 Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock FontSize="12" 
+                                 Foreground="{StaticResource TextSecondaryBrush}">
+                            <Run Text="{Binding Company}"/>
+                            <Run Text=" | "/>
+                            <Run Text="{Binding Email}"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <!-- Rating -->
+                    <StackPanel Grid.Column="2" 
+                              VerticalAlignment="Center" 
+                              HorizontalAlignment="Right"
+                              Margin="15,0">
+                        <TextBlock FontSize="12" 
+                                 FontWeight="Medium"
+                                 Foreground="#D32F2F"
+                                 HorizontalAlignment="Right">
+                            <Run Text="Avis le plus faible: "/>
+                            <Run Text="{Binding LowestRating, Mode=OneWay, StringFormat='{}{0:F1}/5'}" FontWeight="Bold"/>
+                        </TextBlock>
+                        <TextBlock Text="{Binding TotalPurchases, StringFormat='Achats: {0:C}'}" 
+                                 FontSize="11" 
+                                 Foreground="{StaticResource TextSecondaryBrush}"
+                                 HorizontalAlignment="Right"/>
+                    </StackPanel>
+
+                    <!-- Action -->
+                    <Border Grid.Column="3" 
+                            Background="#F44336"
+                            CornerRadius="14"
+                            Margin="10,0,0,0">
+                        <Button Content="📞 Contacter"
+                                FontSize="11"
+                                Height="28"
+                                MinWidth="80"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Cursor="Hand"/>
+                    </Border>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource RatingAlertContainerStyle}"
+            Visibility="{Binding HasLowRatingCustomers, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- En-tête de la section d'alerte -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                <TextBlock Text="🚨" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Alerte - Clients avec Avis Faibles" 
+                             FontSize="18" 
+                             FontWeight="SemiBold"
+                             Foreground="#D32F2F"/>
+                    <TextBlock FontSize="13" 
+                             Foreground="#D32F2F">
+                        <Run Text="{Binding LowRatingCustomers, Mode=OneWay, FallbackValue=0}"/>
+                        <Run Text="client(s) avec un avis inférieur à 2/5 - Action requise"/>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Liste des clients avec avis faibles -->
+            <ScrollViewer Grid.Row="1" 
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
+                        MaxHeight="150">
+                <ItemsControl ItemsSource="{Binding Customers}"
+                            ItemTemplate="{StaticResource LowRatingCustomerTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemContainerStyle>
+                        <Style>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasLowRating, Mode=OneWay}" Value="False">
+                                    <Setter Property="UIElement.Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

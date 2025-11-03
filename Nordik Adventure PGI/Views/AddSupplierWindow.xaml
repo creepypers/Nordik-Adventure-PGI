@@ -1,0 +1,180 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.AddSupplierWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter un fournisseur"
+        Height="650" Width="550"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{StaticResource NordikDialogStyle}">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <Border Background="{StaticResource SecondaryBackgroundBrush}" 
+            CornerRadius="20" 
+            Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="{StaticResource AccentColor}" 
+                             BlurRadius="20" 
+                             ShadowDepth="5" 
+                             Opacity="0.3"/>
+        </Border.Effect>
+        
+        <Border Background="{StaticResource PrimaryBackgroundBrush}" 
+                CornerRadius="18" 
+                Margin="2" 
+                Padding="35">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- En-tête avec icône -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,25">
+                    <Border Background="{StaticResource AccentColorBrush}"
+                            Width="50" Height="50"
+                            CornerRadius="25"
+                            Margin="0,0,15,0">
+                        <TextBlock Text="🏢" 
+                                  FontSize="28"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Ajouter un fournisseur"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="24" 
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Remplissez les informations du fournisseur"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="12"
+                                  Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <!-- Formulaire -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Nom du fournisseur -->
+                        <TextBlock Text="Nom du fournisseur *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox x:Name="SupplierNameTextBox"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                Margin="0,0,0,15"/>
+                        
+                        <!-- Contact -->
+                        <TextBlock Text="Personne de contact *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox x:Name="ContactNameTextBox"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                Margin="0,0,0,15"/>
+                        
+                        <!-- Email et Téléphone sur la même ligne -->
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Email *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="EmailTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Téléphone *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="PhoneTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <!-- Adresse -->
+                        <TextBlock Text="Adresse" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox x:Name="AddressTextBox"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                Margin="0,0,0,15"/>
+                        
+                        <!-- Ville et Code postal sur la même ligne -->
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Ville" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="CityTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Code postal" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="PostalCodeTextBox"
+                                        Style="{StaticResource NordikTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <!-- Pays -->
+                        <TextBlock Text="Pays" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CountryComboBox"
+                                 Style="{StaticResource NordikComboBoxStyle}"
+                                 Margin="0,0,0,15">
+                            <ComboBoxItem Content="Canada" IsSelected="True"/>
+                            <ComboBoxItem Content="États-Unis"/>
+                            <ComboBoxItem Content="France"/>
+                            <ComboBoxItem Content="Autre"/>
+                        </ComboBox>
+                        
+                        <!-- Produits fournis -->
+                        <TextBlock Text="Produits fournis" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBlock Text="Séparez les produits par des virgules (ex: Tentes, Sacs de couchage, Lampes)"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="11"
+                                  FontStyle="Italic"
+                                  Foreground="{StaticResource TextSecondaryBrush}"
+                                  Margin="0,0,0,5"/>
+                        <TextBox x:Name="ProductsTextBox"
+                                Height="60"
+                                TextWrapping="Wrap"
+                                AcceptsReturn="True"
+                                VerticalScrollBarVisibility="Auto"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                VerticalContentAlignment="Top"
+                                Margin="0,0,0,15"/>
+                        
+                        <!-- Notes -->
+                        <TextBlock Text="Notes" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox x:Name="NotesTextBox"
+                                Height="70"
+                                TextWrapping="Wrap"
+                                AcceptsReturn="True"
+                                VerticalScrollBarVisibility="Auto"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                VerticalContentAlignment="Top"/>
+                    </StackPanel>
+                </ScrollViewer>
+                
+                <!-- Boutons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,25,0,0">
+                    <Button Content="✖ Annuler" 
+                           Click="Cancel_Click"
+                           Style="{StaticResource NordikSecondaryButtonStyle}"
+                           Width="120"/>
+                    <Button Content="✓ Ajouter" 
+                           Click="Save_Click"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Width="140"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Border>
+</Window>

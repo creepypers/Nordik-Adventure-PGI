@@ -1,0 +1,203 @@
+<Window x:Class="Nordik_Adventure_PGI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Nordik_Adventure_PGI"
+        mc:Ignorable="d"
+        Title="Nordik Adventures PGI - Système de gestion intégré" 
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="1024" MinHeight="768">
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}" 
+                BorderBrush="{StaticResource InterfaceElementsBrush}" 
+                BorderThickness="0,0,0,1" 
+                Padding="30,20">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock Text="🏔️ Nordik Adventures PGI" 
+                           Style="{StaticResource NordikHeading1Style}" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,10"/>
+                <TextBlock Text="Système de gestion intégré pour le commerce de plein air" 
+                           Style="{StaticResource NordikBodyTextSecondaryStyle}" 
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" 
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="40">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="900">
+                
+                <!-- Title -->
+                <TextBlock Text="Modules disponibles" 
+                           Style="{StaticResource NordikHeading2Style}" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,30"/>
+                
+                <!-- Modules Grid -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Module Gestion des Stocks -->
+                    <Border Grid.Column="0"
+                            Background="{StaticResource SecondaryBackgroundBrush}" 
+                            Padding="30" 
+                            CornerRadius="15">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#DCC5B2" BlurRadius="10" ShadowDepth="3" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="📦" 
+                                       FontSize="48" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock Text="Gestion des Stocks" 
+                                       Style="{StaticResource NordikHeading3Style}" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <Button Content="Ouvrir le module" 
+                                    Click="OpenStockDashboard_Click"
+                                    Background="{StaticResource AccentBrush}"
+                                    Foreground="White"
+                                    Padding="15,10"
+                                    BorderThickness="0"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    MinWidth="200"
+                                    Cursor="Hand">
+                                <Button.Effect>
+                                    <DropShadowEffect Color="#D9A299" BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                                </Button.Effect>
+                            </Button>
+                            
+                            <TextBlock Text="Inventaire • Produits • Fournisseurs • Mouvements • Réapprovisionnement" 
+                                       Style="{StaticResource NordikBodyTextSecondaryStyle}" 
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,15,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Module Gestion Financière -->
+                    <Border Grid.Column="2"
+                            Background="{StaticResource SecondaryBackgroundBrush}" 
+                            Padding="30" 
+                            CornerRadius="15">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#DCC5B2" BlurRadius="10" ShadowDepth="3" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="💰" 
+                                       FontSize="48" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock Text="Gestion Financière" 
+                                       Style="{StaticResource NordikHeading3Style}" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <Button Content="Ouvrir le module" 
+                                    Click="OpenFinancialDashboard_Click"
+                                    Background="{StaticResource AccentBrush}"
+                                    Foreground="White"
+                                    Padding="15,10"
+                                    BorderThickness="0"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    MinWidth="200"
+                                    Cursor="Hand">
+                                <Button.Effect>
+                                    <DropShadowEffect Color="#D9A299" BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                                </Button.Effect>
+                            </Button>
+                            
+                            <TextBlock Text="Ventes • Factures • Paiements • Achats • Comptabilité" 
+                                       Style="{StaticResource NordikBodyTextSecondaryStyle}" 
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,15,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Module CRM -->
+                    <Border Grid.Column="4"
+                            Background="{StaticResource SecondaryBackgroundBrush}" 
+                            Padding="30" 
+                            CornerRadius="15">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#DCC5B2" BlurRadius="10" ShadowDepth="3" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="👥" 
+                                       FontSize="48" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock Text="Gestion CRM" 
+                                       Style="{StaticResource NordikHeading3Style}" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <Button Content="Ouvrir le module" 
+                                    Click="OpenCRMDashboard_Click"
+                                    Background="{StaticResource AccentBrush}"
+                                    Foreground="White"
+                                    Padding="15,10"
+                                    BorderThickness="0"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    MinWidth="200"
+                                    Cursor="Hand">
+                                <Button.Effect>
+                                    <DropShadowEffect Color="#D9A299" BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+                                </Button.Effect>
+                            </Button>
+                            
+                            <TextBlock Text="Clients • Interactions • Rapports • Suivi" 
+                                       Style="{StaticResource NordikBodyTextSecondaryStyle}" 
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,15,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="{StaticResource SecondaryBackgroundBrush}" 
+                BorderBrush="{StaticResource InterfaceElementsBrush}" 
+                BorderThickness="0,1,0,0" 
+                Padding="20,15">
+            <TextBlock Text="© 2024 Nordik Adventures - Système de gestion intégré pour le commerce de plein air" 
+                       Style="{StaticResource NordikBodyTextSecondaryStyle}" 
+                       HorizontalAlignment="Center" 
+                       FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>

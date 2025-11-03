@@ -1,0 +1,237 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.AddMarketingCampaignWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter une Campagne Marketing - Nordik Adventures PGI"
+        Height="650" Width="700"
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource NordikDialogStyle}"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="30">
+            <StackPanel>
+                
+                <!-- En-tête -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="16"
+                        Padding="25"
+                        Margin="0,0,0,25">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="8" 
+                                          ShadowDepth="2" 
+                                          Opacity="0.3"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="📢 Nouvelle Campagne Marketing" 
+                                   Style="{StaticResource NordikHeading2Style}"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Créez une nouvelle campagne publicitaire pour Nordik Adventures" 
+                                   Style="{StaticResource NordikBodyTextSecondaryStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Informations Générales -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="6" 
+                                          ShadowDepth="1" 
+                                          Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="📝 Informations Générales" 
+                                   Style="{StaticResource NordikHeading3Style}"
+                                   Margin="0,0,0,15"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Nom de la campagne -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="Nom de la Campagne *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="CampaignNameTextBox" 
+                                         Style="{StaticResource NordikTextBoxStyle}"
+                                         Text=""/>
+                            </StackPanel>
+                            
+                            <!-- Type de campagne -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="Type de Campagne *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="CampaignTypeComboBox" 
+                                          Style="{StaticResource NordikComboBoxStyle}">
+                                    <ComboBoxItem Content="Réseaux Sociaux" IsSelected="True"/>
+                                    <ComboBoxItem Content="Google Ads"/>
+                                    <ComboBoxItem Content="Email Marketing"/>
+                                    <ComboBoxItem Content="Affichage Web"/>
+                                    <ComboBoxItem Content="Influenceurs"/>
+                                    <ComboBoxItem Content="Presse/Médias"/>
+                                </ComboBox>
+                            </StackPanel>
+                            
+                            <!-- Description -->
+                            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,15">
+                                <TextBlock Text="Description" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="DescriptionTextBox" 
+                                         Style="{StaticResource NordikTextBoxStyle}"
+                                         Height="80"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto"/>
+                            </StackPanel>
+                            
+                            <!-- Statut -->
+                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Statut Initial *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="StatusComboBox" 
+                                          Style="{StaticResource NordikComboBoxStyle}">
+                                    <ComboBoxItem Content="Brouillon" IsSelected="True"/>
+                                    <ComboBoxItem Content="Active"/>
+                                    <ComboBoxItem Content="En pause"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Budget et Objectifs -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="6" 
+                                          ShadowDepth="1" 
+                                          Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="💰 Budget et Objectifs" 
+                                   Style="{StaticResource NordikHeading3Style}"
+                                   Margin="0,0,0,15"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Budget -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="Budget Total (€) *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="BudgetTextBox" 
+                                         Style="{StaticResource NordikTextBoxStyle}"
+                                         Text="5000"/>
+                            </StackPanel>
+                            
+                            <!-- Objectif conversions -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="Objectif Conversions" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="ConversionsTargetTextBox" 
+                                         Style="{StaticResource NordikTextBoxStyle}"
+                                         Text="100"/>
+                            </StackPanel>
+                            
+                            <!-- Durée -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Durée (jours)" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="DurationTextBox" 
+                                         Style="{StaticResource NordikTextBoxStyle}"
+                                         Text="30"/>
+                            </StackPanel>
+                            
+                            <!-- Public cible -->
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="Public Cible" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="TargetAudienceComboBox" 
+                                          Style="{StaticResource NordikComboBoxStyle}">
+                                    <ComboBoxItem Content="Aventuriers 25-45 ans" IsSelected="True"/>
+                                    <ComboBoxItem Content="Familles avec enfants"/>
+                                    <ComboBoxItem Content="Sportifs extrêmes"/>
+                                    <ComboBoxItem Content="Touristes internationaux"/>
+                                    <ComboBoxItem Content="Entreprises (team building)"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Canaux et Plateformes -->
+                <Border Background="{StaticResource SecondaryBackgroundBrush}"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,0,0,25">
+                    <Border.Effect>
+                        <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
+                                          BlurRadius="6" 
+                                          ShadowDepth="1" 
+                                          Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="📱 Canaux et Plateformes" 
+                                   Style="{StaticResource NordikHeading3Style}"
+                                   Margin="0,0,0,15"/>
+                        
+                        <TextBlock Text="Sélectionnez les plateformes pour votre campagne :" 
+                                   Style="{StaticResource NordikBodyTextStyle}"
+                                   Margin="0,0,0,10"/>
+                        
+                        <WrapPanel>
+                            <CheckBox x:Name="FacebookCheckBox" Content="📘 Facebook" Margin="0,0,15,10" IsChecked="True"/>
+                            <CheckBox x:Name="InstagramCheckBox" Content="📷 Instagram" Margin="0,0,15,10" IsChecked="True"/>
+                            <CheckBox x:Name="GoogleCheckBox" Content="🔍 Google Ads" Margin="0,0,15,10"/>
+                            <CheckBox x:Name="YouTubeCheckBox" Content="📺 YouTube" Margin="0,0,15,10"/>
+                            <CheckBox x:Name="LinkedInCheckBox" Content="💼 LinkedIn" Margin="0,0,15,10"/>
+                            <CheckBox x:Name="EmailCheckBox" Content="📧 Email" Margin="0,0,15,10"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Boutons d'action -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="1" 
+                            Content="❌ Annuler"
+                            Style="{StaticResource NordikSecondaryButtonStyle}"
+                            Margin="0,0,10,0"
+                            Click="Cancel_Click"/>
+                    
+                    <Button x:Name="CreateCampaignButton"
+                            Grid.Column="2" 
+                            Content="🚀 Créer la Campagne"
+                            Style="{StaticResource NordikButtonStyle}"
+                            Click="CreateCampaign_Click"/>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

@@ -1,0 +1,42 @@
+<UserControl x:Class="Nordik_Adventure_PGI.Controls.SummaryCardsSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Nordik_Adventure_PGI.Controls">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Border Background="Transparent" Padding="0">
+        <UniformGrid Rows="1" Columns="3" Margin="0">
+            <UniformGrid.Resources>
+                <Style TargetType="local:BlobCard">
+                    <Setter Property="Margin" Value="10"/>
+                    <Setter Property="Height" Value="120"/>
+                </Style>
+            </UniformGrid.Resources>
+            
+            <!-- Carte Valeur totale du stock -->
+            <local:BlobCard 
+                Title="Valeur totale du stock" 
+                Value="{Binding DashboardSummary.TotalStockValue, Mode=OneWay, StringFormat='{}{0:C}'}"
+                Icon="💰"/>
+            
+            <!-- Carte Produits à réapprovisionner -->
+            <local:BlobCard 
+                Title="Produits à réapprovisionner" 
+                Value="{Binding DashboardSummary.ProductsToRestock, Mode=OneWay}"
+                Icon="⚠️"/>
+            
+            <!-- Carte Fournisseurs actifs -->
+            <local:BlobCard 
+                Title="Fournisseurs actifs" 
+                Value="{Binding DashboardSummary.ActiveSuppliers, Mode=OneWay}"
+                Icon="🏢"/>
+        </UniformGrid>
+    </Border>
+</UserControl>

@@ -1,0 +1,882 @@
+<UserControl x:Class="Nordik_Adventure_PGI.Views.Pages.FinancialOverviewPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Nordik_Adventure_PGI.Controls">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <Grid Background="{StaticResource PrimaryBackgroundBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
+            <StackPanel>
+                <!-- Titre principal -->
+                <TextBlock Text="📊 Vue d'Ensemble Financière"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="28"
+                          FontWeight="Bold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,0,0,10"/>
+                
+                <TextBlock Text="Dashboard global intégrant finances, stocks et CRM"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="14"
+                          Foreground="{StaticResource TextSecondaryBrush}"
+                          Margin="0,0,0,30"/>
+
+                <!-- KPI Principaux -->
+                <Grid Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="200"/>
+                        <ColumnDefinition Width="*" MinWidth="200"/>
+                        <ColumnDefinition Width="*" MinWidth="200"/>
+                        <ColumnDefinition Width="*" MinWidth="200"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <controls:BlobCard Grid.Column="0"
+                                      Icon="💰"
+                                      Title="Chiffre d'Affaires"
+                                      Value="{Binding TotalRevenue, StringFormat='{}{0:C}'}"
+                                      CardMinWidth="180"
+                                      CardMaxWidth="280"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="140"
+                                      Margin="0,0,5,0"/>
+                    
+                    <controls:BlobCard Grid.Column="1"
+                                      Icon="📊"
+                                      Title="Profit Net"
+                                      Value="{Binding NetProfit, StringFormat='{}{0:C}'}"
+                                      CardMinWidth="180"
+                                      CardMaxWidth="280"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="140"
+                                      Margin="2.5,0,2.5,0"/>
+                    
+                    <controls:BlobCard Grid.Column="2"
+                                      Icon="📦"
+                                      Title="Valeur Stock"
+                                      Value="{Binding StockValue, StringFormat='{}{0:C}'}"
+                                      CardMinWidth="180"
+                                      CardMaxWidth="280"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="140"
+                                      Margin="2.5,0,2.5,0"/>
+                    
+                    <controls:BlobCard Grid.Column="3"
+                                      Icon="👥"
+                                      Title="Clients Actifs"
+                                      Value="{Binding ActiveCustomers}"
+                                      CardMinWidth="180"
+                                      CardMaxWidth="280"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="140"
+                                      Margin="5,0,0,0"/>
+                </Grid>
+
+                <!-- Section Performance Financière -->
+                <TextBlock Text="💸 Performance Financière"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="20"
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,0,0,15"/>
+
+                <Grid Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Line Chart - Sales Over Time -->
+                    <Border Grid.Column="0" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="0,0,10,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="📈 Ventes dans le Temps"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="16"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Line Chart Simulation -->
+                            <Canvas Height="180" Background="{StaticResource SecondaryBackgroundBrush}" 
+                                   ClipToBounds="True">
+                                <Polyline Points="10,160 40,140 70,120 100,100 130,80 160,60 190,40 220,30 250,20"
+                                         Stroke="{StaticResource AccentColorBrush}"
+                                         StrokeThickness="3"
+                                         Fill="Transparent"/>
+                                <!-- Points de données -->
+                                <Ellipse Canvas.Left="8" Canvas.Top="158" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="38" Canvas.Top="138" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="68" Canvas.Top="118" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="98" Canvas.Top="98" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="128" Canvas.Top="78" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="158" Canvas.Top="58" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="188" Canvas.Top="38" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="218" Canvas.Top="28" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="248" Canvas.Top="18" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                            </Canvas>
+                            <TextBlock Text="Tendance: +12.5% ce mois"
+                                      FontSize="13"
+                                      Foreground="{StaticResource AccentColorBrush}"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Bar Chart - Revenue vs Expenses -->
+                    <Border Grid.Column="1" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="5,0,5,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="📊 Revenus vs Dépenses"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="16"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Bar Chart Simulation -->
+                            <Grid Height="180">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <!-- Revenus (barres bleues) -->
+                                <Rectangle Grid.Column="0" Height="120" Fill="{StaticResource AccentColorBrush}" 
+                                          VerticalAlignment="Bottom" Margin="2,0,1,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="1" Height="140" Fill="{StaticResource AccentColorBrush}" 
+                                          VerticalAlignment="Bottom" Margin="2,0,1,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="2" Height="100" Fill="{StaticResource AccentColorBrush}" 
+                                          VerticalAlignment="Bottom" Margin="2,0,1,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="3" Height="160" Fill="{StaticResource AccentColorBrush}" 
+                                          VerticalAlignment="Bottom" Margin="2,0,1,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="4" Height="130" Fill="{StaticResource AccentColorBrush}" 
+                                          VerticalAlignment="Bottom" Margin="2,0,1,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="5" Height="150" Fill="{StaticResource AccentColorBrush}" 
+                                          VerticalAlignment="Bottom" Margin="2,0,1,0" RadiusX="2" RadiusY="2"/>
+                                
+                                <!-- Dépenses (barres rouges) -->
+                                <Rectangle Grid.Column="0" Height="80" Fill="#FF6B6B" 
+                                          VerticalAlignment="Bottom" Margin="1,0,2,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="1" Height="90" Fill="#FF6B6B" 
+                                          VerticalAlignment="Bottom" Margin="1,0,2,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="2" Height="70" Fill="#FF6B6B" 
+                                          VerticalAlignment="Bottom" Margin="1,0,2,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="3" Height="100" Fill="#FF6B6B" 
+                                          VerticalAlignment="Bottom" Margin="1,0,2,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="4" Height="85" Fill="#FF6B6B" 
+                                          VerticalAlignment="Bottom" Margin="1,0,2,0" RadiusX="2" RadiusY="2"/>
+                                <Rectangle Grid.Column="5" Height="95" Fill="#FF6B6B" 
+                                          VerticalAlignment="Bottom" Margin="1,0,2,0" RadiusX="2" RadiusY="2"/>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                                <Rectangle Width="14" Height="10" Fill="{StaticResource AccentColorBrush}" Margin="0,0,6,0"/>
+                                <TextBlock Text="Revenus" FontSize="12" Margin="0,0,15,0"/>
+                                <Rectangle Width="14" Height="10" Fill="#FF6B6B" Margin="0,0,6,0"/>
+                                <TextBlock Text="Dépenses" FontSize="12"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Area Chart - Profit Margin Evolution -->
+                    <Border Grid.Column="2" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="10,0,0,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="📈 Évolution Marge"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="16"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Area Chart Simulation -->
+                            <Canvas Height="180" Background="{StaticResource SecondaryBackgroundBrush}" 
+                                   ClipToBounds="True">
+                                <!-- Zone remplie -->
+                                <Polygon Points="0,180 30,150 60,130 90,120 120,110 150,100 180,90 210,85 240,80 270,180"
+                                        Fill="{StaticResource AccentColorBrush}" 
+                                        Opacity="0.3"/>
+                                <!-- Ligne de contour -->
+                                <Polyline Points="0,150 30,150 60,130 90,120 120,110 150,100 180,90 210,85 240,80"
+                                         Stroke="{StaticResource AccentColorBrush}"
+                                         StrokeThickness="2"
+                                         Fill="Transparent"/>
+                            </Canvas>
+                            <TextBlock Text="Marge brute: 35.2%"
+                                      FontSize="13"
+                                      Foreground="{StaticResource AccentColorBrush}"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Deuxième ligne de graphiques -->
+                <Grid Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Pie Chart - Revenue by Product Category -->
+                    <Border Grid.Column="0" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="0,0,10,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="🥧 Revenus par Catégorie"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="16"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Donut Chart Simulation -->
+                            <Grid Height="140" Width="140" HorizontalAlignment="Center">
+                                <Ellipse Width="140" Height="140" Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Width="120" Height="120" Fill="#4ECDC4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Ellipse Width="100" Height="100" Fill="#45B7B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Ellipse Width="80" Height="80" Fill="#96CEB4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Ellipse Width="50" Height="50" Fill="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Text="100%" FontWeight="Bold" FontSize="16" 
+                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                            <StackPanel Margin="0,10,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <Rectangle Width="12" Height="8" Fill="{StaticResource AccentColorBrush}" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Équipement (45%)" FontSize="12"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <Rectangle Width="14" Height="10" Fill="#4ECDC4" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Vêtements (30%)" FontSize="12"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <Rectangle Width="14" Height="10" Fill="#45B7B8" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Accessoires (25%)" FontSize="12"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Gauge Chart - Inventory Utilization Rate -->
+                    <Border Grid.Column="1" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="5,0,5,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="⚡ Utilisation Stock"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="16"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Gauge Simulation -->
+                            <Grid Height="140" Width="140" HorizontalAlignment="Center">
+                                <!-- Fond du gauge -->
+                                <Ellipse Width="120" Height="120" Stroke="{StaticResource InterfaceElementsBrush}" 
+                                        StrokeThickness="12" Fill="Transparent"/>
+                                <!-- Progression (72%) -->
+                                <Ellipse Width="120" Height="120" Stroke="{StaticResource AccentColorBrush}" 
+                                        StrokeThickness="12" Fill="Transparent"
+                                        StrokeDashArray="270 100" StrokeDashOffset="25"/>
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="72%" FontWeight="Bold" FontSize="24" 
+                                              HorizontalAlignment="Center" 
+                                              Foreground="{StaticResource AccentColorBrush}"/>
+                                    <TextBlock Text="Utilisé" FontSize="12" 
+                                              HorizontalAlignment="Center"
+                                              Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="Taux d'utilisation optimal"
+                                      FontSize="13"
+                                      Foreground="{StaticResource AccentColorBrush}"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Radar Chart - Customer Satisfaction -->
+                    <Border Grid.Column="2" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="10,0,0,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="🎯 Satisfaction Client"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="16"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Radar Chart Simulation -->
+                            <Grid Height="140" Width="140" HorizontalAlignment="Center">
+                                <!-- Grille radar -->
+                                <Ellipse Width="120" Height="120" Stroke="{StaticResource InterfaceElementsBrush}" 
+                                        StrokeThickness="1" Fill="Transparent"/>
+                                <Ellipse Width="80" Height="80" Stroke="{StaticResource InterfaceElementsBrush}" 
+                                        StrokeThickness="1" Fill="Transparent"/>
+                                <Ellipse Width="40" Height="40" Stroke="{StaticResource InterfaceElementsBrush}" 
+                                        StrokeThickness="1" Fill="Transparent"/>
+                                <!-- Lignes de division -->
+                                <Line X1="70" Y1="10" X2="70" Y2="130" Stroke="{StaticResource InterfaceElementsBrush}" StrokeThickness="1"/>
+                                <Line X1="10" Y1="70" X2="130" Y2="70" Stroke="{StaticResource InterfaceElementsBrush}" StrokeThickness="1"/>
+                                <!-- Zone de satisfaction -->
+                                <Polygon Points="70,25 95,45 85,95 55,95 45,45" 
+                                        Fill="{StaticResource AccentColorBrush}" 
+                                        Opacity="0.3"
+                                        Stroke="{StaticResource AccentColorBrush}"
+                                        StrokeThickness="2"/>
+                            </Grid>
+                            <StackPanel Margin="0,10,0,0">
+                                <TextBlock Text="Service: 4.2/5" FontSize="12" Margin="0,1"/>
+                                <TextBlock Text="Qualité: 4.5/5" FontSize="12" Margin="0,1"/>
+                                <TextBlock Text="Prix: 3.8/5" FontSize="12" Margin="0,1"/>
+                                <TextBlock Text="Délai: 4.1/5" FontSize="12" Margin="0,1"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Section Stocks -->
+                <TextBlock Text="📦 Aperçu des Stocks"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="20"
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,0,0,15"/>
+
+                <Grid Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="160"/>
+                        <ColumnDefinition Width="*" MinWidth="160"/>
+                        <ColumnDefinition Width="*" MinWidth="160"/>
+                        <ColumnDefinition Width="*" MinWidth="160"/>
+                        <ColumnDefinition Width="*" MinWidth="160"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <controls:BlobCard Grid.Column="0"
+                                      Icon="📊"
+                                      Title="Produits Total"
+                                      Value="{Binding TotalProducts}"
+                                      CardMinWidth="140"
+                                      CardMaxWidth="220"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="120"
+                                      Margin="0,0,4,0"/>
+                    
+                    <controls:BlobCard Grid.Column="1"
+                                      Icon="⚠️"
+                                      Title="Stock Faible"
+                                      Value="{Binding LowStockItems}"
+                                      CardMinWidth="140"
+                                      CardMaxWidth="220"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="120"
+                                      Margin="2,0,2,0"/>
+                    
+                    <controls:BlobCard Grid.Column="2"
+                                      Icon="🔄"
+                                      Title="Rotation Stock"
+                                      Value="{Binding StockTurnover, StringFormat='{}{0:F1}x'}"
+                                      CardMinWidth="140"
+                                      CardMaxWidth="220"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="120"
+                                      Margin="2,0,2,0"/>
+                    
+                    <controls:BlobCard Grid.Column="3"
+                                      Icon="📈"
+                                      Title="Top Ventes"
+                                      Value="{Binding TopSellingProducts}"
+                                      CardMinWidth="140"
+                                      CardMaxWidth="220"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="120"
+                                      Margin="2,0,2,0"/>
+                    
+                    <controls:BlobCard Grid.Column="4"
+                                      Icon="💰"
+                                      Title="Valeur Moyenne"
+                                      Value="{Binding AverageProductValue, StringFormat='{}{0:C}'}"
+                                      CardMinWidth="140"
+                                      CardMaxWidth="220"
+                                      CardMinHeight="100"
+                                      CardMaxHeight="120"
+                                      Margin="4,0,0,0"/>
+                </Grid>
+
+                <!-- Section CRM -->
+                <TextBlock Text="👥 Aperçu CRM"
+                          FontFamily="{StaticResource NordikFontFamily}"
+                          FontSize="20"
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          Margin="0,0,0,15"/>
+
+                <Grid Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Top 10 Customers - Horizontal Bar Chart -->
+                    <Border Grid.Column="0" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="0,0,10,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="🏆 Top 10 Clients"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="14"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Horizontal Bar Chart -->
+                            <StackPanel>
+                                <!-- Client 1 -->
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Tremblay" FontSize="10" VerticalAlignment="Center"/>
+                                    <Rectangle Grid.Column="1" Height="16" Fill="{StaticResource AccentColorBrush}" 
+                                              HorizontalAlignment="Left" Width="180" RadiusX="8" RadiusY="8" Margin="5,0"/>
+                                    <TextBlock Grid.Column="2" Text="15.4K" FontSize="10" VerticalAlignment="Center"/>
+                                </Grid>
+                                <!-- Client 2 -->
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Dubois" FontSize="10" VerticalAlignment="Center"/>
+                                    <Rectangle Grid.Column="1" Height="16" Fill="#4ECDC4" 
+                                              HorizontalAlignment="Left" Width="150" RadiusX="8" RadiusY="8" Margin="5,0"/>
+                                    <TextBlock Grid.Column="2" Text="12.8K" FontSize="10" VerticalAlignment="Center"/>
+                                </Grid>
+                                <!-- Client 3 -->
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Lavoie" FontSize="10" VerticalAlignment="Center"/>
+                                    <Rectangle Grid.Column="1" Height="16" Fill="#45B7B8" 
+                                              HorizontalAlignment="Left" Width="120" RadiusX="8" RadiusY="8" Margin="5,0"/>
+                                    <TextBlock Grid.Column="2" Text="9.7K" FontSize="10" VerticalAlignment="Center"/>
+                                </Grid>
+                                <!-- Client 4 -->
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Martin" FontSize="10" VerticalAlignment="Center"/>
+                                    <Rectangle Grid.Column="1" Height="16" Fill="#96CEB4" 
+                                              HorizontalAlignment="Left" Width="100" RadiusX="8" RadiusY="8" Margin="5,0"/>
+                                    <TextBlock Grid.Column="2" Text="8.2K" FontSize="10" VerticalAlignment="Center"/>
+                                </Grid>
+                                <!-- Client 5 -->
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="50"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Bergeron" FontSize="10" VerticalAlignment="Center"/>
+                                    <Rectangle Grid.Column="1" Height="16" Fill="#FECA57" 
+                                              HorizontalAlignment="Left" Width="90" RadiusX="8" RadiusY="8" Margin="5,0"/>
+                                    <TextBlock Grid.Column="2" Text="7.6K" FontSize="10" VerticalAlignment="Center"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Customer Retention Rate - Line Chart -->
+                    <Border Grid.Column="1" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="5,0,5,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="🔄 Taux de Fidélisation"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="14"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Retention Line Chart -->
+                            <Canvas Height="140" Background="{StaticResource SecondaryBackgroundBrush}" 
+                                   ClipToBounds="True">
+                                <!-- Grille -->
+                                <Line X1="0" Y1="35" X2="240" Y2="35" Stroke="{StaticResource InterfaceElementsBrush}" StrokeThickness="1" Opacity="0.5"/>
+                                <Line X1="0" Y1="70" X2="240" Y2="70" Stroke="{StaticResource InterfaceElementsBrush}" StrokeThickness="1" Opacity="0.5"/>
+                                <Line X1="0" Y1="105" X2="240" Y2="105" Stroke="{StaticResource InterfaceElementsBrush}" StrokeThickness="1" Opacity="0.5"/>
+                                
+                                <!-- Ligne de rétention -->
+                                <Polyline Points="10,100 40,95 70,90 100,85 130,80 160,75 190,70 220,65"
+                                         Stroke="{StaticResource AccentColorBrush}"
+                                         StrokeThickness="3"
+                                         Fill="Transparent"/>
+                                <!-- Points -->
+                                <Ellipse Canvas.Left="8" Canvas.Top="98" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="38" Canvas.Top="93" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="68" Canvas.Top="88" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="98" Canvas.Top="83" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="128" Canvas.Top="78" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="158" Canvas.Top="73" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="188" Canvas.Top="68" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                                <Ellipse Canvas.Left="218" Canvas.Top="63" Width="4" Height="4" 
+                                        Fill="{StaticResource AccentColorBrush}"/>
+                            </Canvas>
+                            <TextBlock Text="Taux actuel: 78.5%"
+                                      FontSize="11"
+                                      Foreground="{StaticResource AccentColorBrush}"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Bubble Chart - Sales Volume vs Profit -->
+                    <Border Grid.Column="2" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="10,0,0,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="💹 Volume vs Profit"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="14"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Bubble Chart -->
+                            <Canvas Height="140" Background="{StaticResource SecondaryBackgroundBrush}" 
+                                   ClipToBounds="True">
+                                <!-- Axes -->
+                                <Line X1="20" Y1="120" X2="220" Y2="120" Stroke="{StaticResource InterfaceElementsBrush}" StrokeThickness="2"/>
+                                <Line X1="20" Y1="120" X2="20" Y2="20" Stroke="{StaticResource InterfaceElementsBrush}" StrokeThickness="2"/>
+                                
+                                <!-- Bulles (produits) -->
+                                <Ellipse Canvas.Left="40" Canvas.Top="80" Width="25" Height="25" 
+                                        Fill="{StaticResource AccentColorBrush}" Opacity="0.7"/>
+                                <Ellipse Canvas.Left="80" Canvas.Top="60" Width="35" Height="35" 
+                                        Fill="#4ECDC4" Opacity="0.7"/>
+                                <Ellipse Canvas.Left="120" Canvas.Top="90" Width="20" Height="20" 
+                                        Fill="#45B7B8" Opacity="0.7"/>
+                                <Ellipse Canvas.Left="160" Canvas.Top="40" Width="30" Height="30" 
+                                        Fill="#96CEB4" Opacity="0.7"/>
+                                <Ellipse Canvas.Left="180" Canvas.Top="70" Width="15" Height="15" 
+                                        Fill="#FECA57" Opacity="0.7"/>
+                                
+                                <!-- Labels des axes -->
+                                <TextBlock Canvas.Left="100" Canvas.Top="125" Text="Volume" FontSize="10" 
+                                          Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <TextBlock Canvas.Left="2" Canvas.Top="70" Text="Profit" FontSize="10" 
+                                          Foreground="{StaticResource TextSecondaryBrush}">
+                                    <TextBlock.RenderTransform>
+                                        <RotateTransform Angle="-90"/>
+                                    </TextBlock.RenderTransform>
+                                </TextBlock>
+                            </Canvas>
+                            <TextBlock Text="Taille = Rentabilité"
+                                      FontSize="10"
+                                      Foreground="{StaticResource TextSecondaryBrush}"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Heatmap et KPI supplémentaires -->
+                <Grid Margin="0,0,0,30">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Heatmap - Supplier Delivery Delays -->
+                    <Border Grid.Column="0" 
+                           Background="White"
+                           BorderBrush="{StaticResource InterfaceElementsBrush}"
+                           BorderThickness="1"
+                           CornerRadius="12"
+                           Padding="20"
+                           Margin="0,0,15,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}"
+                                             BlurRadius="10"
+                                             ShadowDepth="3"
+                                             Opacity="0.2"/>
+                        </Border.Effect>
+                        
+                        <StackPanel>
+                            <TextBlock Text="🔥 Délais Fournisseurs (Heatmap)"
+                                      FontFamily="{StaticResource NordikFontFamily}"
+                                      FontSize="16"
+                                      FontWeight="SemiBold"
+                                      Foreground="{StaticResource TextPrimaryBrush}"
+                                      Margin="0,0,0,15"/>
+                            
+                            <!-- Heatmap Grid -->
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="40"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <!-- En-têtes mois -->
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="Jan" FontSize="10" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="Fév" FontSize="10" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="3" Text="Mar" FontSize="10" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="4" Text="Avr" FontSize="10" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="5" Text="Mai" FontSize="10" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="6" Text="Jun" FontSize="10" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Row="0" Grid.Column="7" Text="Jul" FontSize="10" HorizontalAlignment="Center"/>
+                                
+                                <!-- Fournisseur 1 -->
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Équipements Nord" FontSize="10" VerticalAlignment="Center"/>
+                                <Rectangle Grid.Row="1" Grid.Column="1" Width="35" Height="25" Fill="#4CAF50" Margin="2"/>
+                                <Rectangle Grid.Row="1" Grid.Column="2" Width="35" Height="25" Fill="#8BC34A" Margin="2"/>
+                                <Rectangle Grid.Row="1" Grid.Column="3" Width="35" Height="25" Fill="#4CAF50" Margin="2"/>
+                                <Rectangle Grid.Row="1" Grid.Column="4" Width="35" Height="25" Fill="#CDDC39" Margin="2"/>
+                                <Rectangle Grid.Row="1" Grid.Column="5" Width="35" Height="25" Fill="#4CAF50" Margin="2"/>
+                                <Rectangle Grid.Row="1" Grid.Column="6" Width="35" Height="25" Fill="#8BC34A" Margin="2"/>
+                                <Rectangle Grid.Row="1" Grid.Column="7" Width="35" Height="25" Fill="#4CAF50" Margin="2"/>
+                                
+                                <!-- Fournisseur 2 -->
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Vêtements Pro" FontSize="10" VerticalAlignment="Center"/>
+                                <Rectangle Grid.Row="2" Grid.Column="1" Width="35" Height="25" Fill="#FFEB3B" Margin="2"/>
+                                <Rectangle Grid.Row="2" Grid.Column="2" Width="35" Height="25" Fill="#FF9800" Margin="2"/>
+                                <Rectangle Grid.Row="2" Grid.Column="3" Width="35" Height="25" Fill="#CDDC39" Margin="2"/>
+                                <Rectangle Grid.Row="2" Grid.Column="4" Width="35" Height="25" Fill="#FFEB3B" Margin="2"/>
+                                <Rectangle Grid.Row="2" Grid.Column="5" Width="35" Height="25" Fill="#FF9800" Margin="2"/>
+                                <Rectangle Grid.Row="2" Grid.Column="6" Width="35" Height="25" Fill="#CDDC39" Margin="2"/>
+                                <Rectangle Grid.Row="2" Grid.Column="7" Width="35" Height="25" Fill="#FFEB3B" Margin="2"/>
+                                
+                                <!-- Fournisseur 3 -->
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Accessoires Plus" FontSize="10" VerticalAlignment="Center"/>
+                                <Rectangle Grid.Row="3" Grid.Column="1" Width="35" Height="25" Fill="#8BC34A" Margin="2"/>
+                                <Rectangle Grid.Row="3" Grid.Column="2" Width="35" Height="25" Fill="#4CAF50" Margin="2"/>
+                                <Rectangle Grid.Row="3" Grid.Column="3" Width="35" Height="25" Fill="#8BC34A" Margin="2"/>
+                                <Rectangle Grid.Row="3" Grid.Column="4" Width="35" Height="25" Fill="#4CAF50" Margin="2"/>
+                                <Rectangle Grid.Row="3" Grid.Column="5" Width="35" Height="25" Fill="#8BC34A" Margin="2"/>
+                                <Rectangle Grid.Row="3" Grid.Column="6" Width="35" Height="25" Fill="#4CAF50" Margin="2"/>
+                                <Rectangle Grid.Row="3" Grid.Column="7" Width="35" Height="25" Fill="#8BC34A" Margin="2"/>
+                                
+                                <!-- Fournisseur 4 -->
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="Sports Hiver" FontSize="10" VerticalAlignment="Center"/>
+                                <Rectangle Grid.Row="4" Grid.Column="1" Width="35" Height="25" Fill="#FF5722" Margin="2"/>
+                                <Rectangle Grid.Row="4" Grid.Column="2" Width="35" Height="25" Fill="#F44336" Margin="2"/>
+                                <Rectangle Grid.Row="4" Grid.Column="3" Width="35" Height="25" Fill="#FF9800" Margin="2"/>
+                                <Rectangle Grid.Row="4" Grid.Column="4" Width="35" Height="25" Fill="#FF5722" Margin="2"/>
+                                <Rectangle Grid.Row="4" Grid.Column="5" Width="35" Height="25" Fill="#F44336" Margin="2"/>
+                                <Rectangle Grid.Row="4" Grid.Column="6" Width="35" Height="25" Fill="#FF5722" Margin="2"/>
+                                <Rectangle Grid.Row="4" Grid.Column="7" Width="35" Height="25" Fill="#FF9800" Margin="2"/>
+                                
+                                <!-- Légende -->
+                                <StackPanel Grid.Row="5" Grid.ColumnSpan="8" Orientation="Horizontal" 
+                                           HorizontalAlignment="Center" Margin="0,15,0,0">
+                                    <Rectangle Width="15" Height="10" Fill="#4CAF50" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Excellent" FontSize="10" Margin="0,0,15,0"/>
+                                    <Rectangle Width="15" Height="10" Fill="#CDDC39" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Bon" FontSize="10" Margin="0,0,15,0"/>
+                                    <Rectangle Width="15" Height="10" Fill="#FF9800" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Moyen" FontSize="10" Margin="0,0,15,0"/>
+                                    <Rectangle Width="15" Height="10" Fill="#F44336" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Problématique" FontSize="10"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- KPI Cards supplémentaires -->
+                    <StackPanel Grid.Column="1">
+                        <controls:BlobCard Icon="💰"
+                                          Title="Total Sales"
+                                          Value="{Binding TotalRevenue, StringFormat='{}{0:C}'}"
+                                          Height="120"
+                                          Margin="0,0,0,8"/>
+                        
+                        <controls:BlobCard Icon="📈"
+                                          Title="Profit Margin"
+                                          Value="{Binding GrossMargin, StringFormat='{}{0:P1}'}"
+                                          Height="120"
+                                          Margin="0,0,0,8"/>
+                        
+                        <controls:BlobCard Icon="⚠️"
+                                          Title="Low Stock Alerts"
+                                          Value="{Binding LowStockItems}"
+                                          Height="120"
+                                          Margin="0,0,0,8"/>
+                        
+                        <controls:BlobCard Icon="😊"
+                                          Title="Customer Satisfaction"
+                                          Value="4.2/5"
+                                          Height="120"
+                                          Margin="0,0,0,8"/>
+                        
+                        <controls:BlobCard Icon="🧾"
+                                          Title="Pending Invoices"
+                                          Value="12"
+                                          Height="120"
+                                          Margin="0,0,0,8"/>
+                        
+                        <controls:BlobCard Icon="👤"
+                                          Title="Active Clients"
+                                          Value="{Binding ActiveCustomers}"
+                                          Height="120"/>
+                    </StackPanel>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

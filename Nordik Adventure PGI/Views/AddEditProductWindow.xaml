@@ -1,0 +1,134 @@
+<Window x:Class="Nordik_Adventure_PGI.Views.AddEditProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajouter / Modifier un produit"
+        Height="600" Width="550"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{StaticResource NordikDialogStyle}">
+    
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="../Resources/NordikAdventuresTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    
+    <Border Background="{StaticResource SecondaryBackgroundBrush}" 
+            CornerRadius="20" 
+            Margin="10">
+        <Border.Effect>
+            <DropShadowEffect Color="{StaticResource AccentColor}" 
+                             BlurRadius="20" 
+                             ShadowDepth="5" 
+                             Opacity="0.3"/>
+        </Border.Effect>
+        
+        <Border Background="{StaticResource PrimaryBackgroundBrush}" 
+                CornerRadius="18" 
+                Margin="2" 
+                Padding="35">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- En-tête avec icône -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,25">
+                    <Border Background="{StaticResource AccentColorBrush}"
+                            Width="50" Height="50"
+                            CornerRadius="25"
+                            Margin="0,0,15,0">
+                        <TextBlock Text="📦" 
+                                  FontSize="28"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="WindowTitleTextBlock"
+                                  Text="Ajouter un produit"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="24" 
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Remplissez les informations du produit"
+                                  FontFamily="{StaticResource NordikFontFamily}"
+                                  FontSize="12"
+                                  Foreground="{StaticResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+                
+                <!-- Formulaire -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- SKU -->
+                        <TextBlock Text="SKU *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox Text="{Binding SKU, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                Margin="0,0,0,15"/>
+                        
+                        <!-- Nom -->
+                        <TextBlock Text="Nom du produit *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                Margin="0,0,0,15"/>
+                        
+                        <!-- Catégorie -->
+                        <TextBlock Text="Catégorie *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <ComboBox SelectedItem="{Binding Category}"
+                                 Style="{StaticResource NordikComboBoxStyle}"
+                                 Margin="0,0,0,15">
+                            <ComboBoxItem Content="Camping"/>
+                            <ComboBoxItem Content="Chaussures"/>
+                            <ComboBoxItem Content="Vêtements"/>
+                            <ComboBoxItem Content="Éclairage"/>
+                            <ComboBoxItem Content="Accessoires"/>
+                        </ComboBox>
+                        
+                        <!-- Quantité et Seuil sur la même ligne -->
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Quantité *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                                        Style="{StaticResource NordikTextBoxStyle}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Seuil d'alerte *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                                <TextBox Text="{Binding Threshold, UpdateSourceTrigger=PropertyChanged}"
+                                        Style="{StaticResource NordikTextBoxStyle}"/>
+                            </StackPanel>
+                        </Grid>
+                        
+                        <!-- Fournisseur -->
+                        <TextBlock Text="Fournisseur *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <TextBox Text="{Binding Supplier, UpdateSourceTrigger=PropertyChanged}"
+                                Style="{StaticResource NordikTextBoxStyle}"
+                                Margin="0,0,0,15"/>
+                    </StackPanel>
+                </ScrollViewer>
+                
+                <!-- Boutons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,25,0,0">
+                    <Button Content="✖ Annuler" 
+                           Click="Cancel_Click"
+                           Style="{StaticResource NordikSecondaryButtonStyle}"
+                           Width="120"/>
+                    <Button Content="✓ Enregistrer" 
+                           Click="Save_Click"
+                           Style="{StaticResource NordikButtonStyle}"
+                           Width="140"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Border>
+</Window>
