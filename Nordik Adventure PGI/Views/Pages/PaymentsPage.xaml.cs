@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Nordik_Adventure_PGI.Models;
 using Nordik_Adventure_PGI.ViewModels;
+using Nordik_Adventure_PGI.Views;
 
 namespace Nordik_Adventure_PGI.Views.Pages
 {
@@ -47,10 +48,9 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void AddPayment_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Fonctionnalité d'enregistrement de paiement à venir", 
-                          "Information", 
-                          MessageBoxButton.OK, 
-                          MessageBoxImage.Information);
+            // Ouvrir la fenêtre d'enregistrement de paiement
+            var addPaymentWindow = new AddPaymentWindow();
+            addPaymentWindow.ShowDialog();
         }
 
         private void ViewSelected_Click(object sender, RoutedEventArgs e)

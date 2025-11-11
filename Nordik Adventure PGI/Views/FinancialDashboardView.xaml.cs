@@ -31,7 +31,7 @@ public partial class FinancialDashboardView : Window
     /// <summary>
     /// Navigation vers une page spécifique du module financier
     /// </summary>
-    private void NavigateToPage(string? pageId)
+    public void NavigateToPage(string? pageId)
     {
         if (string.IsNullOrEmpty(pageId))
             return;
@@ -43,7 +43,6 @@ public partial class FinancialDashboardView : Window
             "CustomerOrdersPage" => new CustomerOrdersPage(),
             "InvoicesPage" => new InvoicesPage(),
             "PaymentsPage" => new PaymentsPage(),
-            "PaymentRecordingPage" => new PaymentRecordingPage(),
             "PurchasesPage" => new PurchasesPage(),
             "ExpensesPage" => new ExpensesPage(),
             "AccountingPage" => new AccountingPage(),
