@@ -17,7 +17,10 @@ namespace Nordik_Adventure_PGI.Services
         public static void AddEntry(AccountingEntry entry)
         {
             using var context = new NordikContext();
-            entry.EntryId = 0;
+            if (string.IsNullOrEmpty(entry.EntryId))
+            {
+                entry.EntryId = Guid.NewGuid().ToString();
+            }
             context.AccountingEntries.Add(entry);
             context.SaveChanges();
         }

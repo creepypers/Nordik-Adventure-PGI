@@ -61,5 +61,52 @@ namespace Nordik_Adventure_PGI.Services
                 context.SaveChanges();
             }
         }
+
+        public static CampaignResultsReport GetCampaignResults(int campaignId)
+        {
+            using var context = new NordikContext();
+            var campaign = context.MarketingCampaigns.FirstOrDefault(c => c.CampaignId == campaignId);
+            if (campaign == null) return new CampaignResultsReport();
+
+            return new CampaignResultsReport
+            {
+                CampaignName = campaign.Name,
+                CampaignType = campaign.Type,
+                StartDate = campaign.StartDate,
+                EndDate = campaign.EndDate,
+                Budget = campaign.Budget,
+                ActualCost = campaign.ActualCost,
+                Revenue = campaign.ActualRevenue,
+                ROI = campaign.ROI,
+                LeadsGenerated = campaign.LeadsGenerated,
+                ConversionsAchieved = campaign.ConversionsAchieved,
+                TotalSent = campaign.TotalSent,
+                TotalResponses = campaign.TotalResponses,
+                // TargetCustomersCount = int.Parse(campaign.TargetCustomers) // Assuming it stores count or parse logic needed
+            };
+        }
+
+        public static void ConcludeCampaign(CampaignConclusionData data)
+        {
+            using var context = new NordikContext();
+            var campaign = context.MarketingCampaigns.FirstOrDefault(c => c.CampaignId == data.CampaignId);
+            if (campaign != null)
+            {
+                campaign.Status = "Terminée";
+                campaign.EndDate = data.ConclusionDate;
+                campaign.ActualCost = data.ActualCost;
+                campaign.ActualRevenue = data.RevenueGenerated;
+                campaign.LeadsGenerated = data.LeadsGenerated;
+                campaign.ConversionsAchieved = data.ConversionsAchieved;
+                
+                // Update ROI
+                if (data.ActualCost > 0)
+                    campaign.ROI = (data.RevenueGenerated - data.ActualCost) / data.ActualCost * 100;
+                else
+                    campaign.ROI = 0;
+                
+                context.SaveChanges();
+            }
+        }
     }
 }

@@ -47,11 +47,11 @@ namespace Nordik_Adventure_PGI.Views
             // Simulation de données - remplacer par un appel au service réel
             return new List<Customer>
             {
-                new Customer { CustomerId = "CUST-001", Name = "Jean Dupont", Email = "jean.dupont@email.com" },
-                new Customer { CustomerId = "CUST-002", Name = "Marie Martin", Email = "marie.martin@email.com" },
-                new Customer { CustomerId = "CUST-003", Name = "Pierre Durand", Email = "pierre.durand@email.com" },
-                new Customer { CustomerId = "CUST-004", Name = "Sophie Bernard", Email = "sophie.bernard@email.com" },
-                new Customer { CustomerId = "CUST-005", Name = "Lucas Petit", Email = "lucas.petit@email.com" }
+                new Customer { CustomerId = 1, Name = "Jean Dupont", Email = "jean.dupont@email.com" },
+                new Customer { CustomerId = 2, Name = "Marie Martin", Email = "marie.martin@email.com" },
+                new Customer { CustomerId = 3, Name = "Pierre Durand", Email = "pierre.durand@email.com" },
+                new Customer { CustomerId = 4, Name = "Sophie Bernard", Email = "sophie.bernard@email.com" },
+                new Customer { CustomerId = 5, Name = "Lucas Petit", Email = "lucas.petit@email.com" }
             };
         }
 
@@ -237,11 +237,10 @@ namespace Nordik_Adventure_PGI.Views
 
             return new Payment
             {
-                PaymentId = $"PAY-{DateTime.Now:yyyyMMdd}-{new Random().Next(1000, 9999)}",
                 InvoiceNumber = selectedInvoice.InvoiceNumber,
                 CustomerName = selectedCustomer.Name,
                 Amount = amount,
-                PaymentDate = PaymentDatePicker.SelectedDate.Value,
+                Date = PaymentDatePicker.SelectedDate.Value,
                 PaymentMethod = paymentMethod ?? "Comptant",
                 Status = status ?? "Reçu",
                 Reference = ReferenceTextBox.Text ?? string.Empty

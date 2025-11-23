@@ -7,6 +7,7 @@ namespace Nordik_Adventure_PGI.Models
     {
         public int SaleItemId { get; set; }
         public string SaleId { get; set; } = string.Empty;
+        public string ProductSku { get; set; } = string.Empty;
         public string ProductName { get; set; } = string.Empty;
         public int ProductId { get; set; }
         public int Quantity { get; set; }

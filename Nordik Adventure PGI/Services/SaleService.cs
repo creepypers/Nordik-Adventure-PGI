@@ -36,6 +36,8 @@ namespace Nordik_Adventure_PGI.Services
             return context.Sales.Include(s => s.Items).Where(s => s.Date >= startDate && s.Date <= endDate).ToList();
         }
 
+        public static void CreateSale(Sale sale) => AddSale(sale);
+
         public static void AddSale(Sale sale)
         {
             using var context = new NordikContext();
@@ -44,7 +46,7 @@ namespace Nordik_Adventure_PGI.Services
                 var count = context.Sales.Count() + 1;
                 sale.SaleId = $"SALE-{count:D6}";
             }
-            sale.Date = DateTime.Now;
+            
             context.Sales.Add(sale);
             
             // Update customer total purchases
@@ -52,6 +54,7 @@ namespace Nordik_Adventure_PGI.Services
             if (customer != null)
             {
                 customer.TotalPurchases += sale.Total;
+                customer.TotalOrders++;
                 customer.LastContactDate = DateTime.Now;
             }
             

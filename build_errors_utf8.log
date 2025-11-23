@@ -1,0 +1,25 @@
+﻿  Determining projects to restore...
+  Restored C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI.csproj (in 1.73 sec).
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(56,37): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(57,21): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(58,30): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(59,27): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(60,28): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(61,34): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(61,35): error CS1513: } expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(279,2): error CS1038: #endregion directive expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+
+Build FAILED.
+
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(56,37): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(57,21): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(58,30): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(59,27): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(60,28): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(61,34): error CS1001: Identifier expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(61,35): error CS1513: } expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Controls\LineChartSection.xaml.cs(279,2): error CS1038: #endregion directive expected [C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\Nordik Adventure PGI_5mga1wnv_wpftmp.csproj]
+    0 Warning(s)
+    8 Error(s)
+
+Time Elapsed 00:00:06.16

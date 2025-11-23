@@ -26,19 +26,23 @@ namespace Nordik_Adventure_PGI.Views
         {
             // Créer une collection temporaire avec juste ce client
             var customers = new System.Collections.ObjectModel.ObservableCollection<Customer> { _customer };
-            var window = new AddInteractionWindow(customers, _customer.CustomerId);
+            var window = new AddInteractionWindow(customers, _customer.CustomerId.ToString());
             if (window.ShowDialog() == true && window.Interaction != null)
             {
                 try
                 {
                     // Ajouter l'interaction au service
-                    InteractionService.CreateInteraction(window.Interaction);
+                    CustomerInteractionService.AddInteraction(window.Interaction);
                     
                     // Ajouter l'interaction à la collection du client
                     _customer.Interactions.Add(window.Interaction);
                     
                     // Mettre à jour les propriétés de rating calculées
-                    _customer.UpdateRatingProperties();
+                    if (_customer.Interactions.Any(i => i.Rating.HasValue))
+                    {
+                        _customer.Rating = (int)Math.Round(_customer.Interactions.Where(i => i.Rating.HasValue).Average(i => i.Rating.Value));
+                        CustomerService.UpdateCustomer(_customer);
+                    }
                 }
                 catch (System.Exception ex)
                 {
@@ -63,13 +67,17 @@ namespace Nordik_Adventure_PGI.Views
                     try
                     {
                         // Supprimer du service
-                        InteractionService.DeleteInteraction(interaction.InteractionId);
+                        CustomerInteractionService.DeleteInteraction(interaction.InteractionId);
                         
                         // Supprimer de la collection du client
                         _customer.Interactions.Remove(interaction);
                         
                         // Mettre à jour les propriétés de rating calculées
-                        _customer.UpdateRatingProperties();
+                        if (_customer.Interactions.Any(i => i.Rating.HasValue))
+                        {
+                            _customer.Rating = (int)Math.Round(_customer.Interactions.Where(i => i.Rating.HasValue).Average(i => i.Rating.Value));
+                            CustomerService.UpdateCustomer(_customer);
+                        }
                     }
                     catch (System.Exception ex)
                     {

@@ -36,7 +36,7 @@ namespace Nordik_Adventure_PGI.Views
         {
             if (User == null) return;
 
-            UserIdTextBox.Text = User.UserId;
+            UserIdTextBox.Text = User.UserId.ToString();
             UsernameTextBox.Text = User.Username;
             FirstNameTextBox.Text = User.FirstName;
             LastNameTextBox.Text = User.LastName;

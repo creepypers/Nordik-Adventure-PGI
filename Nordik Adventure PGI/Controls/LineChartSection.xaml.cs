@@ -78,15 +78,15 @@ public partial class LineChartSection : UserControl
             return;
         }
 
-        var maxValue = TrendData.Max(t => t.TotalValue);
-        var minValue = TrendData.Min(t => t.TotalValue);
+        var maxValue = TrendData.Max(t => t.Value);
+        var minValue = TrendData.Min(t => t.Value);
         var valueRange = maxValue - minValue;
 
-        if (valueRange == 0) return;
+        if (valueRange == 0) valueRange = 1; // Avoid division by zero
 
         var chartWidth = canvasWidth - 40;
         var chartHeight = canvasHeight - 40;
-        var stepX = chartWidth / (TrendData.Count - 1);
+        var stepX = chartWidth / Math.Max(1, TrendData.Count - 1);
 
         // Couleur de la ligne
         var lineColor = (Color)ColorConverter.ConvertFromString("#D9A299");
@@ -103,7 +103,7 @@ public partial class LineChartSection : UserControl
         {
             var trend = TrendData[i];
             var x = 20 + i * stepX;
-            var y = canvasHeight - 20 - ((double)(trend.TotalValue - minValue) / (double)valueRange * chartHeight);
+            var y = canvasHeight - 20 - ((double)(trend.Value - minValue) / (double)valueRange * chartHeight);
 
             points.Add(new Point(x, y));
             areaPoints.Add(new Point(x, y));
@@ -125,7 +125,7 @@ public partial class LineChartSection : UserControl
             // Ajouter une info-bulle au survol
             var tooltip = new ToolTip
             {
-                Content = $"{trend.Period}\nValeur: {trend.TotalValue:C}"
+                Content = $"{trend.Label}\nValeur: {trend.Value:C}"
             };
             dataPoint.ToolTip = tooltip;
 

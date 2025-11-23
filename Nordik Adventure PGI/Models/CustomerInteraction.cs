@@ -14,6 +14,8 @@ namespace Nordik_Adventure_PGI.Models
         public string Type { get; set; } = string.Empty; // Email, Phone, Meeting, etc.
         public string Subject { get; set; } = string.Empty;
         public string Notes { get; set; } = string.Empty;
+        public string DocumentPath { get; set; } = string.Empty;
+        public int? Rating { get; set; }
         public DateTime? FollowUpDate { get; set; }
         public string Status { get; set; } = "Complété";
         public string CreatedBy { get; set; } = string.Empty;

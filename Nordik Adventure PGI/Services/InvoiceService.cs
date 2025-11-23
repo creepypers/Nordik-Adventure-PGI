@@ -66,6 +66,11 @@ namespace Nordik_Adventure_PGI.Services
             return invoice;
         }
 
+        public static void CreateInvoice(Invoice invoice)
+        {
+            AddInvoice(invoice);
+        }
+
         public static void AddInvoice(Invoice invoice)
         {
             using var context = new NordikContext();

@@ -4,27 +4,28 @@ using System.Windows.Data;
 using System.Windows.Media;
 using Nordik_Adventure_PGI.Models;
 
-namespace Nordik_Adventure_PGI.Converters;
-
-public class StatusToBrushConverter : IValueConverter
+namespace Nordik_Adventure_PGI.Converters
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    public class StatusToBrushConverter : IValueConverter
     {
-        if (value is ProductStatus status)
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return status switch
+            if (value is ProductStatus status)
             {
-                ProductStatus.Actif => new SolidColorBrush(Color.FromRgb(76, 175, 80)),
-                ProductStatus.Inactif => new SolidColorBrush(Color.FromRgb(255, 152, 0)),
-                ProductStatus.Discontinué => new SolidColorBrush(Color.FromRgb(244, 67, 54)),
-                _ => new SolidColorBrush(Color.FromRgb(74, 74, 74))
-            };
+                return status switch
+                {
+                    ProductStatus.Actif => new SolidColorBrush(Color.FromRgb(76, 175, 80)),
+                    ProductStatus.Inactif => new SolidColorBrush(Color.FromRgb(255, 152, 0)),
+                    ProductStatus.Discontinue => new SolidColorBrush(Color.FromRgb(244, 67, 54)),
+                    _ => new SolidColorBrush(Color.FromRgb(74, 74, 74))
+                };
+            }
+            return new SolidColorBrush(Color.FromRgb(74, 74, 74));
         }
-        return new SolidColorBrush(Color.FromRgb(74, 74, 74));
-    }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

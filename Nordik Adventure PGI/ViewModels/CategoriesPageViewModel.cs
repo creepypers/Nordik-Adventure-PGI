@@ -37,5 +37,11 @@ namespace Nordik_Adventure_PGI.ViewModels
         {
             LoadCategories();
         }
+
+        public void DeleteCategory(Category category)
+        {
+            CategoryService.DeleteCategory(category.CategoryId);
+            Categories.Remove(category);
+        }
     }
 }

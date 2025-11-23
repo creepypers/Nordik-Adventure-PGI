@@ -23,7 +23,7 @@ namespace Nordik_Adventure_PGI.Views
             else
             {
                 Customer = new Customer();
-                CustomerIdTextBox.Text = $"CLI-{DateTime.Now:yyyyMMddHHmmss}";
+                CustomerIdTextBox.Text = "Nouveau";
                 Title = "Nouveau client";
             }
         }
@@ -31,8 +31,8 @@ namespace Nordik_Adventure_PGI.Views
         private void LoadCustomerData()
         {
             if (Customer == null) return;
-
-            CustomerIdTextBox.Text = Customer.CustomerId;
+            
+            CustomerIdTextBox.Text = Customer.CustomerId.ToString();
             CustomerIdTextBox.IsReadOnly = true;
             NameTextBox.Text = Customer.Name;
             CompanyTextBox.Text = Customer.Company;
@@ -80,7 +80,7 @@ namespace Nordik_Adventure_PGI.Views
 
             if (Customer != null)
             {
-                Customer.CustomerId = CustomerIdTextBox.Text;
+                // CustomerId is auto-generated or already set
                 Customer.Name = NameTextBox.Text;
                 Customer.Company = CompanyTextBox.Text;
                 Customer.Email = EmailTextBox.Text;

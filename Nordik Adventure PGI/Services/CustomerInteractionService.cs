@@ -27,5 +27,16 @@ namespace Nordik_Adventure_PGI.Services
             context.CustomerInteractions.Add(interaction);
             context.SaveChanges();
         }
+
+        public static void DeleteInteraction(int interactionId)
+        {
+            using var context = new NordikContext();
+            var interaction = context.CustomerInteractions.Find(interactionId);
+            if (interaction != null)
+            {
+                context.CustomerInteractions.Remove(interaction);
+                context.SaveChanges();
+            }
+        }
     }
 }

@@ -24,6 +24,17 @@ namespace Nordik_Adventure_PGI.Models
         public DateTime? ExpectedDeliveryDate { get; set; }
         public DateTime? ActualDeliveryDate { get; set; }
         public string Notes { get; set; } = string.Empty;
+        public void CalculateTotals()
+        {
+            Subtotal = 0;
+            foreach (var item in Items)
+            {
+                Subtotal += item.Total;
+            }
+            TPS = Math.Round(Subtotal * 0.05m, 2);
+            TVQ = Math.Round(Subtotal * 0.09975m, 2);
+            Total = Subtotal + TPS + TVQ;
+        }
     }
 
     /// <summary>
@@ -34,6 +45,7 @@ namespace Nordik_Adventure_PGI.Models
         public int PurchaseOrderItemId { get; set; }
         public int PurchaseOrderId { get; set; }
         public int ProductId { get; set; }
+        public string ProductSku { get; set; } = string.Empty;
         public string ProductName { get; set; } = string.Empty;
         public int Quantity { get; set; }
         public decimal UnitCost { get; set; }

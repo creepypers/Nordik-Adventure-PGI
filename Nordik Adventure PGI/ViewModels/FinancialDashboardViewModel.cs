@@ -19,11 +19,20 @@ namespace Nordik_Adventure_PGI.ViewModels
         private int _pendingInvoices;
         private ObservableCollection<Sale> _recentTransactions;
 
+        private ObservableCollection<Payment> _payments;
+
         public FinancialDashboardViewModel()
         {
             _recentTransactions = new ObservableCollection<Sale>();
+            _payments = new ObservableCollection<Payment>();
             LoadFinancialData();
             UpdateStatistics();
+        }
+
+        public ObservableCollection<Payment> Payments
+        {
+            get => _payments;
+            set => SetProperty(ref _payments, value);
         }
 
         public decimal TotalRevenue
@@ -84,6 +93,37 @@ namespace Nordik_Adventure_PGI.ViewModels
             {
                 RecentTransactions.Add(sale);
             }
+
+            // Load payments
+            Payments.Clear();
+            var payments = PaymentService.GetAllPayments();
+            foreach (var payment in payments)
+            {
+                Payments.Add(payment);
+            }
+        }
+
+        private int _activeCustomers;
+        private decimal _revenueChange;
+
+        public int ActiveCustomers
+        {
+            get => _activeCustomers;
+            set => SetProperty(ref _activeCustomers, value);
+        }
+
+        public decimal RevenueChange
+        {
+            get => _revenueChange;
+            set => SetProperty(ref _revenueChange, value);
+        }
+
+        private decimal _stockValue;
+
+        public decimal StockValue
+        {
+            get => _stockValue;
+            set => SetProperty(ref _stockValue, value);
         }
 
         /// <summary>
@@ -94,6 +134,8 @@ namespace Nordik_Adventure_PGI.ViewModels
             var allSales = SaleService.GetAllSales();
             var allExpenses = ExpenseService.GetAllExpenses();
             var allInvoices = InvoiceService.GetAllInvoices();
+            var allCustomers = CustomerService.GetAllCustomers();
+            var allProducts = ProductService.GetAllProducts();
 
             // Total revenue from all sales
             TotalRevenue = allSales.Sum(s => s.Total);
@@ -118,6 +160,33 @@ namespace Nordik_Adventure_PGI.ViewModels
 
             // Pending invoices
             PendingInvoices = allInvoices.Count(i => i.Status != "Payé");
+
+            // Active customers
+            ActiveCustomers = allCustomers.Count(c => c.Status == "Actif");
+
+            // Stock value
+            StockValue = allProducts.Sum(p => p.StockQuantity * p.Cost);
+
+            // Revenue change (vs last month)
+            var lastMonth = DateTime.Now.AddMonths(-1);
+            var lastMonthRevenue = allSales
+                .Where(s => s.Date.Month == lastMonth.Month && s.Date.Year == lastMonth.Year)
+                .Sum(s => s.Total);
+
+            if (lastMonthRevenue > 0)
+            {
+                RevenueChange = ((MonthlyRevenue - lastMonthRevenue) / lastMonthRevenue) * 100;
+            }
+            else
+            {
+                RevenueChange = MonthlyRevenue > 0 ? 100 : 0;
+            }
+        }
+
+        public void RefreshAllData()
+        {
+            LoadFinancialData();
+            UpdateStatistics();
         }
 
         /// <summary>
@@ -130,6 +199,15 @@ namespace Nordik_Adventure_PGI.ViewModels
                 if (TotalRevenue == 0)
                     return 0;
                 return (NetProfit / TotalRevenue) * 100;
+            }
+        }
+
+        public decimal StockTurnover
+        {
+            get
+            {
+                if (StockValue == 0) return 0;
+                return TotalExpenses / StockValue;
             }
         }
     }

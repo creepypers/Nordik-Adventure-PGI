@@ -10,13 +10,13 @@ namespace Nordik_Adventure_PGI.Views
     {
         private CampaignResultsReport _report;
 
-        public CampaignResultsWindow(string campaignId)
+        public CampaignResultsWindow(int campaignId)
         {
             InitializeComponent();
             LoadCampaignResults(campaignId);
         }
 
-        private void LoadCampaignResults(string campaignId)
+        private void LoadCampaignResults(int campaignId)
         {
             try
             {

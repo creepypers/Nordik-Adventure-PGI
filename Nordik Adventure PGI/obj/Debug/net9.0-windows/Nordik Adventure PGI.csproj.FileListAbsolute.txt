@@ -1,555 +1,91 @@
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.exe
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.deps.json
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.runtimeconfig.json
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentRecordingPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentRecordingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.cache
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.lref
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Resources\NordikAdventuresTheme.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.g.resources
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfoInputs.cache
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfo.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.csproj.CoreCompileInputs.cache
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.sourcelink.json
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\refint\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.genruntimeconfig.cache
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\ref\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.baml
-C:\Users\Administrateur\source\repos\Nordik Adventure PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.exe
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.deps.json
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.runtimeconfig.json
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentRecordingPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentRecordingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.lref
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Resources\NordikAdventuresTheme.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.g.resources
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfoInputs.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfo.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.csproj.CoreCompileInputs.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.sourcelink.json
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\refint\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.genruntimeconfig.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\ref\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.exe
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.deps.json
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.runtimeconfig.json
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.lref
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Resources\NordikAdventuresTheme.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.g.resources
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfoInputs.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfo.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.csproj.CoreCompileInputs.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.sourcelink.json
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\refint\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.genruntimeconfig.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\ref\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPaymentWindow.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPaymentWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.exe
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.deps.json
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.runtimeconfig.json
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPaymentWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPaymentWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\PerformanceTestWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.cache
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.lref
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Resources\NordikAdventuresTheme.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.baml
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.g.resources
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfoInputs.cache
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.AssemblyInfo.cs
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.csproj.CoreCompileInputs.cache
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.sourcelink.json
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.dll
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\refint\Nordik Adventure PGI.dll
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.pdb
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.genruntimeconfig.cache
-C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\ref\Nordik Adventure PGI.dll
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.csproj.AssemblyReference.cache
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.csproj.AssemblyReference.cache
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPaymentWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.baml
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BarChartSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\BlobCard.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CRMNavigationPanel.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\CustomerRatingAlertSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FinancialNavigationPanel.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\FooterSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\HeaderSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\LineChartSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\MovementHistorySection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ProductTableSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SideNavigationPanel.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\StockChartSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\SummaryCardsSection.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\MainWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCategoryWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditCustomerWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditProductWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditUserWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddExpenseWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInteractionWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceItemWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddInvoiceWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddMarketingCampaignWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPaymentWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddPurchaseOrderWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSaleWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CampaignResultsWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CRMDashboardView.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\CustomerDetailsWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialOverviewPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\FinancialReportsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InteractionsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\InvoicesPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MarketingCampaignsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\MovementsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PaymentsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ProductsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\PurchasesPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ReportsPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\RestockingPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SalesPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\SuppliersPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\TaxConfigurationPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\UsersManagementPage.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\StockDashboardView.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\App.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.cache
+c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI_MarkupCompile.lref

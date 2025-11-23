@@ -137,7 +137,7 @@ public partial class FinancialOverviewPage : UserControl
             reportContent.AppendLine("=== TOP CLIENTS ===");
             foreach (var customer in customerAnalytics.TopCustomers.Take(10))
             {
-                reportContent.AppendLine($"- {customer.CustomerName}: {customer.TotalPurchases:C} ({customer.TotalOrders} commandes)");
+                reportContent.AppendLine($"- {customer.Name}: {customer.TotalPurchases:C} ({customer.TotalOrders} commandes)");
             }
             reportContent.AppendLine();
             

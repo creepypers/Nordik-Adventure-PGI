@@ -26,9 +26,9 @@ namespace Nordik_Adventure_PGI.Views
             CreatedByComboBox.ItemsSource = activeUsers;
             
             // Présélectionner un client si spécifié
-            if (!string.IsNullOrEmpty(preselectedCustomerId))
+            if (!string.IsNullOrEmpty(preselectedCustomerId) && int.TryParse(preselectedCustomerId, out int custId))
             {
-                var customer = _customers.FirstOrDefault(c => c.CustomerId == preselectedCustomerId);
+                var customer = _customers.FirstOrDefault(c => c.CustomerId == custId);
                 if (customer != null)
                 {
                     CustomerComboBox.SelectedItem = customer;
@@ -101,26 +101,25 @@ namespace Nordik_Adventure_PGI.Views
             if (selectedCustomer == null || selectedUser == null) return;
 
             // Extraire le rating si sélectionné
-            decimal? rating = null;
+            int? rating = null;
             var ratingItem = RatingComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem;
             if (ratingItem != null && ratingItem.Content.ToString() != "-- Aucun avis --")
             {
                 var content = ratingItem.Content.ToString()!;
-                if (content.Contains("1/5")) rating = 1.0m;
-                else if (content.Contains("2/5")) rating = 2.0m;
-                else if (content.Contains("3/5")) rating = 3.0m;
-                else if (content.Contains("4/5")) rating = 4.0m;
-                else if (content.Contains("5/5")) rating = 5.0m;
+                if (content.Contains("1/5")) rating = 1;
+                else if (content.Contains("2/5")) rating = 2;
+                else if (content.Contains("3/5")) rating = 3;
+                else if (content.Contains("4/5")) rating = 4;
+                else if (content.Contains("5/5")) rating = 5;
             }
 
             Interaction = new CustomerInteraction
             {
-                InteractionId = Guid.NewGuid().ToString(),
                 CustomerId = selectedCustomer.CustomerId,
                 Date = DatePicker.SelectedDate.Value,
                 Type = (TypeComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content.ToString()?.Replace("📞 ", "").Replace("📧 ", "").Replace("🤝 ", "").Replace("💰 ", "").Replace("💳 ", "").Replace("📋 ", "").Replace("📝 ", "") ?? "Autre",
                 Subject = SubjectTextBox.Text,
-                Description = DescriptionTextBox.Text,
+                Notes = DescriptionTextBox.Text,
                 DocumentPath = DocumentPathTextBox.Text,
                 Rating = rating,
                 CreatedBy = selectedUser.FullName

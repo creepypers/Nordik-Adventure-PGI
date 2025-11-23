@@ -1,6 +1,0 @@
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0-windows\TestCampaignConclusion.csproj.AssemblyReference.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0-windows\TestCampaignConclusion.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0-windows\TestCampaignConclusion.AssemblyInfoInputs.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0-windows\TestCampaignConclusion.AssemblyInfo.cs
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0-windows\TestCampaignConclusion.csproj.CoreCompileInputs.cache
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI-master\obj\Debug\net9.0-windows\TestCampaignConclusion.sourcelink.json

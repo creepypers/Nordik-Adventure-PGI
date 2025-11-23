@@ -32,7 +32,6 @@ namespace Nordik_Adventure_PGI.Views
 
             CreatedExpense = new Expense
             {
-                ExpenseId = $"D-{DateTime.Now:yyyy}-{new Random().Next(1000, 9999)}",
                 Date = ExpenseDatePicker.SelectedDate ?? DateTime.Now,
                 Category = (CategoryComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content?.ToString() ?? "Autre",
                 Description = DescriptionTextBox.Text,

@@ -14,6 +14,7 @@ namespace Nordik_Adventure_PGI.Models
         public string Phone { get; set; } = string.Empty;
         public string Address { get; set; } = string.Empty;
         public string City { get; set; } = string.Empty;
+        public string Province { get; set; } = string.Empty;
         public string PostalCode { get; set; } = string.Empty;
         public string Country { get; set; } = string.Empty;
         public string Status { get; set; } = "Active";
@@ -21,6 +22,8 @@ namespace Nordik_Adventure_PGI.Models
         public DateTime? LastContactDate { get; set; }
         public string Notes { get; set; } = string.Empty;
         public decimal TotalPurchases { get; set; }
+        public int TotalOrders { get; set; }
         public int Rating { get; set; } = 3; // 1-5 star rating
+        public virtual ICollection<CustomerInteraction> Interactions { get; set; } = new List<CustomerInteraction>();
     }
 }

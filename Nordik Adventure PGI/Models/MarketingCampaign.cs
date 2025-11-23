@@ -24,9 +24,15 @@ namespace Nordik_Adventure_PGI.Models
         public decimal ROI { get; set; } // Return on Investment
         public int LeadsGenerated { get; set; }
         public int ConversionsAchieved { get; set; }
+        public string CreatedBy { get; set; } = string.Empty;
+        public string TargetCustomers { get; set; } = string.Empty;
+        public int TotalSent { get; set; }
+        public int TotalResponses { get; set; }
 
         // Calculated properties
         public bool IsActive => Status == "En cours" && (!EndDate.HasValue || EndDate.Value >= DateTime.Now);
         public decimal ConversionRate => LeadsGenerated > 0 ? (decimal)ConversionsAchieved / LeadsGenerated * 100 : 0;
+        public bool CanBeConcluded => Status == "En cours";
+        public string FormattedBudget => Budget.ToString("C");
     }
 }

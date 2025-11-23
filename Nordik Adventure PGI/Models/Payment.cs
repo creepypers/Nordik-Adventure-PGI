@@ -17,5 +17,12 @@ namespace Nordik_Adventure_PGI.Models
         public string Status { get; set; } = "Complété";
         public string Notes { get; set; } = string.Empty;
         public string TransactionId { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public DateTime PaymentDate
+        {
+            get => Date;
+            set => Date = value;
+        }
     }
 }
