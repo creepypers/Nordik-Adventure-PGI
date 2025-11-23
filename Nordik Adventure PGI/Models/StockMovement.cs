@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nordik_Adventure_PGI.Models
 {
@@ -7,6 +8,7 @@ namespace Nordik_Adventure_PGI.Models
     /// </summary>
     public class StockMovement
     {
+        [Key]
         public int MovementId { get; set; }
         public int ProductId { get; set; }
         public string ProductName { get; set; } = string.Empty;

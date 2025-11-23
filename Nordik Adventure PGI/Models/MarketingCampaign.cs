@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nordik_Adventure_PGI.Models
 {
@@ -7,6 +8,7 @@ namespace Nordik_Adventure_PGI.Models
     /// </summary>
     public class MarketingCampaign
     {
+        [Key]
         public int CampaignId { get; set; }
         public string Name { get; set; } = string.Empty;
         public DateTime StartDate { get; set; } = DateTime.Now;
@@ -34,5 +36,8 @@ namespace Nordik_Adventure_PGI.Models
         public decimal ConversionRate => LeadsGenerated > 0 ? (decimal)ConversionsAchieved / LeadsGenerated * 100 : 0;
         public bool CanBeConcluded => Status == "En cours";
         public string FormattedBudget => Budget.ToString("C");
+        public int DurationInDays => EndDate.HasValue ? (EndDate.Value - StartDate).Days : 0;
+        public string PeriodText => $"{StartDate:dd/MM/yyyy} - {(EndDate.HasValue ? EndDate.Value.ToString("dd/MM/yyyy") : "En cours")}";
+        public int TargetCustomersCount => !string.IsNullOrEmpty(TargetCustomers) ? TargetCustomers.Split(',').Length : 0;
     }
 }

@@ -71,17 +71,10 @@ namespace Nordik_Adventure_PGI.Views
                 }
 
                 // Conclure la campagne via le service
-                MarketingCampaignService.ConcludeCampaign(_campaign.CampaignId, conclusionData);
+                MarketingCampaignService.ConcludeCampaign(conclusionData);
 
                 DialogResult = true;
                 Close();
-            }
-            catch (ServiceException ex)
-            {
-                MessageBox.Show($"Erreur de validation: {ex.Message}", 
-                              "Erreur", 
-                              MessageBoxButton.OK, 
-                              MessageBoxImage.Warning);
             }
             catch (Exception ex)
             {

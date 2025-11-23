@@ -77,7 +77,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
             var searchText = SearchBox.Text.ToLower();
             var filtered = _viewModel.Payments.Where(pay =>
-                pay.PaymentId.ToLower().Contains(searchText) ||
+                pay.PaymentId.ToString().Contains(searchText) ||
                 pay.CustomerName.ToLower().Contains(searchText) ||
                 pay.InvoiceNumber.ToLower().Contains(searchText)
             ).ToList();

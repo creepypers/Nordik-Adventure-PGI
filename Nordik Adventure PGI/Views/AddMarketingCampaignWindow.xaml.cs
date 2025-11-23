@@ -185,7 +185,7 @@ namespace Nordik_Adventure_PGI.Views
                         Type = MapUITypeToServiceType(campaignType),
                         Status = MapUIStatusToServiceStatus(status),
                         CreatedBy = "admin", // This should come from current user context
-                        TargetCustomers = new List<string>() // This could be populated from UI
+                        TargetCustomers = string.Empty // This could be populated from UI
                     };
                 }
 

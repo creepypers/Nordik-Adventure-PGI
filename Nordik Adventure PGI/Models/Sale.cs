@@ -23,6 +23,8 @@ namespace Nordik_Adventure_PGI.Models
         // Calculated properties
         public int ItemCount => Items?.Count ?? 0;
         public decimal CalculatedSubtotal => Items?.Sum(i => i.Total) ?? 0;
+        public decimal TPS => Subtotal * 0.05m;
+        public decimal TVQ => Subtotal * 0.09975m;
 
         public void CalculateTotals()
         {

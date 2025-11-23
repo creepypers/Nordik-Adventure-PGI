@@ -35,6 +35,12 @@ namespace Nordik_Adventure_PGI.Services
             return context.Products.Where(p => p.Category == category).ToList();
         }
 
+        public static List<Product> GetAvailableProducts()
+        {
+            using var context = new NordikContext();
+            return context.Products.Where(p => p.StockQuantity > 0).ToList();
+        }
+
         public static void AddProduct(Product product)
         {
             using var context = new NordikContext();

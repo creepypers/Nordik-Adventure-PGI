@@ -171,8 +171,7 @@ namespace Nordik_Adventure_PGI.Views
                     {
                         ProductName = item.Description,
                         Quantity = item.Quantity,
-                        UnitPrice = item.UnitPrice,
-                        Total = item.Total
+                        UnitPrice = item.UnitPrice
                     }).ToList(),
                     PaymentStatus = "En attente"
                 };
@@ -235,7 +234,7 @@ namespace Nordik_Adventure_PGI.Views
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
@@ -282,7 +281,7 @@ namespace Nordik_Adventure_PGI.Views
 
         public decimal Total => Quantity * UnitPrice;
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         protected virtual void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

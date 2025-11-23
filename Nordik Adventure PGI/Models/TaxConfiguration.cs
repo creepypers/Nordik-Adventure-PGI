@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nordik_Adventure_PGI.Models
 {
@@ -7,6 +8,7 @@ namespace Nordik_Adventure_PGI.Models
     /// </summary>
     public class TaxConfiguration
     {
+        [Key]
         public int TaxId { get; set; }
         public string Name { get; set; } = string.Empty;
         public decimal Rate { get; set; } // Percentage (e.g., 20 for 20%)

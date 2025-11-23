@@ -7,7 +7,7 @@ namespace Nordik_Adventure_PGI.Models
     /// </summary>
     public class Expense
     {
-        public int ExpenseId { get; set; }
+        public string ExpenseId { get; set; } = string.Empty;
         public DateTime Date { get; set; } = DateTime.Now;
         public string Category { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;

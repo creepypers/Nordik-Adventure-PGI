@@ -17,7 +17,7 @@ namespace Nordik_Adventure_PGI.Services
             return context.Expenses.ToList();
         }
 
-        public static Expense? GetExpenseById(int expenseId)
+        public static Expense? GetExpenseById(string expenseId)
         {
             using var context = new NordikContext();
             return context.Expenses.FirstOrDefault(e => e.ExpenseId == expenseId);
@@ -38,8 +38,11 @@ namespace Nordik_Adventure_PGI.Services
         public static void AddExpense(Expense expense)
         {
             using var context = new NordikContext();
-            // Ensure ID is 0 so EF generates it
-            expense.ExpenseId = 0;
+            // Ensure ID is generated if empty
+            if (string.IsNullOrEmpty(expense.ExpenseId))
+            {
+                expense.ExpenseId = $"EXP-{DateTime.Now:yyyyMMdd}-{Guid.NewGuid().ToString().Substring(0, 4)}";
+            }
             context.Expenses.Add(expense);
             context.SaveChanges();
         }
@@ -65,7 +68,7 @@ namespace Nordik_Adventure_PGI.Services
             }
         }
 
-        public static void DeleteExpense(int expenseId)
+        public static void DeleteExpense(string expenseId)
         {
             using var context = new NordikContext();
             var expense = context.Expenses.FirstOrDefault(e => e.ExpenseId == expenseId);
