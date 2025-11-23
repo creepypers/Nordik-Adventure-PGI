@@ -73,7 +73,9 @@ namespace Nordik_Adventure_PGI.ViewModels
         public void UpdateStatistics()
         {
             TotalCustomers = Customers.Count;
-            ActiveCustomers = Customers.Count(c => c.Status == "Active");
+            ActiveCustomers = Customers.Count(c => 
+                string.Equals(c.Status, "Active", StringComparison.OrdinalIgnoreCase) || 
+                string.Equals(c.Status, "Actif", StringComparison.OrdinalIgnoreCase));
             
             var currentMonth = DateTime.Now.Month;
             var currentYear = DateTime.Now.Year;

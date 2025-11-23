@@ -110,16 +110,25 @@ namespace Nordik_Adventure_PGI.Views.Pages
             var allInteractions = CustomerInteractionService.GetAllInteractions();
             
             // Compter les interactions par type
-            var callsCount = allInteractions.Count(i => i.Type.Equals("Appel", StringComparison.OrdinalIgnoreCase));
-            var emailsCount = allInteractions.Count(i => i.Type.Equals("Courriel", StringComparison.OrdinalIgnoreCase));
-            var meetingsCount = allInteractions.Count(i => i.Type.Equals("Rencontre", StringComparison.OrdinalIgnoreCase));
+            var callsCount = allInteractions.Count(i => 
+                i.Type.Equals("Appel", StringComparison.OrdinalIgnoreCase) || 
+                i.Type.Equals("Call", StringComparison.OrdinalIgnoreCase));
+                
+            var emailsCount = allInteractions.Count(i => 
+                i.Type.Equals("Courriel", StringComparison.OrdinalIgnoreCase) || 
+                i.Type.Equals("Email", StringComparison.OrdinalIgnoreCase));
+                
+            var meetingsCount = allInteractions.Count(i => 
+                i.Type.Equals("Rencontre", StringComparison.OrdinalIgnoreCase) || 
+                i.Type.Equals("Meeting", StringComparison.OrdinalIgnoreCase));
+                
             var totalCount = allInteractions.Count;
 
             // Mettre à jour les cartes de statistiques
-            CallsCard.Value = callsCount.ToString();
-            EmailsCard.Value = emailsCount.ToString();
-            MeetingsCard.Value = meetingsCount.ToString();
-            TotalCard.Value = totalCount.ToString();
+            if (CallsCard != null) CallsCard.Value = callsCount.ToString();
+            if (EmailsCard != null) EmailsCard.Value = emailsCount.ToString();
+            if (MeetingsCard != null) MeetingsCard.Value = meetingsCount.ToString();
+            if (TotalCard != null) TotalCard.Value = totalCount.ToString();
         }
 
         private void SetupEventHandlers()
@@ -203,16 +212,25 @@ namespace Nordik_Adventure_PGI.Views.Pages
         private void UpdateFilteredStatistics(List<CustomerInteraction> filteredInteractions)
         {
             // Compter les interactions filtrées par type
-            var callsCount = filteredInteractions.Count(i => i.Type.Equals("Appel", StringComparison.OrdinalIgnoreCase));
-            var emailsCount = filteredInteractions.Count(i => i.Type.Equals("Courriel", StringComparison.OrdinalIgnoreCase));
-            var meetingsCount = filteredInteractions.Count(i => i.Type.Equals("Rencontre", StringComparison.OrdinalIgnoreCase));
+            var callsCount = filteredInteractions.Count(i => 
+                i.Type.Equals("Appel", StringComparison.OrdinalIgnoreCase) || 
+                i.Type.Equals("Call", StringComparison.OrdinalIgnoreCase));
+                
+            var emailsCount = filteredInteractions.Count(i => 
+                i.Type.Equals("Courriel", StringComparison.OrdinalIgnoreCase) || 
+                i.Type.Equals("Email", StringComparison.OrdinalIgnoreCase));
+                
+            var meetingsCount = filteredInteractions.Count(i => 
+                i.Type.Equals("Rencontre", StringComparison.OrdinalIgnoreCase) || 
+                i.Type.Equals("Meeting", StringComparison.OrdinalIgnoreCase));
+                
             var totalCount = filteredInteractions.Count;
 
             // Mettre à jour les cartes de statistiques avec les données filtrées
-            CallsCard.Value = callsCount.ToString();
-            EmailsCard.Value = emailsCount.ToString();
-            MeetingsCard.Value = meetingsCount.ToString();
-            TotalCard.Value = totalCount.ToString();
+            if (CallsCard != null) CallsCard.Value = callsCount.ToString();
+            if (EmailsCard != null) EmailsCard.Value = emailsCount.ToString();
+            if (MeetingsCard != null) MeetingsCard.Value = meetingsCount.ToString();
+            if (TotalCard != null) TotalCard.Value = totalCount.ToString();
         }
 
         private void AddInteraction_Click(object sender, RoutedEventArgs e)

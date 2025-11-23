@@ -87,9 +87,14 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void UpdateStatisticsCards(int todayCount, decimal todayRevenue, int monthCount)
         {
-            // Pour l'instant, nous ne pouvons pas accéder directement aux contrôles nommés
-            // Cette fonctionnalité sera implémentée dans une version future
-            // Les statistiques sont calculées et disponibles pour utilisation
+            if (TodaySalesCard != null)
+                TodaySalesCard.Value = todayCount.ToString();
+            
+            if (TodayRevenueCard != null)
+                TodayRevenueCard.Value = todayRevenue.ToString("C");
+            
+            if (MonthSalesCard != null)
+                MonthSalesCard.Value = monthCount.ToString();
         }
 
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)

@@ -31,9 +31,9 @@
                 <!-- Cartes de statistiques -->
                 <Grid Margin="0,0,0,20">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" MinWidth="300"/>
-                        <ColumnDefinition Width="*" MinWidth="300"/>
-                        <ColumnDefinition Width="*" MinWidth="300"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     
                     <controls:BlobCard x:Name="TodaySalesCard"
@@ -42,8 +42,8 @@
                                       Title="Ventes aujourd'hui"
                                       Value="0"
                                       Height="130"
-                                      MinWidth="280"
-                                      Margin="0,0,15,0"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
                     <controls:BlobCard x:Name="TodayRevenueCard"
                                       Grid.Column="1"
@@ -51,8 +51,8 @@
                                       Title="Revenu du jour"
                                       Value="0,00 $"
                                       Height="130"
-                                      MinWidth="280"
-                                      Margin="0,0,15,0"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
                     <controls:BlobCard x:Name="MonthSalesCard"
                                       Grid.Column="2"
@@ -60,7 +60,7 @@
                                       Title="Ventes ce mois"
                                       Value="0"
                                       Height="130"
-                                      MinWidth="280"
+                                      CardMinWidth="100"
                                       Margin="0,0,0,0"/>
                 </Grid>
                 

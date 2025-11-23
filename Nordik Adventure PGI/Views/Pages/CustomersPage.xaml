@@ -36,9 +36,9 @@
                 <!-- Cartes de statistiques -->
                 <Grid Margin="0,0,0,20">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" MinWidth="300"/>
-                        <ColumnDefinition Width="*" MinWidth="300"/>
-                        <ColumnDefinition Width="*" MinWidth="300"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     
                     <controls:BlobCard Grid.Column="0"
@@ -46,26 +46,24 @@
                                       Title="Total Clients"
                                       Value="{Binding Customers.Count}"
                                       Height="130"
-                                      MinWidth="280"
-                                      Margin="0,0,15,0"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
                     <controls:BlobCard Grid.Column="1"
                                       Icon="✅"
                                       Title="Clients Actifs"
                                       Value="{Binding ActiveCustomers}"
                                       Height="130"
-                                      MinWidth="280"
-                                      Margin="0,0,15,0"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
                     <controls:BlobCard Grid.Column="2"
                                       Icon="💰"
                                       Title="Revenu Total"
                                       Value="{Binding TotalRevenue, StringFormat='{}{0:C}'}"
                                       Height="130"
-                                      MinWidth="280"
+                                      CardMinWidth="100"
                                       Margin="0,0,0,0"/>
-                    
-
                 </Grid>
                 
                 <!-- Barre d'actions -->

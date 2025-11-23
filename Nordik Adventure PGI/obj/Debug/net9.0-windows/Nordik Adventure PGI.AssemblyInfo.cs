@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Nordik Adventure PGI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1109a24eecafd835116b0374dbdc955528219dde")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a435421152cac42cff797cbce30e68dd4275bdb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Nordik Adventure PGI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Nordik Adventure PGI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

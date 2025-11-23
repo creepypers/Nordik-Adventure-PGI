@@ -29,39 +29,50 @@
                           Margin="0,0,0,30"/>
                 
                 <!-- Cartes de statistiques -->
-                <WrapPanel Margin="0,0,0,20" Orientation="Horizontal">
-                    <controls:BlobCard x:Name="TransactionsCard"
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <controls:BlobCard Grid.Column="0"
+                                      x:Name="TransactionsCard"
                                       Icon="📝"
                                       Title="Transactions ce mois"
                                       Value="0"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
-                    <controls:BlobCard x:Name="DebitsCard"
+                    <controls:BlobCard Grid.Column="1"
+                                      x:Name="DebitsCard"
                                       Icon="💰"
                                       Title="Total débits"
                                       Value="0,00 $"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
-                    <controls:BlobCard x:Name="CreditsCard"
+                    <controls:BlobCard Grid.Column="2"
+                                      x:Name="CreditsCard"
                                       Icon="💵"
                                       Title="Total crédits"
                                       Value="0,00 $"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
-                    <controls:BlobCard x:Name="BalanceCard"
+                    <controls:BlobCard Grid.Column="3"
+                                      x:Name="BalanceCard"
                                       Icon="📊"
                                       Title="Solde"
                                       Value="0,00 $"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
-                </WrapPanel>
+                                      CardMinWidth="100"
+                                      Margin="0,0,0,0"/>
+                </Grid>
                 
                 <!-- Barre d'actions -->
                 <Border Background="{StaticResource SecondaryBackgroundBrush}"

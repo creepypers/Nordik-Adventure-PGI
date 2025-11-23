@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 using System.Linq;
 
 namespace Nordik_Adventure_PGI.ViewModels
@@ -11,6 +12,10 @@ namespace Nordik_Adventure_PGI.ViewModels
     {
         private ObservableCollection<MarketingCampaign> _campaigns;
         private ObservableCollection<MarketingAlert> _alerts;
+        private int _activeCampaigns;
+        private string _totalBudget;
+        private string _averageROI;
+        private int _totalConversions;
 
         public MarketingCampaignsPageViewModel()
         {
@@ -32,12 +37,53 @@ namespace Nordik_Adventure_PGI.ViewModels
             set => SetProperty(ref _alerts, value);
         }
 
+        public int ActiveCampaigns
+        {
+            get => _activeCampaigns;
+            set => SetProperty(ref _activeCampaigns, value);
+        }
+
+        public string TotalBudget
+        {
+            get => _totalBudget;
+            set => SetProperty(ref _totalBudget, value);
+        }
+
+        public string AverageROI
+        {
+            get => _averageROI;
+            set => SetProperty(ref _averageROI, value);
+        }
+
+        public int TotalConversions
+        {
+            get => _totalConversions;
+            set => SetProperty(ref _totalConversions, value);
+        }
+
         public void LoadCampaigns()
         {
-            // TODO: Load from MarketingCampaignService when implemented
-            // For now, just clear or load dummy data
             Campaigns.Clear();
-            // Add dummy data for testing if needed
+            var campaigns = MarketingCampaignService.GetAllCampaigns();
+            foreach (var campaign in campaigns)
+            {
+                Campaigns.Add(campaign);
+            }
+            UpdateStatistics();
+        }
+
+        private void UpdateStatistics()
+        {
+            if (Campaigns != null)
+            {
+                ActiveCampaigns = Campaigns.Count(c => c.IsActive);
+                TotalBudget = Campaigns.Sum(c => c.Budget).ToString("C");
+                
+                var roi = Campaigns.Any() ? Campaigns.Average(c => c.ROI) : 0;
+                AverageROI = $"{roi:F2}%";
+                
+                TotalConversions = Campaigns.Sum(c => c.ConversionsAchieved);
+            }
         }
 
         private void LoadAlerts()
@@ -48,25 +94,20 @@ namespace Nordik_Adventure_PGI.ViewModels
 
         public void CreateCampaign(MarketingCampaign campaign)
         {
-            // TODO: Call Service
-            Campaigns.Add(campaign);
+            MarketingCampaignService.AddCampaign(campaign);
+            LoadCampaigns();
         }
 
         public void UpdateCampaign(MarketingCampaign campaign)
         {
-            // TODO: Call Service
-            var existing = Campaigns.FirstOrDefault(c => c.CampaignId == campaign.CampaignId);
-            if (existing != null)
-            {
-                int index = Campaigns.IndexOf(existing);
-                Campaigns[index] = campaign;
-            }
+            MarketingCampaignService.UpdateCampaign(campaign);
+            LoadCampaigns();
         }
 
         public void DeleteCampaign(MarketingCampaign campaign)
         {
-            // TODO: Call Service
-            Campaigns.Remove(campaign);
+            MarketingCampaignService.DeleteCampaign(campaign.CampaignId);
+            LoadCampaigns();
         }
 
         public void FilterCampaignsByStatus(string filter)

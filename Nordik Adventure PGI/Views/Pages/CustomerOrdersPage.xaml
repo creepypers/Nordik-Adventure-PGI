@@ -52,39 +52,50 @@
                 </Border>
 
                 <!-- Statistiques rapides -->
-                <WrapPanel Margin="0,0,0,25" Orientation="Horizontal">
-                    <controls:BlobCard Icon="🆕"
+                <Grid Margin="0,0,0,25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <controls:BlobCard Grid.Column="0"
+                                      Icon="🆕"
                                       Title="Nouvelles"
                                       x:Name="NewOrdersCard"
                                       Value="0"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
-                    <controls:BlobCard Icon="⚙️"
+                    <controls:BlobCard Grid.Column="1"
+                                      Icon="⚙️"
                                       Title="En cours"
                                       x:Name="InProgressOrdersCard"
                                       Value="0"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
-                    <controls:BlobCard Icon="✅"
+                    <controls:BlobCard Grid.Column="2"
+                                      Icon="✅"
                                       Title="Terminées"
                                       x:Name="CompletedOrdersCard"
                                       Value="0"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
+                                      CardMinWidth="100"
+                                      Margin="0,0,10,0"/>
                     
-                    <controls:BlobCard Icon="💰"
+                    <controls:BlobCard Grid.Column="3"
+                                      Icon="💰"
                                       Title="CA du mois"
                                       x:Name="RevenueCard"
                                       Value="0,00 €"
                                       Height="130"
-                                      Width="240"
-                                      Margin="0,0,15,15"/>
-                </WrapPanel>
+                                      CardMinWidth="100"
+                                      Margin="0,0,0,0"/>
+                </Grid>
 
                 <!-- Filtres et recherche -->
                 <Border Background="{StaticResource SecondaryBackgroundBrush}"
