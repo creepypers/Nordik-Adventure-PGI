@@ -34,7 +34,7 @@ namespace Nordik_Adventure_PGI.Models
         // Calculated properties
         public bool IsActive => Status == "En cours" && (!EndDate.HasValue || EndDate.Value >= DateTime.Now);
         public decimal ConversionRate => LeadsGenerated > 0 ? (decimal)ConversionsAchieved / LeadsGenerated * 100 : 0;
-        public bool CanBeConcluded => Status == "En cours";
+        public bool CanBeConcluded => Status != "Terminée" && Status != "Annulée";
         public string FormattedBudget => Budget.ToString("C");
         public int DurationInDays => EndDate.HasValue ? (EndDate.Value - StartDate).Days : 0;
         public string PeriodText => $"{StartDate:dd/MM/yyyy} - {(EndDate.HasValue ? EndDate.Value.ToString("dd/MM/yyyy") : "En cours")}";

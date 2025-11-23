@@ -263,8 +263,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 // Vérifier si la campagne peut être conclue
                 if (!campaign.CanBeConcluded)
                 {
-                    MessageBox.Show($"La campagne '{campaign.Name}' ne peut pas être conclue dans son état actuel.\n" +
-                                  "Seules les campagnes terminées ou en pause peuvent être conclues.", 
+                    MessageBox.Show($"La campagne '{campaign.Name}' est déjà terminée ou annulée.", 
                                   "Impossible de conclure", 
                                   MessageBoxButton.OK, 
                                   MessageBoxImage.Warning);

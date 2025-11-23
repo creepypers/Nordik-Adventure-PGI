@@ -170,19 +170,31 @@
                     <!-- SKU -->
                     <DataGridTextColumn Header="SKU" 
                                         Binding="{Binding SKU}" 
-                                        Width="100"
+                                        Width="90"
                                         IsReadOnly="True"/>
                     
                     <!-- Nom du produit -->
                     <DataGridTextColumn Header="Nom du produit" 
                                         Binding="{Binding Name}" 
-                                        Width="200"
+                                        Width="180"
                                         IsReadOnly="True"/>
                     
                     <!-- Catégorie -->
                     <DataGridTextColumn Header="Catégorie" 
                                         Binding="{Binding Category.Name}" 
-                                        Width="120"
+                                        Width="110"
+                                        IsReadOnly="True"/>
+
+                    <!-- Prix -->
+                    <DataGridTextColumn Header="Prix" 
+                                        Binding="{Binding Price, StringFormat={}{0:C}}" 
+                                        Width="80"
+                                        IsReadOnly="True"/>
+
+                    <!-- Coût -->
+                    <DataGridTextColumn Header="Coût" 
+                                        Binding="{Binding Cost, StringFormat={}{0:C}}" 
+                                        Width="80"
                                         IsReadOnly="True"/>
                     
                     <!-- Quantité -->
@@ -206,7 +218,7 @@
                     <!-- Seuil -->
                     <DataGridTextColumn Header="Seuil" 
                                         Binding="{Binding Threshold}" 
-                                        Width="70"
+                                        Width="60"
                                         IsReadOnly="True">
                         <DataGridTextColumn.ElementStyle>
                             <Style TargetType="TextBlock">
@@ -218,7 +230,13 @@
                     <!-- Fournisseur -->
                     <DataGridTextColumn Header="Fournisseur" 
                                         Binding="{Binding Supplier.Name}" 
-                                        Width="200"
+                                        Width="150"
+                                        IsReadOnly="True"/>
+
+                    <!-- Entrepôt -->
+                    <DataGridTextColumn Header="Entrepôt" 
+                                        Binding="{Binding Warehouse.LocationCode}" 
+                                        Width="80"
                                         IsReadOnly="True"/>
                     
                     <!-- Statut -->

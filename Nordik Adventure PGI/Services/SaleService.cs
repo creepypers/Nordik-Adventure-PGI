@@ -59,6 +59,161 @@ namespace Nordik_Adventure_PGI.Services
             }
             
             context.SaveChanges();
+
+            // Create Accounting Entries
+            // 1. Debit Accounts Receivable (Clients)
+            AccountingService.AddEntry(new AccountingEntry
+            {
+                Date = sale.Date,
+                Type = "Revenu",
+                Category = "Ventes",
+                Description = $"Vente #{sale.SaleId} - {sale.CustomerName}",
+                Debit = sale.Total,
+                Credit = 0,
+                Account = "Comptes Clients",
+                Reference = sale.SaleId
+            });
+
+            // 2. Credit Sales Revenue
+            AccountingService.AddEntry(new AccountingEntry
+            {
+                Date = sale.Date,
+                Type = "Revenu",
+                Category = "Ventes",
+                Description = $"Revenu Vente #{sale.SaleId}",
+                Debit = 0,
+                Credit = sale.Subtotal,
+                Account = "Ventes de marchandises",
+                Reference = sale.SaleId
+            });
+
+            // 3. Credit Taxes Payable
+            if (sale.Tax > 0)
+            {
+                AccountingService.AddEntry(new AccountingEntry
+                {
+                    Date = sale.Date,
+                    Type = "Passif",
+                    Category = "Taxes",
+                    Description = $"Taxes sur Vente #{sale.SaleId}",
+                    Debit = 0,
+                    Credit = sale.Tax,
+                    Account = "Taxes à payer",
+                    Reference = sale.SaleId
+                });
+            }
+
+            // 4. COGS (Cost of Goods Sold) and Inventory Reduction
+            foreach (var item in sale.Items)
+            {
+                var product = context.Products.FirstOrDefault(p => p.ProductId == item.ProductId);
+                if (product != null)
+                {
+                    // Update Stock
+                    product.StockQuantity -= item.Quantity;
+
+                    // Accounting
+                    decimal totalCost = product.Cost * item.Quantity;
+
+                    // Debit COGS
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = sale.Date,
+                        Type = "Charge",
+                        Category = "Ventes",
+                        Description = $"Coût des marchandises - {product.Name}",
+                        Debit = totalCost,
+                        Credit = 0,
+                        Account = "Coût des marchandises vendues",
+                        Reference = sale.SaleId
+                    });
+
+                    // Credit Inventory
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = sale.Date,
+                        Type = "Actif",
+                        Category = "Stock",
+                        Description = $"Sortie Stock Vente - {product.Name}",
+                        Debit = 0,
+                        Credit = totalCost,
+                        Account = "Stock de marchandises",
+                        Reference = sale.SaleId
+                    });
+                }
+            }
+            context.SaveChanges();
+
+            // 5. Immediate Payment (if applicable)
+            if (sale.PaymentStatus == "Payé")
+            {
+                // Debit Bank
+                AccountingService.AddEntry(new AccountingEntry
+                {
+                    Date = sale.Date,
+                    Type = "Actif",
+                    Category = "Liquidités",
+                    Description = $"Paiement Vente #{sale.SaleId}",
+                    Debit = sale.Total,
+                    Credit = 0,
+                    Account = "Banque",
+                    Reference = sale.SaleId
+                });
+
+                // Credit Accounts Receivable (to clear the debt created in step 1)
+                AccountingService.AddEntry(new AccountingEntry
+                {
+                    Date = sale.Date,
+                    Type = "Actif",
+                    Category = "Créances",
+                    Description = $"Règlement Vente #{sale.SaleId}",
+                    Debit = 0,
+                    Credit = sale.Total,
+                    Account = "Comptes Clients",
+                    Reference = sale.SaleId
+                });
+            }
+
+            // 4. COGS (Cost of Goods Sold) and Inventory Reduction
+            foreach (var item in sale.Items)
+            {
+                var product = context.Products.FirstOrDefault(p => p.ProductId == item.ProductId);
+                if (product != null)
+                {
+                    // Update Stock
+                    product.StockQuantity -= item.Quantity;
+
+                    // Accounting
+                    decimal totalCost = product.Cost * item.Quantity;
+
+                    // Debit COGS
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = sale.Date,
+                        Type = "Charge",
+                        Category = "Ventes",
+                        Description = $"Coût des marchandises - {product.Name}",
+                        Debit = totalCost,
+                        Credit = 0,
+                        Account = "Coût des marchandises vendues",
+                        Reference = sale.SaleId
+                    });
+
+                    // Credit Inventory
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = sale.Date,
+                        Type = "Actif",
+                        Category = "Stock",
+                        Description = $"Sortie Stock Vente - {product.Name}",
+                        Debit = 0,
+                        Credit = totalCost,
+                        Account = "Stock de marchandises",
+                        Reference = sale.SaleId
+                    });
+                }
+            }
+            context.SaveChanges();
         }
 
         public static void UpdateSale(Sale sale)

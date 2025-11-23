@@ -63,7 +63,6 @@ c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\o
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.g.cs
-c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.g.cs
@@ -102,7 +101,6 @@ C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\FinancialDashboardView.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.baml
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CRMOverviewPage.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.baml
@@ -260,3 +258,5 @@ C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\b
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditTaxWindow.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditTaxWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddAccountingEntryWindow.baml
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddAccountingEntryWindow.g.cs

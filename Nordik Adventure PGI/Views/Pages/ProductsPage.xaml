@@ -16,61 +16,69 @@
     </UserControl.Resources>
     
     <Grid Background="{StaticResource PrimaryBackgroundBrush}">
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="25">
-            <StackPanel>
-                <!-- En-tête -->
-                <TextBlock Text="📦 Gestion des Produits"
-                          FontFamily="{StaticResource NordikFontFamily}"
-                          FontSize="28"
-                          FontWeight="Bold"
-                          Foreground="{StaticResource TextPrimaryBrush}"
-                          Margin="0,0,0,10"/>
-                
-                <TextBlock Text="Gérez votre catalogue de produits"
-                          FontFamily="{StaticResource NordikFontFamily}"
-                          FontSize="14"
-                          Foreground="{StaticResource TextSecondaryBrush}"
-                          Margin="0,0,0,30"/>
-                
-                <!-- Cartes de statistiques -->
-                <Grid Margin="0,0,0,30">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid MinHeight="750">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="25,25,25,0">
+                    <!-- En-tête -->
+                    <TextBlock Text="📦 Gestion des Produits"
+                              FontFamily="{StaticResource NordikFontFamily}"
+                              FontSize="28"
+                              FontWeight="Bold"
+                              Foreground="{StaticResource TextPrimaryBrush}"
+                              Margin="0,0,0,10"/>
                     
-                    <controls:BlobCard Grid.Column="0"
-                                      Icon="📦"
-                                      Title="Total Produits"
-                                      Value="{Binding Products.Count}"
-                                      Margin="0,0,15,0"/>
+                    <TextBlock Text="Gérez votre catalogue de produits"
+                              FontFamily="{StaticResource NordikFontFamily}"
+                              FontSize="14"
+                              Foreground="{StaticResource TextSecondaryBrush}"
+                              Margin="0,0,0,30"/>
                     
-                    <controls:BlobCard Grid.Column="1"
-                                      Icon="⚠️"
-                                      Title="Stock Faible"
-                                      Value="{Binding LowStockProducts, Mode=OneWay}"
-                                      Margin="0,0,15,0"/>
-                    
-                    <controls:BlobCard Grid.Column="2"
-                                      Icon="📂"
-                                      Title="Catégories"
-                                      Value="{Binding CategoryCount}"
-                                      Margin="0,0,15,0"/>
-                    
-                    <controls:BlobCard Grid.Column="3"
-                                      Icon="✅"
-                                      Title="Actifs"
-                                      Value="{Binding ActiveProductsCount}"/>
-                </Grid>
+                    <!-- Cartes de statistiques -->
+                    <Grid Margin="0,0,0,30">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <controls:BlobCard Grid.Column="0"
+                                          Icon="📦"
+                                          Title="Total Produits"
+                                          Value="{Binding Products.Count}"
+                                          Margin="0,0,15,0"/>
+                        
+                        <controls:BlobCard Grid.Column="1"
+                                          Icon="⚠️"
+                                          Title="Stock Faible"
+                                          Value="{Binding LowStockProducts, Mode=OneWay}"
+                                          Margin="0,0,15,0"/>
+                        
+                        <controls:BlobCard Grid.Column="2"
+                                          Icon="📂"
+                                          Title="Catégories"
+                                          Value="{Binding CategoryCount}"
+                                          Margin="0,0,15,0"/>
+                        
+                        <controls:BlobCard Grid.Column="3"
+                                          Icon="✅"
+                                          Title="Actifs"
+                                          Value="{Binding ActiveProductsCount}"/>
+                    </Grid>
+                </StackPanel>
                 
                 <!-- Tableau des produits avec widget personnalisé -->
-                <Border Background="{StaticResource PrimaryBackgroundBrush}" 
+                <Border Grid.Row="1"
+                        Background="{StaticResource PrimaryBackgroundBrush}" 
                         BorderBrush="{StaticResource InterfaceElementsBrush}" 
                         BorderThickness="1" 
                         Padding="0" 
-                        Margin="0,0,0,30">
+                        Margin="25,0,25,25">
                     <Border.Effect>
                         <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
                                           BlurRadius="15" 
@@ -80,7 +88,7 @@
 
                     <controls:ProductTableSection DataContext="{Binding}"/>
                 </Border>
-            </StackPanel>
+            </Grid>
         </ScrollViewer>
     </Grid>
 </UserControl>

@@ -96,13 +96,23 @@
                                  CanUserAddRows="False"
                                  Height="200"
                                  Background="Transparent"
-                                 BorderThickness="0">
+                                 BorderThickness="0"
+                                 ItemsSource="{Binding SupplierOrders}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="N° Commande" Width="120" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="Date" Width="100" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="Fournisseur" Width="150" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="Produits" Width="*" IsReadOnly="True"/>
-                                <DataGridTextColumn Header="Statut" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="N° Commande" Binding="{Binding OrderId}" Width="120" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Date" Binding="{Binding OrderDate, StringFormat=d}" Width="100" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Fournisseur" Binding="{Binding SupplierName}" Width="150" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=C}" Width="100" IsReadOnly="True"/>
+                                <DataGridTemplateColumn Header="Statut" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding Status, Converter={StaticResource StatusToBrushConverter}}"
+                                                    CornerRadius="10" Padding="8,2">
+                                                <TextBlock Text="{Binding Status}" Foreground="White" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
                     </StackPanel>

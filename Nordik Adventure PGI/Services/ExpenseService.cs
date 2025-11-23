@@ -45,6 +45,35 @@ namespace Nordik_Adventure_PGI.Services
             }
             context.Expenses.Add(expense);
             context.SaveChanges();
+
+            // Create Accounting Entries
+            // 1. Debit Expense Account
+            AccountingService.AddEntry(new AccountingEntry
+            {
+                Date = expense.Date,
+                Type = "Charge",
+                Category = expense.Category,
+                Description = $"Dépense #{expense.ExpenseId} - {expense.Description}",
+                Debit = expense.Amount,
+                Credit = 0,
+                Account = "Charges d'exploitation", // Could be more specific based on Category
+                Reference = expense.ExpenseId
+            });
+
+            // 2. Credit Bank or Accounts Payable
+            string creditAccount = expense.Status == "Payé" ? "Banque" : "Comptes Fournisseurs";
+            
+            AccountingService.AddEntry(new AccountingEntry
+            {
+                Date = expense.Date,
+                Type = "Passif/Actif",
+                Category = "Paiement",
+                Description = $"Contrepartie Dépense #{expense.ExpenseId}",
+                Debit = 0,
+                Credit = expense.Amount,
+                Account = creditAccount,
+                Reference = expense.ExpenseId
+            });
         }
 
         public static void UpdateExpense(Expense expense)

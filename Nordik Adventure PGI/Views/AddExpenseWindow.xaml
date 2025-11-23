@@ -135,9 +135,12 @@
                                       FontWeight="SemiBold"
                                       Foreground="{StaticResource TextPrimaryBrush}"
                                       Margin="0,0,0,8"/>
-                            <TextBox x:Name="SupplierTextBox"
-                                    Style="{StaticResource NordikTextBoxStyle}"
-                                    Height="40"/>
+                            <ComboBox x:Name="SupplierComboBox"
+                                     Style="{StaticResource NordikComboBoxStyle}"
+                                     Height="40"
+                                     DisplayMemberPath="Name"
+                                     SelectedValuePath="Name"
+                                     IsEditable="True"/>
                         </StackPanel>
                         
                         <!-- Colonne Droite -->
@@ -183,9 +186,12 @@
                                       FontWeight="SemiBold"
                                       Foreground="{StaticResource TextPrimaryBrush}"
                                       Margin="0,0,0,8"/>
-                            <TextBox x:Name="ReferenceTextBox"
-                                    Style="{StaticResource NordikTextBoxStyle}"
-                                    Height="40"/>
+                            <ComboBox x:Name="ReferenceComboBox"
+                                     Style="{StaticResource NordikComboBoxStyle}"
+                                     Height="40"
+                                     DisplayMemberPath="OrderNumber"
+                                     SelectedValuePath="OrderNumber"
+                                     IsEditable="True"/>
                         </StackPanel>
                         
                         <!-- Statut -->

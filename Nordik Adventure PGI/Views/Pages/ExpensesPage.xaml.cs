@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views.Pages
 {
@@ -19,75 +20,16 @@ namespace Nordik_Adventure_PGI.Views.Pages
             AllExpenses = new ObservableCollection<Expense>();
             ExpensesDataGrid.ItemsSource = Expenses;
             
-            LoadTestData();
+            LoadExpenses();
             UpdateStatistics();
         }
 
-        private void LoadTestData()
+        private void LoadExpenses()
         {
-            var expenses = new[]
-            {
-                new Expense
-                {
-                    ExpenseId = "D-2025-001",
-                    Date = DateTime.Now.AddDays(-5),
-                    Category = "Salaires",
-                    Description = "Salaire employé - Janvier 2025",
-                    Supplier = "Jean Dupont",
-                    Amount = 3500m,
-                    PaymentMethod = "Virement bancaire",
-                    Reference = "SAL-2025-01",
-                    Status = "Payée"
-                },
-                new Expense
-                {
-                    ExpenseId = "D-2025-002",
-                    Date = DateTime.Now.AddDays(-3),
-                    Category = "Loyer",
-                    Description = "Loyer boutique - Janvier 2025",
-                    Supplier = "Immobilier Nordik",
-                    Amount = 1500m,
-                    PaymentMethod = "Prélèvement automatique",
-                    Reference = "LOYER-01",
-                    Status = "Payée"
-                },
-                new Expense
-                {
-                    ExpenseId = "D-2025-003",
-                    Date = DateTime.Now.AddDays(-2),
-                    Category = "Électricité",
-                    Description = "Facture électricité - Décembre 2024",
-                    Supplier = "Hydro-Québec",
-                    Amount = 245.50m,
-                    PaymentMethod = "Prélèvement automatique",
-                    Reference = "HQ-12-2024",
-                    Status = "Payée"
-                },
-                new Expense
-                {
-                    ExpenseId = "D-2025-004",
-                    Date = DateTime.Now.AddDays(-1),
-                    Category = "Marketing",
-                    Description = "Publicité Facebook - Janvier",
-                    Supplier = "Meta Platforms",
-                    Amount = 350m,
-                    PaymentMethod = "Carte de crédit",
-                    Reference = "FB-01-2025",
-                    Status = "Payée"
-                },
-                new Expense
-                {
-                    ExpenseId = "D-2025-005",
-                    Date = DateTime.Now,
-                    Category = "Fournitures",
-                    Description = "Fournitures de bureau",
-                    Supplier = "Bureau en Gros",
-                    Amount = 125.75m,
-                    PaymentMethod = "Carte de crédit",
-                    Reference = "BEG-2025-001",
-                    Status = "En attente"
-                }
-            };
+            Expenses.Clear();
+            AllExpenses.Clear();
+            
+            var expenses = ExpenseService.GetAllExpenses().OrderByDescending(e => e.Date);
 
             foreach (var expense in expenses)
             {

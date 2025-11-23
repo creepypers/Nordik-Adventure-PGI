@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views
 {
@@ -22,7 +23,7 @@ namespace Nordik_Adventure_PGI.Views
 
         private void LoadData()
         {
-            // Charger les factures et clients (simulation)
+            // Charger les factures et clients réels
             _invoices = GetInvoices();
             _customers = GetCustomers();
 
@@ -33,26 +34,16 @@ namespace Nordik_Adventure_PGI.Views
 
         private List<Invoice> GetInvoices()
         {
-            // Simulation de données - remplacer par un appel au service réel
-            return new List<Invoice>
-            {
-                new Invoice { InvoiceNumber = "FAC-2024-001", CustomerName = "Jean Dupont", TotalAmount = 1250.00m, AmountPaid = 0, Status = "Non payée" },
-                new Invoice { InvoiceNumber = "FAC-2024-002", CustomerName = "Marie Martin", TotalAmount = 850.50m, AmountPaid = 200.00m, Status = "Partiellement payée" },
-                new Invoice { InvoiceNumber = "FAC-2024-003", CustomerName = "Pierre Durand", TotalAmount = 2100.75m, AmountPaid = 0, Status = "Non payée" }
-            };
+            // Récupérer les factures non payées depuis le service
+            return InvoiceService.GetAllInvoices()
+                .Where(i => i.Status != "Payé")
+                .ToList();
         }
 
         private List<Customer> GetCustomers()
         {
-            // Simulation de données - remplacer par un appel au service réel
-            return new List<Customer>
-            {
-                new Customer { CustomerId = 1, Name = "Jean Dupont", Email = "jean.dupont@email.com" },
-                new Customer { CustomerId = 2, Name = "Marie Martin", Email = "marie.martin@email.com" },
-                new Customer { CustomerId = 3, Name = "Pierre Durand", Email = "pierre.durand@email.com" },
-                new Customer { CustomerId = 4, Name = "Sophie Bernard", Email = "sophie.bernard@email.com" },
-                new Customer { CustomerId = 5, Name = "Lucas Petit", Email = "lucas.petit@email.com" }
-            };
+            // Récupérer tous les clients depuis le service
+            return CustomerService.GetAllCustomers();
         }
 
         private void InvoiceComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

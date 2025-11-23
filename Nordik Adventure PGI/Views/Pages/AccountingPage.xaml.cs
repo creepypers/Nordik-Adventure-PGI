@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views.Pages
 {
@@ -17,93 +18,23 @@ namespace Nordik_Adventure_PGI.Views.Pages
             Entries = new ObservableCollection<AccountingEntry>();
             AccountingDataGrid.ItemsSource = Entries;
             
-            LoadTestData();
+            LoadEntries();
             UpdateStatistics();
         }
 
-        private void LoadTestData()
+        private void LoadEntries()
         {
-            decimal balance = 0;
-
-            // Solde initial
-            var initialEntry = new AccountingEntry
+            Entries.Clear();
+            var entries = AccountingService.GetAllEntries().OrderBy(e => e.Date);
+            
+            decimal runningBalance = 0;
+            foreach (var entry in entries)
             {
-                EntryId = "E-2025-001",
-                Date = DateTime.Now.AddMonths(-1),
-                Type = "Solde initial",
-                Description = "Solde d'ouverture",
-                Reference = "INIT",
-                Debit = 10000m,
-                Credit = 0,
-                Balance = 10000m,
-                Category = "Capital"
-            };
-            balance = initialEntry.Balance;
-            Entries.Add(initialEntry);
-
-            // Vente
-            var saleEntry = new AccountingEntry
-            {
-                EntryId = "E-2025-002",
-                Date = DateTime.Now.AddDays(-5),
-                Type = "Vente",
-                Description = "Vente équipement camping - Jean Tremblay",
-                Reference = "V-2025-001",
-                Debit = 1311.44m,
-                Credit = 0,
-                Category = "Revenus"
-            };
-            balance += saleEntry.Debit;
-            saleEntry.Balance = balance;
-            Entries.Add(saleEntry);
-
-            // Achat
-            var purchaseEntry = new AccountingEntry
-            {
-                EntryId = "E-2025-003",
-                Date = DateTime.Now.AddDays(-3),
-                Type = "Achat",
-                Description = "Commande fournisseur - Équipements Nordik",
-                Reference = "CA-2025-001",
-                Debit = 0,
-                Credit = 2500m,
-                Category = "Achats"
-            };
-            balance -= purchaseEntry.Credit;
-            purchaseEntry.Balance = balance;
-            Entries.Add(purchaseEntry);
-
-            // Salaire
-            var salaryEntry = new AccountingEntry
-            {
-                EntryId = "E-2025-004",
-                Date = DateTime.Now.AddDays(-2),
-                Type = "Salaire",
-                Description = "Salaire employé - Janvier 2025",
-                Reference = "SAL-2025-01",
-                Debit = 0,
-                Credit = 3500m,
-                Category = "Salaires"
-            };
-            balance -= salaryEntry.Credit;
-            salaryEntry.Balance = balance;
-            Entries.Add(salaryEntry);
-
-            // Loyer
-            var rentEntry = new AccountingEntry
-            {
-                EntryId = "E-2025-005",
-                Date = DateTime.Now.AddDays(-1),
-                Type = "Loyer",
-                Description = "Loyer boutique - Janvier 2025",
-                Reference = "LOYER-01",
-                Debit = 0,
-                Credit = 1500m,
-                Category = "Loyer"
-            };
-            balance -= rentEntry.Credit;
-            rentEntry.Balance = balance;
-            Entries.Add(rentEntry);
+                // Recalculate running balance to ensure consistency
+                runningBalance += entry.Debit - entry.Credit;
+                entry.Balance = runningBalance;
+                Entries.Add(entry);
+            }
         }
 
         private void UpdateStatistics()
@@ -123,15 +54,15 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void AddEntry_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new AddExpenseWindow();
-            if (dialog.ShowDialog() == true && dialog.CreatedExpense != null)
+            var dialog = new AddAccountingEntryWindow();
+            if (dialog.ShowDialog() == true && dialog.DebitEntry != null && dialog.CreditEntry != null)
             {
-                AddExpenseEntry(dialog.CreatedExpense);
+                // Add both entries (Debit and Credit)
+                AddEntry(dialog.DebitEntry);
+                AddEntry(dialog.CreditEntry);
                 
                 MessageBox.Show(
-                    $"Écriture comptable ajoutée!\n\n" +
-                    $"Type: {dialog.CreatedExpense.Category}\n" +
-                    $"Montant: {dialog.CreatedExpense.Amount:C}",
+                    "Écriture comptable ajoutée avec succès!",
                     "Succès",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
@@ -142,6 +73,10 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             decimal lastBalance = Entries.LastOrDefault()?.Balance ?? 0;
             entry.Balance = lastBalance + entry.Debit - entry.Credit;
+            
+            // Save to database
+            AccountingService.AddEntry(entry);
+            
             Entries.Add(entry);
             UpdateStatistics();
         }

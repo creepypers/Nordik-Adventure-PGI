@@ -11,7 +11,24 @@ public class CountToVisibilityConverter : IValueConverter
     {
         if (value is int count)
         {
-            return count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            bool invert = false;
+            if (parameter != null)
+            {
+                string paramStr = parameter.ToString();
+                if (paramStr == "0" || paramStr.ToLower() == "false" || paramStr.ToLower() == "inverse")
+                {
+                    invert = true;
+                }
+            }
+
+            if (invert)
+            {
+                return count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            else
+            {
+                return count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
         }
         return Visibility.Collapsed;
     }

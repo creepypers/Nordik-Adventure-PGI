@@ -47,6 +47,9 @@ namespace Nordik_Adventure_PGI.Services
 
             if (existing != null)
             {
+                bool wasConfirmed = existing.Status == "Confirmée" || existing.Status == "Livrée";
+                bool isNowConfirmed = order.Status == "Confirmée" || order.Status == "Livrée";
+
                 existing.Status = order.Status;
                 existing.ExpectedDeliveryDate = order.ExpectedDeliveryDate;
                 existing.ActualDeliveryDate = order.ActualDeliveryDate;
@@ -55,6 +58,66 @@ namespace Nordik_Adventure_PGI.Services
                 // Update other fields if necessary, but usually status is the main one changing after creation
                 
                 context.SaveChanges();
+
+                // Create Accounting Entries if status changed to Confirmed/Delivered
+                if (!wasConfirmed && isNowConfirmed)
+                {
+                    // Update Stock for each item
+                    foreach (var item in existing.Items)
+                    {
+                        var product = context.Products.FirstOrDefault(p => p.ProductId == item.ProductId);
+                        if (product != null)
+                        {
+                            product.StockQuantity += item.Quantity;
+                            
+                            // Update Last Supply Date
+                            product.StockEntryDate = DateTime.Now;
+                        }
+                    }
+                    context.SaveChanges();
+
+                    // 1. Debit Inventory (Stock)
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = DateTime.Now,
+                        Type = "Actif",
+                        Category = "Stock",
+                        Description = $"Achat Stock - Commande #{existing.OrderNumber}",
+                        Debit = existing.Subtotal,
+                        Credit = 0,
+                        Account = "Stock",
+                        Reference = existing.OrderNumber
+                    });
+
+                    // 2. Debit Taxes Receivable
+                    if (existing.TPS + existing.TVQ > 0)
+                    {
+                        AccountingService.AddEntry(new AccountingEntry
+                        {
+                            Date = DateTime.Now,
+                            Type = "Actif",
+                            Category = "Taxes",
+                            Description = $"Taxes sur Achat #{existing.OrderNumber}",
+                            Debit = existing.TPS + existing.TVQ,
+                            Credit = 0,
+                            Account = "Taxes à recevoir",
+                            Reference = existing.OrderNumber
+                        });
+                    }
+
+                    // 3. Credit Accounts Payable (Fournisseurs)
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = DateTime.Now,
+                        Type = "Passif",
+                        Category = "Dettes",
+                        Description = $"Dette Fournisseur - {existing.SupplierName}",
+                        Debit = 0,
+                        Credit = existing.Total,
+                        Account = "Comptes Fournisseurs",
+                        Reference = existing.OrderNumber
+                    });
+                }
             }
         }
     }

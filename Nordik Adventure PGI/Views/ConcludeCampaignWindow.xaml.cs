@@ -51,6 +51,8 @@ namespace Nordik_Adventure_PGI.Views
                 // Créer les données de conclusion
                 var conclusionData = new CampaignConclusionData
                 {
+                    CampaignId = _campaign.CampaignId,
+                    ConclusionDate = DateTime.Now,
                     ConclusionSummary = ConclusionSummaryTextBox.Text.Trim(),
                     ActualSpent = ParseDecimal(ActualSpentTextBox.Text),
                     LeadsGenerated = ParseInt(LeadsGeneratedTextBox.Text),

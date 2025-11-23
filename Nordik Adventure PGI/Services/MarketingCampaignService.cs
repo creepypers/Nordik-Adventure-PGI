@@ -106,6 +106,34 @@ namespace Nordik_Adventure_PGI.Services
                     campaign.ROI = 0;
                 
                 context.SaveChanges();
+
+                // Create Accounting Entries for Campaign Cost
+                if (campaign.ActualCost > 0)
+                {
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = data.ConclusionDate,
+                        Type = "Charge",
+                        Category = "Marketing",
+                        Description = $"Coût Campagne - {campaign.Name}",
+                        Debit = campaign.ActualCost,
+                        Credit = 0,
+                        Account = "Publicité et promotion",
+                        Reference = $"CAMP-{campaign.CampaignId}"
+                    });
+
+                    AccountingService.AddEntry(new AccountingEntry
+                    {
+                        Date = data.ConclusionDate,
+                        Type = "Passif",
+                        Category = "Dettes",
+                        Description = $"Dette Fournisseur (Marketing) - {campaign.Name}",
+                        Debit = 0,
+                        Credit = campaign.ActualCost,
+                        Account = "Comptes Fournisseurs",
+                        Reference = $"CAMP-{campaign.CampaignId}"
+                    });
+                }
             }
         }
     }

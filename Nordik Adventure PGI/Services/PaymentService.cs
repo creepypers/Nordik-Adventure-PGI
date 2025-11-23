@@ -29,6 +29,33 @@ namespace Nordik_Adventure_PGI.Services
             payment.PaymentId = 0;
             context.Payments.Add(payment);
             context.SaveChanges();
+
+            // Create Accounting Entries
+            // 1. Debit Bank (Cash In)
+            AccountingService.AddEntry(new AccountingEntry
+            {
+                Date = payment.Date,
+                Type = "Actif",
+                Category = "Liquidités",
+                Description = $"Paiement reçu - {payment.CustomerName} ({payment.InvoiceNumber})",
+                Debit = payment.Amount,
+                Credit = 0,
+                Account = "Banque",
+                Reference = payment.Reference
+            });
+
+            // 2. Credit Accounts Receivable (Client paid debt)
+            AccountingService.AddEntry(new AccountingEntry
+            {
+                Date = payment.Date,
+                Type = "Actif",
+                Category = "Créances",
+                Description = $"Règlement facture {payment.InvoiceNumber}",
+                Debit = 0,
+                Credit = payment.Amount,
+                Account = "Comptes Clients",
+                Reference = payment.Reference
+            });
         }
 
         public static void UpdatePayment(Payment payment)
