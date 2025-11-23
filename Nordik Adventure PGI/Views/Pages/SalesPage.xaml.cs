@@ -19,9 +19,8 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             InitializeComponent();
             
-            // Utiliser les collections optimisées
-            Sales = PerformanceOptimizationService.CreateOptimizedCollection<Sale>();
-            _allSales = PerformanceOptimizationService.CreateOptimizedCollection<Sale>();
+            Sales = new ObservableCollection<Sale>();
+            _allSales = new ObservableCollection<Sale>();
             
             SalesDataGrid.ItemsSource = Sales;
             
@@ -38,17 +37,15 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             try
             {
-                // Utiliser le cache pour améliorer les performances
-                var salesFromService = PerformanceOptimizationService.CacheManager.GetOrSet(
-                    "AllSales",
-                    () => SaleService.GetAllSales().OrderByDescending(s => s.Date).ToList());
+                var salesFromService = SaleService.GetAllSales().OrderByDescending(s => s.Date).ToList();
                 
-                // Mettre à jour les collections de manière optimisée
-                PerformanceOptimizationService.UpdateCollectionOptimized(_allSales, salesFromService);
-                PerformanceOptimizationService.UpdateCollectionOptimized(Sales, salesFromService);
-
-                // Debug: Afficher le nombre de ventes chargées
-                System.Diagnostics.Debug.WriteLine($"SalesPage: {salesFromService.Count} ventes chargées depuis SaleService (optimisé)");
+                _allSales.Clear();
+                Sales.Clear();
+                foreach (var sale in salesFromService)
+                {
+                    _allSales.Add(sale);
+                    Sales.Add(sale);
+                }
             }
             catch (Exception ex)
             {
@@ -76,8 +73,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 var monthSales = SaleService.GetSalesByDateRange(startOfMonth, today);
                 var monthCount = monthSales.Count;
                 
-                // Mettre à jour les cartes (nous devrons accéder aux contrôles par leur nom)
-                // Pour l'instant, nous utiliserons les valeurs par défaut et les mettrons à jour via le code-behind
                 UpdateStatisticsCards(todayCount, todayRevenue, monthCount);
             }
             catch (Exception ex)
@@ -97,11 +92,10 @@ namespace Nordik_Adventure_PGI.Views.Pages
             // Les statistiques sont calculées et disponibles pour utilisation
         }
 
-        private async void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             var searchText = SearchTextBox.Text?.Trim() ?? string.Empty;
             
-            // Éviter les recherches redondantes
             if (searchText == _lastSearchText)
                 return;
                 
@@ -109,21 +103,16 @@ namespace Nordik_Adventure_PGI.Views.Pages
             
             try
             {
-                // Utiliser la recherche avec debouncing pour optimiser les performances
-                var filteredSales = await PerformanceOptimizationService.DebouncedSearch(
-                    "SalesPage_Search",
-                    searchText,
-                    _allSales,
-                    (sale, search) => 
-                        sale.SaleId.ToLower().Contains(search) ||
-                        sale.CustomerName.ToLower().Contains(search) ||
-                        sale.PaymentStatus.ToLower().Contains(search));
+                var filteredSales = _allSales.Where(sale => 
+                        sale.SaleId.ToLower().Contains(searchText.ToLower()) ||
+                        sale.CustomerName.ToLower().Contains(searchText.ToLower()) ||
+                        sale.PaymentStatus.ToLower().Contains(searchText.ToLower())).ToList();
 
-                // Mettre à jour la collection de manière optimisée sur le thread UI
-                PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                Sales.Clear();
+                foreach (var sale in filteredSales)
                 {
-                    PerformanceOptimizationService.UpdateCollectionOptimized(Sales, filteredSales);
-                });
+                    Sales.Add(sale);
+                }
             }
             catch (Exception ex)
             {
@@ -145,25 +134,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 var dialog = new AddSaleWindow();
                 if (dialog.ShowDialog() == true && dialog.CreatedSale != null)
                 {
-                    // Invalider le cache pour forcer le rechargement
-                    PerformanceOptimizationService.CacheManager.InvalidateCache("AllSales");
-                    
-                    // Ajouter la nouvelle vente aux collections de manière optimisée
-                    PerformanceOptimizationService.ExecuteOnUIThread(() =>
-                    {
-                        _allSales.Insert(0, dialog.CreatedSale); // Insérer au début pour l'ordre chronologique
-                        
-                        // Vérifier si la vente correspond au filtre actuel
-                        if (string.IsNullOrEmpty(_lastSearchText) || 
-                            dialog.CreatedSale.SaleId.ToLower().Contains(_lastSearchText.ToLower()) ||
-                            dialog.CreatedSale.CustomerName.ToLower().Contains(_lastSearchText.ToLower()) ||
-                            dialog.CreatedSale.PaymentStatus.ToLower().Contains(_lastSearchText.ToLower()))
-                        {
-                            Sales.Insert(0, dialog.CreatedSale);
-                        }
-                    });
-                    
-                    // Mettre à jour les statistiques
+                    LoadSalesData();
                     UpdateStatistics();
                     
                     MessageBox.Show(
@@ -306,17 +277,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
                         // Supprimer via le service
                         SaleService.DeleteSale(selectedSale.SaleId);
 
-                        // Invalider le cache
-                        PerformanceOptimizationService.CacheManager.InvalidateCache("AllSales");
-
-                        // Retirer de la collection locale de manière optimisée
-                        PerformanceOptimizationService.ExecuteOnUIThread(() =>
-                        {
-                            _allSales.Remove(selectedSale);
-                            Sales.Remove(selectedSale);
-                        });
-
-                        // Mettre à jour les statistiques
+                        LoadSalesData();
                         UpdateStatistics();
 
                         MessageBox.Show(
@@ -336,8 +297,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         public void RefreshData()
         {
-            // Invalider le cache pour forcer le rechargement
-            PerformanceOptimizationService.CacheManager.InvalidateCache("AllSales");
             LoadSalesData();
             UpdateStatistics();
         }

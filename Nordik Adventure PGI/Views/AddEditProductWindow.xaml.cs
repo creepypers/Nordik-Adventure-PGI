@@ -8,15 +8,10 @@ public partial class AddEditProductWindow : Window
 {
     public Product Product { get; set; }
     public bool IsEditMode { get; set; }
-    private readonly CategoryService _categoryService;
-    private readonly SupplierService _supplierService;
     
     public AddEditProductWindow(Product? product = null)
     {
         InitializeComponent();
-        
-        _categoryService = new CategoryService();
-        _supplierService = new SupplierService();
         
         LoadComboBoxData();
         
@@ -55,11 +50,11 @@ public partial class AddEditProductWindow : Window
     private void LoadComboBoxData()
     {
         // Charger les catégories actives
-        var categories = _categoryService.GetActiveCategories();
+        var categories = CategoryService.GetActiveCategories();
         CategoryComboBox.ItemsSource = categories;
         
         // Charger les fournisseurs actifs
-        var suppliers = _supplierService.GetActiveSuppliers();
+        var suppliers = SupplierService.GetActiveSuppliers();
         SupplierComboBox.ItemsSource = suppliers;
     }
     

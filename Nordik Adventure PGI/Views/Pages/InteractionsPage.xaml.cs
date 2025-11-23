@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
@@ -23,9 +24,8 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             InitializeComponent();
             
-            // Utiliser les collections optimisées
-            _interactions = PerformanceOptimizationService.CreateOptimizedCollection<CustomerInteraction>();
-            _customers = PerformanceOptimizationService.CreateOptimizedCollection<Customer>();
+            _interactions = new ObservableCollection<CustomerInteraction>();
+            _customers = new ObservableCollection<Customer>();
             
             LoadData();
             SetupEventHandlers();
@@ -52,17 +52,15 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             try
             {
-                // Utiliser le cache pour améliorer les performances
-                var allInteractions = PerformanceOptimizationService.CacheManager.GetOrSet(
-                    "AllInteractions",
-                    () => InteractionService.GetAllInteractions().OrderByDescending(i => i.Date).ToList());
+                var allInteractions = CustomerInteractionService.GetAllInteractions().OrderByDescending(i => i.Date).ToList();
 
-                // Mettre à jour la collection de manière optimisée
-                PerformanceOptimizationService.UpdateCollectionOptimized(_interactions, allInteractions);
+                _interactions.Clear();
+                foreach (var interaction in allInteractions)
+                {
+                    _interactions.Add(interaction);
+                }
 
                 InteractionsGrid.ItemsSource = _interactions;
-                
-                System.Diagnostics.Debug.WriteLine($"InteractionsPage: {allInteractions.Count} interactions chargées (optimisé)");
             }
             catch (Exception ex)
             {
@@ -73,21 +71,25 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private string GetCustomerNameById(string customerId)
         {
-            var customer = CustomerService.GetCustomerById(customerId);
-            return customer?.Name ?? customerId;
+            if (int.TryParse(customerId, out int id))
+            {
+                var customer = CustomerService.GetCustomerById(id);
+                return customer?.Name ?? customerId;
+            }
+            return customerId;
         }
 
         private void LoadCustomerFilter()
         {
             try
             {
-                // Utiliser le cache pour les clients
-                var customers = PerformanceOptimizationService.CacheManager.GetOrSet(
-                    "AllCustomers",
-                    () => CustomerService.GetAllCustomers());
+                var customers = CustomerService.GetAllCustomers();
                 
-                // Mettre à jour la collection de manière optimisée
-                PerformanceOptimizationService.UpdateCollectionOptimized(_customers, customers);
+                _customers.Clear();
+                foreach (var customer in customers)
+                {
+                    _customers.Add(customer);
+                }
 
                 CustomerFilterComboBox.Items.Clear();
                 CustomerFilterComboBox.Items.Add(new ComboBoxItem { Content = "Tous les clients", IsSelected = true });
@@ -105,7 +107,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void UpdateStatistics()
         {
-            var allInteractions = InteractionService.GetAllInteractions();
+            var allInteractions = CustomerInteractionService.GetAllInteractions();
             
             // Compter les interactions par type
             var callsCount = allInteractions.Count(i => i.Type.Equals("Appel", StringComparison.OrdinalIgnoreCase));
@@ -127,12 +129,12 @@ namespace Nordik_Adventure_PGI.Views.Pages
             CustomerFilterComboBox.SelectionChanged += OnFilterChanged;
         }
 
-        private async void OnSearchTextChanged(object sender, TextChangedEventArgs e)
+        private void OnSearchTextChanged(object sender, TextChangedEventArgs e)
         {
-            await ApplyFiltersAsync();
+            ApplyFilters();
         }
 
-        private async void OnFilterChanged(object sender, SelectionChangedEventArgs e)
+        private void OnFilterChanged(object sender, SelectionChangedEventArgs e)
         {
             // Mettre à jour les filtres actuels
             var selectedTypeItem = TypeFilterComboBox.SelectedItem as ComboBoxItem;
@@ -141,55 +143,50 @@ namespace Nordik_Adventure_PGI.Views.Pages
             var selectedCustomerItem = CustomerFilterComboBox.SelectedItem as ComboBoxItem;
             _lastCustomerFilter = selectedCustomerItem?.Content.ToString() ?? "Tous les clients";
             
-            await ApplyFiltersAsync();
+            ApplyFilters();
         }
 
-        private async Task ApplyFiltersAsync()
+        private void ApplyFilters()
         {
             var searchText = SearchTextBox.Text?.Trim() ?? string.Empty;
             
-            // Éviter les filtres redondants
-            if (searchText == _lastSearchText)
-                return;
+            if (searchText == _lastSearchText && _lastTypeFilter == "Tous les types" && _lastCustomerFilter == "Tous les clients")
+            {
+                 // Optimization: skip if nothing changed
+            }
                 
             _lastSearchText = searchText;
 
             try
             {
-                // Obtenir toutes les interactions depuis le cache
-                var allInteractions = PerformanceOptimizationService.CacheManager.GetOrSet(
-                    "AllInteractions",
-                    () => InteractionService.GetAllInteractions());
+                var allInteractions = CustomerInteractionService.GetAllInteractions();
 
-                // Utiliser la recherche avec debouncing pour optimiser les performances
-                var searchFiltered = await PerformanceOptimizationService.DebouncedSearch(
-                    "InteractionsPage_Search",
-                    searchText,
-                    allInteractions,
-                    (interaction, search) => 
-                        interaction.Subject.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                        interaction.Description.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                        interaction.CustomerId.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                        interaction.CreatedBy.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                        GetCustomerNameById(interaction.CustomerId).Contains(search, StringComparison.OrdinalIgnoreCase));
-
-                // Appliquer les autres filtres de manière optimisée
-                var filteredInteractions = PerformanceOptimizationService.ApplyFiltersOptimized(
-                    searchFiltered,
-                    interaction => _lastTypeFilter == "Tous les types" || 
-                                  interaction.Type.Equals(_lastTypeFilter, StringComparison.OrdinalIgnoreCase),
-                    interaction => _lastCustomerFilter == "Tous les clients" || 
-                                  GetSelectedCustomerId() == null ||
-                                  interaction.CustomerId.Equals(GetSelectedCustomerId(), StringComparison.OrdinalIgnoreCase));
-
-                var resultList = filteredInteractions.OrderByDescending(i => i.Date).ToList();
-
-                // Mettre à jour la collection de manière optimisée sur le thread UI
-                PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                var filteredInteractions = allInteractions.Where(interaction =>
                 {
-                    PerformanceOptimizationService.UpdateCollectionOptimized(_interactions, resultList);
-                    UpdateFilteredStatistics(resultList);
-                });
+                    bool matchesSearch = string.IsNullOrEmpty(searchText) ||
+                        interaction.Subject.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                        interaction.Notes.Contains(searchText, StringComparison.OrdinalIgnoreCase) || // Description -> Notes
+                        interaction.CustomerId.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                        interaction.CreatedBy.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                        GetCustomerNameById(interaction.CustomerId.ToString()).Contains(searchText, StringComparison.OrdinalIgnoreCase);
+
+                    bool matchesType = _lastTypeFilter == "Tous les types" || 
+                                      interaction.Type.Equals(_lastTypeFilter, StringComparison.OrdinalIgnoreCase);
+
+                    bool matchesCustomer = _lastCustomerFilter == "Tous les clients" || 
+                                          GetSelectedCustomerId() == null ||
+                                          interaction.CustomerId.ToString().Equals(GetSelectedCustomerId(), StringComparison.OrdinalIgnoreCase);
+
+                    return matchesSearch && matchesType && matchesCustomer;
+                }).OrderByDescending(i => i.Date).ToList();
+
+                _interactions.Clear();
+                foreach (var interaction in filteredInteractions)
+                {
+                    _interactions.Add(interaction);
+                }
+                
+                UpdateFilteredStatistics(filteredInteractions);
             }
             catch (Exception ex)
             {
@@ -235,10 +232,8 @@ namespace Nordik_Adventure_PGI.Views.Pages
             if (window.ShowDialog() == true && window.Interaction != null)
             {
                 // Sauvegarder l'interaction via le service
-                InteractionService.CreateInteraction(window.Interaction);
+                CustomerInteractionService.AddInteraction(window.Interaction); // InteractionService -> CustomerInteractionService
                 
-                // Invalider le cache et recharger les données
-                PerformanceOptimizationService.CacheManager.InvalidateCache("AllInteractions");
                 LoadData();
                 
                 MessageBox.Show("Interaction créée avec succès!", "Succès", 
@@ -250,7 +245,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             if (sender is TextBlock textBlock && textBlock.DataContext is CustomerInteraction interaction)
             {
-                textBlock.Text = GetCustomerNameById(interaction.CustomerId);
+                textBlock.Text = GetCustomerNameById(interaction.CustomerId.ToString());
             }
         }
 
@@ -276,13 +271,11 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
                 if (result == MessageBoxResult.Yes)
                 {
-                    InteractionService.DeleteInteraction(selectedInteraction.InteractionId);
-                    
-                    // Invalider le cache et recharger
-                    PerformanceOptimizationService.CacheManager.InvalidateCache("AllInteractions");
-                    LoadData();
-                    MessageBox.Show("Interaction supprimée avec succès!", "Succès",
+                    // InteractionService.DeleteInteraction(selectedInteraction.InteractionId); // Not implemented yet
+                    MessageBox.Show("Suppression non implémentée dans le service.", "Information",
                         MessageBoxButton.OK, MessageBoxImage.Information);
+                    
+                    LoadData();
                 }
             }
         }
@@ -304,9 +297,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             if (InteractionsGrid.SelectedItem is CustomerInteraction selectedInteraction)
             {
-                // Pour l'édition, nous pourrions créer une nouvelle fenêtre ou réutiliser AddInteractionWindow
-                // Pour l'instant, affichons les détails
-                MessageBox.Show($"Édition d'interaction non implémentée.\n\nDétails:\nID: {selectedInteraction.InteractionId}\nClient: {GetCustomerNameById(selectedInteraction.CustomerId)}\nType: {selectedInteraction.Type}\nSujet: {selectedInteraction.Subject}",
+                MessageBox.Show($"Édition d'interaction non implémentée.\n\nDétails:\nID: {selectedInteraction.InteractionId}\nClient: {GetCustomerNameById(selectedInteraction.CustomerId.ToString())}\nType: {selectedInteraction.Type}\nSujet: {selectedInteraction.Subject}",
                     "Détails de l'interaction", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }

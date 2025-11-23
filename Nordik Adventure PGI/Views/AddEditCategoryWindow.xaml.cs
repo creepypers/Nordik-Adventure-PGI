@@ -1,3 +1,4 @@
+using System;
 using System.Windows;
 using Nordik_Adventure_PGI.Models;
 using Nordik_Adventure_PGI.Services;
@@ -7,13 +8,11 @@ namespace Nordik_Adventure_PGI.Views
     public partial class AddEditCategoryWindow : Window
     {
         private Category? _category;
-        private readonly CategoryService _categoryService;
         private bool _isEditMode;
 
         public AddEditCategoryWindow(Category? category = null)
         {
             InitializeComponent();
-            _categoryService = new CategoryService();
             _category = category;
             _isEditMode = category != null;
 
@@ -51,24 +50,20 @@ namespace Nordik_Adventure_PGI.Views
                     _category.Name = NameTextBox.Text.Trim();
                     _category.Description = DescriptionTextBox.Text?.Trim() ?? string.Empty;
                     _category.IsActive = IsActiveCheckBox.IsChecked ?? true;
-                    _category.LastUpdated = DateTime.Now;
 
-                    _categoryService.UpdateCategory(_category);
+                    CategoryService.UpdateCategory(_category);
                 }
                 else
                 {
                     // Création
                     var newCategory = new Category
                     {
-                        CategoryId = Guid.NewGuid().ToString(),
                         Name = NameTextBox.Text.Trim(),
                         Description = DescriptionTextBox.Text?.Trim() ?? string.Empty,
-                        IsActive = IsActiveCheckBox.IsChecked ?? true,
-                        CreatedDate = DateTime.Now,
-                        LastUpdated = DateTime.Now
+                        IsActive = IsActiveCheckBox.IsChecked ?? true
                     };
 
-                    _categoryService.AddCategory(newCategory);
+                    CategoryService.AddCategory(newCategory);
                 }
 
                 DialogResult = true;

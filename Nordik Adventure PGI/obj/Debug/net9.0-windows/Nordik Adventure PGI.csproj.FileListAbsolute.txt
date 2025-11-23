@@ -552,3 +552,4 @@ C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net
 C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.pdb
 C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.genruntimeconfig.cache
 C:\Users\pc\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\ref\Nordik Adventure PGI.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Nordik Adventure PGI.csproj.AssemblyReference.cache

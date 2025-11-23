@@ -1,32 +1,19 @@
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace Nordik_Adventure_PGI.Models
 {
     /// <summary>
-    /// Modèle pour les éléments de navigation du menu latéral
+    /// Represents a navigation menu item
     /// </summary>
     public class NavigationItem : INotifyPropertyChanged
     {
         private bool _isSelected;
 
-        /// <summary>
-        /// Nom affiché de l'élément de navigation
-        /// </summary>
+        public string Id { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
-
-        /// <summary>
-        /// Icône de l'élément de navigation (emoji ou caractère)
-        /// </summary>
         public string Icon { get; set; } = string.Empty;
 
-        /// <summary>
-        /// Identifiant unique de l'élément
-        /// </summary>
-        public string Id { get; set; } = string.Empty;
-
-        /// <summary>
-        /// Indique si l'élément est actuellement sélectionné
-        /// </summary>
         public bool IsSelected
         {
             get => _isSelected;
@@ -35,20 +22,14 @@ namespace Nordik_Adventure_PGI.Models
                 if (_isSelected != value)
                 {
                     _isSelected = value;
-                    OnPropertyChanged(nameof(IsSelected));
+                    OnPropertyChanged();
                 }
             }
         }
 
-        /// <summary>
-        /// Événement déclenché lors du changement d'une propriété
-        /// </summary>
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        /// <summary>
-        /// Méthode pour déclencher l'événement PropertyChanged
-        /// </summary>
-        protected virtual void OnPropertyChanged(string propertyName)
+        protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }

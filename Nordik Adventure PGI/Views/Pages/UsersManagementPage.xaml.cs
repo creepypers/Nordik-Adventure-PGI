@@ -19,16 +19,13 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             InitializeComponent();
             
-            // Utiliser les collections optimisées
-            _users = PerformanceOptimizationService.CreateOptimizedCollection<User>();
+            _users = new ObservableCollection<User>();
             
             RefreshData();
         }
 
         private void RefreshData()
         {
-            // Invalider le cache pour forcer le rechargement
-            PerformanceOptimizationService.CacheManager.InvalidateCache("AllUsers");
             LoadUsers();
             UpdateStatistics();
         }
@@ -37,16 +34,14 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             try
             {
-                // Utiliser le cache pour améliorer les performances
-                var users = PerformanceOptimizationService.CacheManager.GetOrSet(
-                    "AllUsers",
-                    () => UserService.GetAllUsers());
+                var users = UserService.GetAllUsers();
                 
-                // Mettre à jour la collection de manière optimisée
-                PerformanceOptimizationService.UpdateCollectionOptimized(_users, users);
+                _users.Clear();
+                foreach (var user in users)
+                {
+                    _users.Add(user);
+                }
                 UsersDataGrid.ItemsSource = _users;
-                
-                System.Diagnostics.Debug.WriteLine($"UsersManagementPage: {users.Count} utilisateurs chargés (optimisé)");
             }
             catch (Exception ex)
             {
@@ -99,11 +94,10 @@ namespace Nordik_Adventure_PGI.Views.Pages
             }
         }
 
-        private async void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             var searchText = SearchTextBox.Text?.Trim() ?? string.Empty;
             
-            // Éviter les recherches redondantes
             if (searchText == _lastSearchText)
                 return;
                 
@@ -111,38 +105,30 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
             try
             {
-                // Obtenir tous les utilisateurs depuis le cache
-                var allUsers = PerformanceOptimizationService.CacheManager.GetOrSet(
-                    "AllUsers",
-                    () => UserService.GetAllUsers());
+                var allUsers = UserService.GetAllUsers();
 
                 if (string.IsNullOrWhiteSpace(searchText))
                 {
-                    // Afficher tous les utilisateurs
-                    PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                    _users.Clear();
+                    foreach (var user in allUsers)
                     {
-                        PerformanceOptimizationService.UpdateCollectionOptimized(_users, allUsers);
-                    });
+                        _users.Add(user);
+                    }
                 }
                 else
                 {
-                    // Utiliser la recherche avec debouncing pour optimiser les performances
-                    var filteredUsers = await PerformanceOptimizationService.DebouncedSearch(
-                        "UsersPage_Search",
-                        searchText,
-                        allUsers,
-                        (user, search) => 
-                            user.Username.ToLower().Contains(search) ||
-                            user.FullName.ToLower().Contains(search) ||
-                            user.Email.ToLower().Contains(search) ||
-                            user.Role.ToLower().Contains(search) ||
-                            user.Department.ToLower().Contains(search));
+                    var filteredUsers = allUsers.Where(user => 
+                            user.Username.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            user.FullName.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            user.Email.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            user.Role.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            user.Department.Contains(searchText, StringComparison.OrdinalIgnoreCase)).ToList();
 
-                    // Mettre à jour la collection de manière optimisée sur le thread UI
-                    PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                    _users.Clear();
+                    foreach (var user in filteredUsers)
                     {
-                        PerformanceOptimizationService.UpdateCollectionOptimized(_users, filteredUsers);
-                    });
+                        _users.Add(user);
+                    }
                 }
             }
             catch (Exception ex)
@@ -159,8 +145,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 var addUserWindow = new AddEditUserWindow();
                 if (addUserWindow.ShowDialog() == true)
                 {
-                    // Invalider le cache et actualiser
-                    PerformanceOptimizationService.CacheManager.InvalidateCache("AllUsers");
                     RefreshData();
                     MessageBox.Show("Utilisateur créé avec succès!", "Succès", 
                         MessageBoxButton.OK, MessageBoxImage.Information);
@@ -182,8 +166,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
                     var editUserWindow = new AddEditUserWindow(user);
                     if (editUserWindow.ShowDialog() == true)
                     {
-                        // Invalider le cache et actualiser
-                        PerformanceOptimizationService.CacheManager.InvalidateCache("AllUsers");
                         RefreshData();
                         MessageBox.Show("Utilisateur modifié avec succès!", "Succès", 
                             MessageBoxButton.OK, MessageBoxImage.Information);
@@ -213,8 +195,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
                     {
                         UserService.DeleteUser(user.UserId);
                         
-                        // Invalider le cache et actualiser
-                        PerformanceOptimizationService.CacheManager.InvalidateCache("AllUsers");
                         RefreshData();
                         MessageBox.Show("Utilisateur supprimé avec succès!", "Succès", 
                             MessageBoxButton.OK, MessageBoxImage.Information);

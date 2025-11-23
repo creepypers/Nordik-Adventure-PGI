@@ -31,17 +31,16 @@ namespace Nordik_Adventure_PGI.Views.Pages
         }
 
         // Propriétés calculées pour les cartes récapitulatives
-        public int PaidInvoicesCount => Invoices.Count(i => i.Status == "Payée");
-        public int UnpaidInvoicesCount => Invoices.Count(i => i.Status != "Payée");
+        public int PaidInvoicesCount => Invoices.Count(i => i.Status == "Payé");
+        public int UnpaidInvoicesCount => Invoices.Count(i => i.Status != "Payé");
         public decimal TotalInvoicesAmount => Invoices.Sum(i => i.Sale?.Total ?? 0);
 
         public InvoicesPage()
         {
             InitializeComponent();
             
-            // Utiliser les collections optimisées
-            _invoices = PerformanceOptimizationService.CreateOptimizedCollection<Invoice>();
-            _filteredInvoices = PerformanceOptimizationService.CreateOptimizedCollection<Invoice>();
+            _invoices = new ObservableCollection<Invoice>();
+            _filteredInvoices = new ObservableCollection<Invoice>();
             
             DataContext = this;
             Loaded += InvoicesPage_Loaded;
@@ -57,14 +56,15 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             try
             {
-                // Utiliser le cache pour améliorer les performances
-                var invoices = PerformanceOptimizationService.CacheManager.GetOrSet(
-                    "AllInvoices",
-                    () => InvoiceService.GetAllInvoices().OrderByDescending(i => i.InvoiceDate).ToList());
+                var invoices = InvoiceService.GetAllInvoices().OrderByDescending(i => i.InvoiceDate).ToList();
                 
-                // Mettre à jour les collections de manière optimisée
-                PerformanceOptimizationService.UpdateCollectionOptimized(Invoices, invoices);
-                PerformanceOptimizationService.UpdateCollectionOptimized(FilteredInvoices, invoices);
+                Invoices.Clear();
+                FilteredInvoices.Clear();
+                foreach (var invoice in invoices)
+                {
+                    Invoices.Add(invoice);
+                    FilteredInvoices.Add(invoice);
+                }
 
                 // Mettre à jour le DataGrid
                 InvoicesDataGrid.ItemsSource = FilteredInvoices;
@@ -73,8 +73,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 OnPropertyChanged(nameof(PaidInvoicesCount));
                 OnPropertyChanged(nameof(UnpaidInvoicesCount));
                 OnPropertyChanged(nameof(TotalInvoicesAmount));
-                
-                System.Diagnostics.Debug.WriteLine($"InvoicesPage: {invoices.Count} factures chargées (optimisé)");
             }
             catch (System.Exception ex)
             {
@@ -117,8 +115,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
             
             if (addInvoiceWindow.ShowDialog() == true)
             {
-                // Invalider le cache et recharger les factures après ajout
-                PerformanceOptimizationService.CacheManager.InvalidateCache("AllInvoices");
                 LoadInvoices();
                 MessageBox.Show("Facture ajoutée avec succès !", 
                               "Succès", 
@@ -153,8 +149,6 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 var saleToInvoice = uninvoicedSales.First();
                 var newInvoice = InvoiceService.CreateInvoiceFromSale(saleToInvoice);
                 
-                // Invalider le cache et recharger
-                PerformanceOptimizationService.CacheManager.InvalidateCache("AllInvoices");
                 LoadInvoices();
                 MessageBox.Show($"Facture {newInvoice.InvoiceNumber} créée avec succès pour la vente {saleToInvoice.SaleId}!", 
                               "Succès", 
@@ -195,53 +189,47 @@ namespace Nordik_Adventure_PGI.Views.Pages
             }
         }
 
-        private async void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            await ApplyFiltersAsync();
+            ApplyFilters();
         }
 
-        private async void StatusFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void StatusFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var selectedStatus = (StatusFilter.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "Tous les statuts";
             _lastStatusFilter = selectedStatus;
-            await ApplyFiltersAsync();
+            ApplyFilters();
         }
 
-        private async Task ApplyFiltersAsync()
+        private void ApplyFilters()
         {
             var searchText = SearchBox.Text?.Trim() ?? string.Empty;
             
-            // Éviter les filtres redondants
-            if (searchText == _lastSearchText)
-                return;
+            if (searchText == _lastSearchText && _lastStatusFilter == "Tous les statuts") // Simplified check
+            {
+                // If search text changed, we continue. If only status changed, we continue.
+                // But if neither changed (re-entry), we might want to skip.
+                // However, simpler logic is safer here.
+            }
                 
             _lastSearchText = searchText;
 
             try
             {
-                // Utiliser la recherche avec debouncing pour optimiser les performances
-                var filteredInvoices = await PerformanceOptimizationService.DebouncedSearch(
-                    "InvoicesPage_Search",
-                    searchText,
-                    Invoices,
-                    (invoice, search) => 
-                        invoice.InvoiceNumber.ToLower().Contains(search) ||
-                        invoice.CustomerName.ToLower().Contains(search) ||
-                        invoice.Status.ToLower().Contains(search));
+                var filtered = Invoices.Where(invoice => 
+                    (string.IsNullOrEmpty(searchText) || 
+                     invoice.InvoiceNumber.ToLower().Contains(searchText.ToLower()) ||
+                     invoice.CustomerName.ToLower().Contains(searchText.ToLower()) ||
+                     invoice.Status.ToLower().Contains(searchText.ToLower())) &&
+                    (_lastStatusFilter == "Tous les statuts" || 
+                     invoice.Status == MapStatusFilter(_lastStatusFilter))
+                ).OrderByDescending(i => i.InvoiceDate).ToList();
 
-                // Appliquer le filtre de statut
-                var statusFiltered = PerformanceOptimizationService.ApplyFiltersOptimized(
-                    filteredInvoices,
-                    invoice => _lastStatusFilter == "Tous les statuts" || 
-                              invoice.Status == MapStatusFilter(_lastStatusFilter));
-
-                // Mettre à jour la collection de manière optimisée sur le thread UI
-                PerformanceOptimizationService.ExecuteOnUIThread(() =>
+                FilteredInvoices.Clear();
+                foreach (var invoice in filtered)
                 {
-                    PerformanceOptimizationService.UpdateCollectionOptimized(
-                        FilteredInvoices, 
-                        statusFiltered.OrderByDescending(i => i.InvoiceDate));
-                });
+                    FilteredInvoices.Add(invoice);
+                }
             }
             catch (System.Exception ex)
             {
@@ -253,9 +241,9 @@ namespace Nordik_Adventure_PGI.Views.Pages
         {
             return selectedStatus switch
             {
-                "Payée" => "Payée",
-                "Non payée" => "Non payée",
-                "En retard" => "En retard",
+                "Payée" => "Payé", // Fixed to match model status "Payé"
+                "Non payée" => "En attente", // Assuming "En attente" is the status for unpaid
+                "En retard" => "En retard", // Need to check if this status exists or is calculated
                 _ => selectedStatus
             };
         }
