@@ -73,11 +73,6 @@
                                 <ComboBox x:Name="ClientComboBox" 
                                           Style="{StaticResource NordikComboBoxStyle}"
                                           IsEditable="True">
-                                    <ComboBoxItem Content="Aventures Nordiques SARL"/>
-                                    <ComboBoxItem Content="Expéditions Polaires Inc."/>
-                                    <ComboBoxItem Content="Randonnées Extrêmes Ltd"/>
-                                    <ComboBoxItem Content="Camping Sauvage Co."/>
-                                    <ComboBoxItem Content="Sports d'Hiver Pro"/>
                                 </ComboBox>
                             </StackPanel>
                             

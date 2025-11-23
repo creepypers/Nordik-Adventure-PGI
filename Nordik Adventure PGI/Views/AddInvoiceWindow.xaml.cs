@@ -28,9 +28,6 @@ namespace Nordik_Adventure_PGI.Views
             
             // Charger les clients dans le ComboBox
             LoadCustomers();
-            
-            // Ajouter un article d'exemple
-            AddSampleItems();
         }
 
         private void LoadCustomers()
@@ -49,22 +46,7 @@ namespace Nordik_Adventure_PGI.Views
             }
         }
 
-        private void AddSampleItems()
-        {
-            Items.Add(new InvoiceItem
-            {
-                Description = "Excursion Randonnée Glaciaire - 2 jours",
-                Quantity = 2,
-                UnitPrice = 450.00m
-            });
-            
-            Items.Add(new InvoiceItem
-            {
-                Description = "Location équipement complet",
-                Quantity = 2,
-                UnitPrice = 75.00m
-            });
-        }
+
 
         private void Items_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
