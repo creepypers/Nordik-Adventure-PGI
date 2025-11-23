@@ -387,7 +387,7 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 var report = "RAPPORT FOURNISSEURS\n" +
                            "====================\n\n";
 
-                var suppliers = products.GroupBy(p => p.Supplier ?? "Fournisseur non spécifié");
+                var suppliers = products.GroupBy(p => p.Supplier?.Name ?? "Fournisseur non spécifié");
                 
                 foreach (var supplier in suppliers)
                 {

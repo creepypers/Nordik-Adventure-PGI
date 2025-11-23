@@ -12,6 +12,7 @@ namespace Nordik_Adventure_PGI.ViewModels
     public class StockDashboardViewModel : ViewModelBase
     {
         private ObservableCollection<Product> _products;
+        private ObservableCollection<Product> _lowStockProductsList;
         private int _totalProducts;
         private int _lowStockProducts;
         private decimal _totalStockValue;
@@ -21,6 +22,7 @@ namespace Nordik_Adventure_PGI.ViewModels
         public StockDashboardViewModel()
         {
             _products = new ObservableCollection<Product>();
+            _lowStockProductsList = new ObservableCollection<Product>();
             LoadProducts();
             UpdateStatistics();
         }
@@ -29,6 +31,12 @@ namespace Nordik_Adventure_PGI.ViewModels
         {
             get => _products;
             set => SetProperty(ref _products, value);
+        }
+
+        public ObservableCollection<Product> LowStockProductsList
+        {
+            get => _lowStockProductsList;
+            set => SetProperty(ref _lowStockProductsList, value);
         }
 
         public int TotalProducts
@@ -81,9 +89,16 @@ namespace Nordik_Adventure_PGI.ViewModels
         {
             TotalProducts = Products.Count;
             LowStockProducts = Products.Count(p => p.IsLowStock);
+            
+            LowStockProductsList.Clear();
+            foreach (var product in Products.Where(p => p.IsLowStock))
+            {
+                LowStockProductsList.Add(product);
+            }
+
             TotalStockValue = Products.Sum(p => p.Price * p.StockQuantity);
             ActiveProductsCount = Products.Count(p => p.IsActive);
-            CategoryCount = Products.Select(p => p.Category).Distinct().Count();
+            CategoryCount = Products.Select(p => p.CategoryId).Distinct().Count();
         }
 
         /// <summary>
@@ -99,7 +114,7 @@ namespace Nordik_Adventure_PGI.ViewModels
             var filtered = Products.Where(p =>
                 p.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
                 p.SKU.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                p.Category.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                (p.Category != null && p.Category.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)) ||
                 p.Description.Contains(searchText, StringComparison.OrdinalIgnoreCase)
             );
 

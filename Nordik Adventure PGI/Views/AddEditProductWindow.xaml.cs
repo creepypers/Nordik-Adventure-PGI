@@ -13,19 +13,22 @@ public partial class AddEditProductWindow : Window
     {
         InitializeComponent();
         
-        LoadComboBoxData();
-        
         if (product != null)
         {
             IsEditMode = true;
             Product = new Product
             {
+                ProductId = product.ProductId,
                 SKU = product.SKU,
                 Name = product.Name,
                 Category = product.Category,
+                CategoryId = product.CategoryId,
                 Quantity = product.Quantity,
                 Threshold = product.Threshold,
                 Supplier = product.Supplier,
+                SupplierId = product.SupplierId,
+                Warehouse = product.Warehouse,
+                WarehouseId = product.WarehouseId,
                 SalePrice = product.SalePrice,
                 CostPrice = product.CostPrice,
                 Status = product.Status
@@ -44,6 +47,7 @@ public partial class AddEditProductWindow : Window
             WindowTitleTextBlock.Text = "Ajouter un produit";
         }
         
+        LoadComboBoxData();
         DataContext = Product;
     }
     
@@ -56,6 +60,17 @@ public partial class AddEditProductWindow : Window
         // Charger les fournisseurs actifs
         var suppliers = SupplierService.GetActiveSuppliers();
         SupplierComboBox.ItemsSource = suppliers;
+
+        // Assurer qu'un entrepôt existe et charger les entrepôts
+        WarehouseService.EnsureDefaultWarehouseExists();
+        var warehouses = WarehouseService.GetActiveWarehouses();
+        WarehouseComboBox.ItemsSource = warehouses;
+        
+        // Si c'est un nouveau produit, sélectionner l'entrepôt par défaut
+        if (!IsEditMode && Product.WarehouseId == 0 && warehouses.Any())
+        {
+            Product.WarehouseId = warehouses.First().WarehouseId;
+        }
     }
     
     private void Save_Click(object sender, RoutedEventArgs e)
@@ -63,10 +78,11 @@ public partial class AddEditProductWindow : Window
         // Validation basique
         if (string.IsNullOrWhiteSpace(Product.SKU) ||
             string.IsNullOrWhiteSpace(Product.Name) ||
-            string.IsNullOrWhiteSpace(Product.Category) ||
-            string.IsNullOrWhiteSpace(Product.Supplier))
+            Product.CategoryId == 0 ||
+            Product.SupplierId == 0 ||
+            Product.WarehouseId == 0)
         {
-            MessageBox.Show("Veuillez remplir tous les champs obligatoires.", 
+            MessageBox.Show("Veuillez remplir tous les champs obligatoires (y compris l'entrepôt).", 
                 "Validation", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }

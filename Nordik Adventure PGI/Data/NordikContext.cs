@@ -21,6 +21,7 @@ namespace Nordik_Adventure_PGI.Data
         public DbSet<AccountingEntry> AccountingEntries { get; set; }
         public DbSet<TaxConfiguration> TaxConfigurations { get; set; }
         public DbSet<PurchaseOrder> PurchaseOrders { get; set; }
+        public DbSet<Warehouse> Warehouses { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

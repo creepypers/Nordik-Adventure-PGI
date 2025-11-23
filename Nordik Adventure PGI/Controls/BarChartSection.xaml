@@ -90,7 +90,7 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <TextBlock Text="{Binding Category}" 
+                        <TextBlock Text="{Binding CategoryName}" 
                                   Style="{StaticResource BarLabelStyle}"
                                   TextWrapping="Wrap"
                                   MaxWidth="80"/>

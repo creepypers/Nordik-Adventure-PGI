@@ -26,6 +26,20 @@ namespace Nordik_Adventure_PGI
                     "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
                 args.Handled = true;
             };
+
+            // Initialisation de la base de données
+            try
+            {
+                using (var context = new Nordik_Adventure_PGI.Data.NordikContext())
+                {
+                    Nordik_Adventure_PGI.Data.DbInitializer.Initialize(context);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erreur lors de l'initialisation de la base de données:\n{ex.Message}", 
+                    "Erreur de démarrage", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }

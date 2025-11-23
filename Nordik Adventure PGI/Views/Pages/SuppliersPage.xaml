@@ -47,9 +47,9 @@
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="1"
-                                      Icon="📦"
-                                      Title="Produits fournis"
-                                      Value="{Binding Products.Count}"
+                                      Icon="🌍"
+                                      Title="Pays représentés"
+                                      Value="{Binding DistinctCountriesCount}"
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="2"
@@ -174,10 +174,10 @@
                         </DataGrid.CellStyle>
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Nom" Binding="{Binding Name}" Width="220" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Contact" Binding="{Binding Contact}" Width="180" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Contact" Binding="{Binding ContactPerson}" Width="180" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="220" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Téléphone" Binding="{Binding Phone}" Width="130" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Produits" Binding="{Binding ProductsCount}" Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Ville" Binding="{Binding City}" Width="*" IsReadOnly="True"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Border>

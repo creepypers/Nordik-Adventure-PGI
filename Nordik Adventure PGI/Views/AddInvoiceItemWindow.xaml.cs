@@ -6,6 +6,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using Nordik_Adventure_PGI.Models;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views
 {
@@ -40,18 +41,12 @@ namespace Nordik_Adventure_PGI.Views
 
         private void LoadProducts()
         {
-            // Simuler le chargement des produits (à remplacer par votre logique de données)
             _allProducts.Clear();
-            _allProducts.Add(new Product { Name = "Excursion Randonnée Glaciaire - 1 jour", Category = "Excursions", SalePrice = 150.00m, Quantity = 10 });
-            _allProducts.Add(new Product { Name = "Excursion Randonnée Glaciaire - 2 jours", Category = "Excursions", SalePrice = 280.00m, Quantity = 8 });
-            _allProducts.Add(new Product { Name = "Excursion Randonnée Glaciaire - 3 jours", Category = "Excursions", SalePrice = 420.00m, Quantity = 5 });
-            _allProducts.Add(new Product { Name = "Location équipement complet", Category = "Équipement", SalePrice = 75.00m, Quantity = 15 });
-            _allProducts.Add(new Product { Name = "Location équipement partiel", Category = "Équipement", SalePrice = 45.00m, Quantity = 20 });
-            _allProducts.Add(new Product { Name = "Guide professionnel - journée", Category = "Services", SalePrice = 200.00m, Quantity = 3 });
-            _allProducts.Add(new Product { Name = "Transport aller-retour", Category = "Transport", SalePrice = 50.00m, Quantity = 12 });
-            _allProducts.Add(new Product { Name = "Hébergement en refuge", Category = "Hébergement", SalePrice = 80.00m, Quantity = 6 });
-            _allProducts.Add(new Product { Name = "Repas et collations", Category = "Restauration", SalePrice = 35.00m, Quantity = 25 });
-            _allProducts.Add(new Product { Name = "Assurance aventure", Category = "Services", SalePrice = 25.00m, Quantity = 50 });
+            var products = ProductService.GetAllProducts();
+            foreach (var p in products)
+            {
+                _allProducts.Add(p);
+            }
             
             FilterProducts();
         }
@@ -76,7 +71,7 @@ namespace Nordik_Adventure_PGI.Views
             {
                 foreach (var product in _allProducts.Where(p => 
                     p.Name.ToLower().Contains(searchText) || 
-                    p.Category.ToLower().Contains(searchText)))
+                    (p.Category != null && p.Category.Name.ToLower().Contains(searchText))))
                 {
                     _filteredProducts.Add(product);
                 }

@@ -106,7 +106,7 @@
                        x:Name="AddProductButton"
                        Content="➕ Ajouter"
                        Style="{StaticResource NordikButtonStyle}"
-                       Command="{Binding AddProductCommand}"
+                       Click="AddProduct_Click"
                        Height="40"
                        MinWidth="130"/>
                 
@@ -114,8 +114,8 @@
                        x:Name="EditProductButton"
                        Content="✏️ Modifier"
                        Style="{StaticResource NordikSecondaryButtonStyle}"
-                       Command="{Binding EditProductCommand}"
-                       IsEnabled="{Binding HasSelectedProduct}"
+                       Click="EditProduct_Click"
+                       IsEnabled="False"
                        Height="40"
                        MinWidth="120"/>
                 
@@ -123,8 +123,8 @@
                        x:Name="DeleteProductButton"
                        Content="🗑️ Supprimer"
                        Style="{StaticResource NordikSecondaryButtonStyle}"
-                       Command="{Binding DeleteProductCommand}"
-                       IsEnabled="{Binding HasSelectedProduct}"
+                       Click="DeleteProduct_Click"
+                       IsEnabled="False"
                        Height="40"
                        MinWidth="130"/>
                 
@@ -132,7 +132,8 @@
                 <Grid Grid.Column="6" Width="350">
                     <TextBox x:Name="SearchTextBox"
                             Style="{StaticResource NordikTextBoxStyle}"
-                            Height="40"/>
+                            Height="40"
+                            TextChanged="SearchTextBox_TextChanged"/>
                     <TextBlock Text="🔍 Rechercher un produit..."
                               FontFamily="{StaticResource NordikFontFamily}"
                               FontSize="14"
@@ -159,6 +160,7 @@
                       x:Name="ProductsDataGrid"
                       ItemsSource="{Binding Products}"
                       SelectedItem="{Binding SelectedProduct}"
+                      SelectionChanged="ProductsDataGrid_SelectionChanged"
                       Style="{StaticResource NordikDataGridStyle}"
                       ColumnHeaderStyle="{StaticResource NordikColumnHeaderStyle}"
                       CellStyle="{StaticResource NordikCellStyle}"
@@ -179,7 +181,7 @@
                     
                     <!-- Catégorie -->
                     <DataGridTextColumn Header="Catégorie" 
-                                        Binding="{Binding Category}" 
+                                        Binding="{Binding Category.Name}" 
                                         Width="120"
                                         IsReadOnly="True"/>
                     
@@ -215,7 +217,7 @@
                     
                     <!-- Fournisseur -->
                     <DataGridTextColumn Header="Fournisseur" 
-                                        Binding="{Binding Supplier}" 
+                                        Binding="{Binding Supplier.Name}" 
                                         Width="200"
                                         IsReadOnly="True"/>
                     

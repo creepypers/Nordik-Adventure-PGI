@@ -80,8 +80,8 @@
                         <TextBlock Text="Catégorie *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
                         <ComboBox x:Name="CategoryComboBox"
                                  DisplayMemberPath="Name"
-                                 SelectedValuePath="Name"
-                                 SelectedValue="{Binding Category}"
+                                 SelectedValuePath="CategoryId"
+                                 SelectedValue="{Binding CategoryId}"
                                  Style="{StaticResource NordikComboBoxStyle}"
                                  Margin="0,0,0,15"/>
                         
@@ -110,8 +110,17 @@
                         <TextBlock Text="Fournisseur *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
                         <ComboBox x:Name="SupplierComboBox"
                                  DisplayMemberPath="Name"
-                                 SelectedValuePath="Name"
-                                 SelectedValue="{Binding Supplier}"
+                                 SelectedValuePath="SupplierId"
+                                 SelectedValue="{Binding SupplierId}"
+                                 Style="{StaticResource NordikComboBoxStyle}"
+                                 Margin="0,0,0,15"/>
+
+                        <!-- Entrepôt -->
+                        <TextBlock Text="Entrepôt *" Style="{StaticResource NordikLabelStyle}" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="WarehouseComboBox"
+                                 DisplayMemberPath="Name"
+                                 SelectedValuePath="WarehouseId"
+                                 SelectedValue="{Binding WarehouseId}"
                                  Style="{StaticResource NordikComboBoxStyle}"
                                  Margin="0,0,0,15"/>
                     </StackPanel>

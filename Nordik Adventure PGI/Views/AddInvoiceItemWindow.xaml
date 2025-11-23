@@ -159,7 +159,7 @@
                                                 
                                                 <!-- Catégorie -->
                                                 <TextBlock Grid.Column="2" 
-                                                           Text="{Binding Category}" 
+                                                           Text="{Binding Category.Name}" 
                                                            FontSize="12"
                                                            Foreground="Gray"
                                                            VerticalAlignment="Center"

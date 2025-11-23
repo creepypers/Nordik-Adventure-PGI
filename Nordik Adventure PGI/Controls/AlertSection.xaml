@@ -69,7 +69,7 @@
                             <Run Text="SKU: "/>
                             <Run Text="{Binding SKU}"/>
                             <Run Text=" | Fournisseur: "/>
-                            <Run Text="{Binding Supplier}"/>
+                            <Run Text="{Binding Supplier.Name}"/>
                         </TextBlock>
                     </StackPanel>
 
@@ -120,7 +120,7 @@
                              Foreground="{StaticResource TextPrimaryBrush}"/>
                     <TextBlock FontSize="13" 
                              Foreground="{StaticResource TextSecondaryBrush}">
-                        <Run Text="{Binding ProductsToRestock, Mode=OneWay, FallbackValue=0}"/>
+                        <Run Text="{Binding LowStockProducts, Mode=OneWay, FallbackValue=0}"/>
                         <Run Text="produit(s) nécessite(nt) un réapprovisionnement"/>
                     </TextBlock>
                 </StackPanel>
@@ -135,7 +135,7 @@
                     <!-- Message quand aucun produit en alerte -->
                     <StackPanel HorizontalAlignment="Center" 
                                VerticalAlignment="Center"
-                               Visibility="{Binding ProductsToRestock, Mode=OneWay, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=0}">
+                               Visibility="{Binding LowStockProducts, Mode=OneWay, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=0}">
                         <TextBlock Text="✅" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,8"/>
                         <TextBlock Text="Aucun produit nécessite de réapprovisionnement" 
                                  FontSize="14"
@@ -150,9 +150,9 @@
                     </StackPanel>
 
                     <!-- Liste des produits en alerte -->
-                    <ItemsControl ItemsSource="{Binding LowStockProducts, Mode=OneWay}"
+                    <ItemsControl ItemsSource="{Binding LowStockProductsList, Mode=OneWay}"
                                 ItemTemplate="{StaticResource AlertProductTemplate}"
-                                Visibility="{Binding ProductsToRestock, Mode=OneWay, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=1}"/>
+                                Visibility="{Binding LowStockProducts, Mode=OneWay, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter=1}"/>
                 </Grid>
             </ScrollViewer>
 

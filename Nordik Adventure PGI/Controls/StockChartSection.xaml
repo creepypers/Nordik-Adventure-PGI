@@ -106,7 +106,7 @@
                                     <Rectangle Style="{StaticResource LegendColorStyle}"
                                               Fill="{Binding CategoryColor}"/>
                                     <StackPanel Orientation="Vertical">
-                                        <TextBlock Text="{Binding Category}" 
+                                        <TextBlock Text="{Binding CategoryName}" 
                                                   Style="{StaticResource LegendTextStyle}"
                                                   FontWeight="Medium"/>
                                         <TextBlock Style="{StaticResource LegendTextStyle}"

@@ -50,7 +50,7 @@
                     <controls:BlobCard Grid.Column="1"
                                       Icon="⚠️"
                                       Title="Stock Faible"
-                                      Value="{Binding ProductsToRestock, Mode=OneWay}"
+                                      Value="{Binding LowStockProducts, Mode=OneWay}"
                                       Margin="0,0,15,0"/>
                     
                     <controls:BlobCard Grid.Column="2"
