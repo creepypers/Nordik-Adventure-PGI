@@ -10,7 +10,7 @@ using Nordik_Adventure_PGI.Views;
 
 namespace Nordik_Adventure_PGI.Views.Pages
 {
-    public partial class UsersManagementPage : Page
+    public partial class UsersManagementPage : UserControl
     {
         private ObservableCollection<User> _users;
         private string _lastSearchText = string.Empty;

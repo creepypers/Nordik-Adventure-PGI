@@ -186,6 +186,68 @@
                         </StackPanel>
                     </Border>
                 </Grid>
+
+                <!-- Module Administration (Visible seulement pour Admin) -->
+                <Border x:Name="AdminModuleBorder"
+                        Background="{StaticResource SecondaryBackgroundBrush}" 
+                        Padding="30" 
+                        CornerRadius="15"
+                        Margin="0,30,0,0"
+                        Visibility="Collapsed">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#DCC5B2" BlurRadius="10" ShadowDepth="3" Opacity="0.3"/>
+                    </Border.Effect>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0" 
+                                   Text="⚙️" 
+                                   FontSize="40" 
+                                   VerticalAlignment="Center" 
+                                   Margin="0,0,20,0"/>
+                        
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Administration Système" 
+                                       Style="{StaticResource NordikHeading3Style}"/>
+                            <TextBlock Text="Gestion des utilisateurs et configuration globale" 
+                                       Style="{StaticResource NordikBodyTextSecondaryStyle}"/>
+                        </StackPanel>
+                        
+                        <Button Grid.Column="2"
+                                Content="Gérer les utilisateurs" 
+                                Click="OpenUserManagement_Click"
+                                Background="{StaticResource InterfaceElementsBrush}"
+                                Foreground="{StaticResource TextPrimaryBrush}"
+                                Padding="20,10"
+                                BorderThickness="0"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"/>
+                    </Grid>
+                </Border>
+                
+                <!-- User Info & Logout -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,40,0,0">
+                    <TextBlock x:Name="UserInfoTextBlock"
+                               Text="Connecté en tant que: Utilisateur"
+                               Style="{StaticResource NordikBodyTextSecondaryStyle}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,20,0"/>
+                    
+                    <Button Content="Déconnexion" 
+                            Click="Logout_Click"
+                            Background="Transparent"
+                            BorderBrush="{StaticResource AccentBrush}"
+                            BorderThickness="1"
+                            Foreground="{StaticResource AccentBrush}"
+                            Padding="15,8"
+                            FontSize="13"
+                            Cursor="Hand"/>
+                </StackPanel>
             </StackPanel>
         </ScrollViewer>
         

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using Nordik_Adventure_PGI.Services;
 
 namespace Nordik_Adventure_PGI.Views
 {
@@ -8,11 +9,40 @@ namespace Nordik_Adventure_PGI.Views
         public LoginWindow()
         {
             InitializeComponent();
+            
+            // Ensure default admin user exists
+            EnsureAdminUserExists();
+        }
+
+        private void EnsureAdminUserExists()
+        {
+            try
+            {
+                var admin = UserService.GetUserByUsername("admin");
+                if (admin == null)
+                {
+                    var newAdmin = new Models.User
+                    {
+                        Username = "admin",
+                        PasswordHash = UserService.HashPassword("admin"),
+                        FirstName = "Admin",
+                        LastName = "System",
+                        Role = "Administrateur",
+                        Email = "admin@nordik.com",
+                        Department = "IT",
+                        IsActive = true
+                    };
+                    UserService.CreateUser(newAdmin);
+                }
+            }
+            catch
+            {
+                // Ignore errors during initialization check
+            }
         }
 
         private void Login_Click(object sender, RoutedEventArgs e)
         {
-            // Validation simple pour démo
             if (string.IsNullOrWhiteSpace(UsernameTextBox.Text))
             {
                 MessageBox.Show("Veuillez entrer votre nom d'utilisateur.", "Erreur", 
@@ -27,14 +57,37 @@ namespace Nordik_Adventure_PGI.Views
                 return;
             }
 
-            // Pour la démo, accepter n'importe quel login
-            // Dans une vraie app, vérifier contre la base de données
-            var mainWindow = new MainWindow();
-            mainWindow.Show();
-            this.Close();
-        }
+            try
+            {
+                var user = UserService.Authenticate(UsernameTextBox.Text, PasswordBox.Password);
 
-        // Méthode Register_Click supprimée car la page d'inscription n'existe plus
+                if (user != null)
+                {
+                    if (!user.IsActive)
+                    {
+                        MessageBox.Show("Ce compte a été désactivé. Veuillez contacter l'administrateur.", "Compte inactif", 
+                            MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+
+                    UserSession.Login(user);
+                    
+                    var mainWindow = new MainWindow();
+                    mainWindow.Show();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Nom d'utilisateur ou mot de passe incorrect.", "Échec de connexion", 
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            catch (System.Exception ex)
+            {
+                MessageBox.Show($"Erreur de connexion: {ex.Message}", "Erreur", 
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {
