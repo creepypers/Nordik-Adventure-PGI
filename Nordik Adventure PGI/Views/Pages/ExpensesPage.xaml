@@ -29,50 +29,39 @@
                           Margin="0,0,0,30"/>
                 
                 <!-- Cartes de statistiques -->
-                <Grid Margin="0,0,0,20">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" MinWidth="260"/>
-                        <ColumnDefinition Width="*" MinWidth="260"/>
-                        <ColumnDefinition Width="*" MinWidth="260"/>
-                        <ColumnDefinition Width="*" MinWidth="260"/>
-                    </Grid.ColumnDefinitions>
-                    
-                    <controls:BlobCard Grid.Column="0"
-                                      Icon="💵"
+                <WrapPanel Margin="0,0,0,20" Orientation="Horizontal">
+                    <controls:BlobCard Icon="💵"
                                       Title="Total ce mois"
                                       x:Name="TotalMonthCard"
                                       Value="0,00 $"
                                       Height="130"
-                                      MinWidth="240"
-                                      Margin="0,0,15,0"/>
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
                     
-                    <controls:BlobCard Grid.Column="1"
-                                      Icon="📊"
+                    <controls:BlobCard Icon="📊"
                                       Title="Moyenne mensuelle"
                                       x:Name="AverageCard"
                                       Value="0,00 $"
                                       Height="130"
-                                      MinWidth="240"
-                                      Margin="0,0,15,0"/>
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
                     
-                    <controls:BlobCard Grid.Column="2"
-                                      Icon="⏳"
+                    <controls:BlobCard Icon="⏳"
                                       Title="En attente"
                                       x:Name="PendingCard"
                                       Value="0,00 $"
                                       Height="130"
-                                      MinWidth="240"
-                                      Margin="0,0,15,0"/>
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
                     
-                    <controls:BlobCard Grid.Column="3"
-                                      Icon="📝"
+                    <controls:BlobCard Icon="📝"
                                       Title="Nombre de dépenses"
                                       x:Name="CountCard"
                                       Value="0"
                                       Height="130"
-                                      MinWidth="240"
-                                      Margin="0,0,0,0"/>
-                </Grid>
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
+                </WrapPanel>
                 
                 <!-- Barre d'actions -->
                 <Border Background="{StaticResource SecondaryBackgroundBrush}"

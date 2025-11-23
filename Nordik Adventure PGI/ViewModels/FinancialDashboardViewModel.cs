@@ -20,6 +20,9 @@ namespace Nordik_Adventure_PGI.ViewModels
         private ObservableCollection<Sale> _recentTransactions;
 
         private ObservableCollection<Payment> _payments;
+        private int _receivedPaymentsCount;
+        private int _pendingPaymentsCount;
+        private decimal _totalPaymentsAmount;
 
         public FinancialDashboardViewModel()
         {
@@ -33,6 +36,24 @@ namespace Nordik_Adventure_PGI.ViewModels
         {
             get => _payments;
             set => SetProperty(ref _payments, value);
+        }
+
+        public int ReceivedPaymentsCount
+        {
+            get => _receivedPaymentsCount;
+            set => SetProperty(ref _receivedPaymentsCount, value);
+        }
+
+        public int PendingPaymentsCount
+        {
+            get => _pendingPaymentsCount;
+            set => SetProperty(ref _pendingPaymentsCount, value);
+        }
+
+        public decimal TotalPaymentsAmount
+        {
+            get => _totalPaymentsAmount;
+            set => SetProperty(ref _totalPaymentsAmount, value);
         }
 
         public decimal TotalRevenue
@@ -180,6 +201,14 @@ namespace Nordik_Adventure_PGI.ViewModels
             else
             {
                 RevenueChange = MonthlyRevenue > 0 ? 100 : 0;
+            }
+
+            // Calculate Payment Statistics
+            if (Payments != null)
+            {
+                ReceivedPaymentsCount = Payments.Count(p => p.Status == "Completed" || p.Status == "Paid");
+                PendingPaymentsCount = Payments.Count(p => p.Status == "Pending");
+                TotalPaymentsAmount = Payments.Sum(p => p.Amount);
             }
         }
 

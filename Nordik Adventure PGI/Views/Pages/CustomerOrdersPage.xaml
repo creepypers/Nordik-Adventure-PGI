@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:Nordik_Adventure_PGI.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
 
@@ -51,114 +52,39 @@
                 </Border>
 
                 <!-- Statistiques rapides -->
-                <Grid Margin="0,0,0,25">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                <WrapPanel Margin="0,0,0,25" Orientation="Horizontal">
+                    <controls:BlobCard Icon="🆕"
+                                      Title="Nouvelles"
+                                      x:Name="NewOrdersCard"
+                                      Value="0"
+                                      Height="130"
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
                     
-                    <!-- Nouvelles commandes -->
-                    <Border Grid.Column="0" 
-                            Background="{StaticResource SecondaryBackgroundBrush}"
-                            CornerRadius="12"
-                            Padding="20"
-                            Margin="0,0,8,0">
-                        <Border.Effect>
-                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
-                                              BlurRadius="6" 
-                                              ShadowDepth="1" 
-                                              Opacity="0.2"/>
-                        </Border.Effect>
-                        <StackPanel>
-                            <TextBlock Text="🆕" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                            <TextBlock x:Name="NewOrdersTextBlock" 
-                                       Text="8" 
-                                       Style="{StaticResource NordikHeading2Style}"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,4"/>
-                            <TextBlock Text="Nouvelles" 
-                                       Style="{StaticResource NordikBodyTextSecondaryStyle}"
-                                       HorizontalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
+                    <controls:BlobCard Icon="⚙️"
+                                      Title="En cours"
+                                      x:Name="InProgressOrdersCard"
+                                      Value="0"
+                                      Height="130"
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
                     
-                    <!-- En cours -->
-                    <Border Grid.Column="1" 
-                            Background="{StaticResource SecondaryBackgroundBrush}"
-                            CornerRadius="12"
-                            Padding="20"
-                            Margin="8,0">
-                        <Border.Effect>
-                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
-                                              BlurRadius="6" 
-                                              ShadowDepth="1" 
-                                              Opacity="0.2"/>
-                        </Border.Effect>
-                        <StackPanel>
-                            <TextBlock Text="⚙️" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                            <TextBlock x:Name="InProgressOrdersTextBlock" 
-                                       Text="15" 
-                                       Style="{StaticResource NordikHeading2Style}"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,4"/>
-                            <TextBlock Text="En cours" 
-                                       Style="{StaticResource NordikBodyTextSecondaryStyle}"
-                                       HorizontalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
+                    <controls:BlobCard Icon="✅"
+                                      Title="Terminées"
+                                      x:Name="CompletedOrdersCard"
+                                      Value="0"
+                                      Height="130"
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
                     
-                    <!-- Terminées -->
-                    <Border Grid.Column="2" 
-                            Background="{StaticResource SecondaryBackgroundBrush}"
-                            CornerRadius="12"
-                            Padding="20"
-                            Margin="8,0">
-                        <Border.Effect>
-                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
-                                              BlurRadius="6" 
-                                              ShadowDepth="1" 
-                                              Opacity="0.2"/>
-                        </Border.Effect>
-                        <StackPanel>
-                            <TextBlock Text="✅" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                            <TextBlock x:Name="CompletedOrdersTextBlock" 
-                                       Text="42" 
-                                       Style="{StaticResource NordikHeading2Style}"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,4"/>
-                            <TextBlock Text="Terminées" 
-                                       Style="{StaticResource NordikBodyTextSecondaryStyle}"
-                                       HorizontalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
-                    
-                    <!-- Chiffre d'affaires -->
-                    <Border Grid.Column="3" 
-                            Background="{StaticResource SecondaryBackgroundBrush}"
-                            CornerRadius="12"
-                            Padding="20"
-                            Margin="8,0,0,0">
-                        <Border.Effect>
-                            <DropShadowEffect Color="{StaticResource InterfaceElementsColor}" 
-                                              BlurRadius="6" 
-                                              ShadowDepth="1" 
-                                              Opacity="0.2"/>
-                        </Border.Effect>
-                        <StackPanel>
-                            <TextBlock Text="💰" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                            <TextBlock x:Name="RevenueTextBlock" 
-                                       Text="28 450 €" 
-                                       Style="{StaticResource NordikHeading2Style}"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,4"/>
-                            <TextBlock Text="CA du mois" 
-                                       Style="{StaticResource NordikBodyTextSecondaryStyle}"
-                                       HorizontalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
-                </Grid>
+                    <controls:BlobCard Icon="💰"
+                                      Title="CA du mois"
+                                      x:Name="RevenueCard"
+                                      Value="0,00 €"
+                                      Height="130"
+                                      Width="240"
+                                      Margin="0,0,15,15"/>
+                </WrapPanel>
 
                 <!-- Filtres et recherche -->
                 <Border Background="{StaticResource SecondaryBackgroundBrush}"

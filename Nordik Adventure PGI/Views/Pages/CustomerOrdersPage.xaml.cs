@@ -96,18 +96,18 @@ namespace Nordik_Adventure_PGI.Views.Pages
                 var completedCount = _allOrders.Count(o => o.Status == CustomerOrderStatus.Delivered);
                 var monthlyRevenue = _allOrders.Where(o => o.OrderDate.Month == DateTime.Today.Month).Sum(o => o.TotalAmount);
 
-                NewOrdersTextBlock.Text = newCount.ToString();
-                InProgressOrdersTextBlock.Text = inProgressCount.ToString();
-                CompletedOrdersTextBlock.Text = completedCount.ToString();
-                RevenueTextBlock.Text = monthlyRevenue.ToString("C");
+                NewOrdersCard.Value = newCount.ToString();
+                InProgressOrdersCard.Value = inProgressCount.ToString();
+                CompletedOrdersCard.Value = completedCount.ToString();
+                RevenueCard.Value = monthlyRevenue.ToString("C");
             }
             catch (Exception)
             {
                 // En cas d'erreur, afficher des valeurs par défaut
-                NewOrdersTextBlock.Text = "0";
-                InProgressOrdersTextBlock.Text = "0";
-                CompletedOrdersTextBlock.Text = "0";
-                RevenueTextBlock.Text = "0,00 €";
+                NewOrdersCard.Value = "0";
+                InProgressOrdersCard.Value = "0";
+                CompletedOrdersCard.Value = "0";
+                RevenueCard.Value = "0,00 €";
             }
         }
 

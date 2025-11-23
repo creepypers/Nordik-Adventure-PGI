@@ -210,11 +210,11 @@
                                                           TextTrimming="CharacterEllipsis"/>
                                                 
                                                 <TextBlock Grid.Column="3" 
-                                                          Text="{Binding EffectiveDate, StringFormat=dd/MM/yyyy}" 
+                                                          Text="{Binding ApplicableFrom, StringFormat=dd/MM/yyyy}" 
                                                           Style="{StaticResource NordikTableCellStyle}"/>
                                                 
                                                 <TextBlock Grid.Column="4" 
-                                                          Text="{Binding EndDate, StringFormat=dd/MM/yyyy}" 
+                                                          Text="{Binding ApplicableTo, StringFormat=dd/MM/yyyy}" 
                                                           Style="{StaticResource NordikTableCellStyle}"/>
                                                 
                                                 <Border Grid.Column="5" 

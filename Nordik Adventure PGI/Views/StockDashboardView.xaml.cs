@@ -42,7 +42,6 @@ public partial class StockDashboardView : Window
             "products" => new ProductsPage(),
             "categories" => new CategoriesPage(),
             "suppliers" => new SuppliersPage(),
-            "purchases" => new PurchasesPage(),
             "restocking" => new RestockingPage(),
             "movements" => new MovementsPage(),
             _ => new ProductsPage()
