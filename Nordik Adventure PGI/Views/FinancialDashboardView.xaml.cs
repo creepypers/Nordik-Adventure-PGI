@@ -40,7 +40,6 @@ public partial class FinancialDashboardView : Window
         {
             "Dashboard" => new FinancialOverviewPage(),
             "SalesPage" => new SalesPage(),
-            "CustomerOrdersPage" => new CustomerOrdersPage(),
             "InvoicesPage" => new InvoicesPage(),
             "PaymentsPage" => new PaymentsPage(),
             "PurchasesPage" => new PurchasesPage(),

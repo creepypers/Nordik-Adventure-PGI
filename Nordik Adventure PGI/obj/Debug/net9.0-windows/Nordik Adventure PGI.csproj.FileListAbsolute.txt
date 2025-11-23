@@ -24,7 +24,6 @@ c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\o
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddSupplierWindow.baml
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\ConcludeCampaignWindow.baml
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.baml
-c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.baml
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\RestockWindow.baml
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\ActionButtonsPanel.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Controls\AlertSection.g.cs
@@ -63,7 +62,6 @@ c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\o
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\LoginWindow.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\AccountingPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CategoriesPage.g.cs
-c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerOrdersPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomerSalesReportsPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\CustomersPage.g.cs
 c:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\Pages\ExpensesPage.g.cs

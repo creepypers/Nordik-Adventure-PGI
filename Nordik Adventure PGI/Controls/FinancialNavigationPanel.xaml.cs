@@ -41,8 +41,7 @@ namespace Nordik_Adventure_PGI.Controls
             NavigationItems = new ObservableCollection<NavigationItem>
             {
                 new NavigationItem { Id = "Dashboard", Name = "Tableau de bord", Icon = "📊", IsSelected = true },
-                new NavigationItem { Id = "SalesPage", Name = "Ventes", Icon = "💰" },
-                new NavigationItem { Id = "CustomerOrdersPage", Name = "Commandes Clients", Icon = "📋" },
+                new NavigationItem { Id = "SalesPage", Name = "Ventes & Commandes", Icon = "💰" },
                 new NavigationItem { Id = "InvoicesPage", Name = "Factures", Icon = "📄" },
                 new NavigationItem { Id = "PaymentsPage", Name = "Paiements", Icon = "💳" },
                 new NavigationItem { Id = "PurchasesPage", Name = "Achats", Icon = "🛒" },

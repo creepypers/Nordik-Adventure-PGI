@@ -99,29 +99,48 @@ namespace Nordik_Adventure_PGI.Views.Pages
 
         private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            var searchText = SearchTextBox.Text?.Trim() ?? string.Empty;
-            
-            if (searchText == _lastSearchText)
+            FilterSales();
+        }
+
+        private void StatusFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            FilterSales();
+        }
+
+        private void FilterSales()
+        {
+            // Ensure controls are initialized before filtering
+            if (SearchTextBox == null || StatusFilterComboBox == null)
                 return;
-                
-            _lastSearchText = searchText;
-            
+
             try
             {
-                var filteredSales = _allSales.Where(sale => 
-                        sale.SaleId.ToLower().Contains(searchText.ToLower()) ||
-                        sale.CustomerName.ToLower().Contains(searchText.ToLower()) ||
-                        sale.PaymentStatus.ToLower().Contains(searchText.ToLower())).ToList();
+                var searchText = SearchTextBox.Text?.Trim().ToLower() ?? string.Empty;
+                var statusFilter = (StatusFilterComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString();
+
+                var filtered = _allSales.Where(sale =>
+                {
+                    bool matchesSearch = string.IsNullOrEmpty(searchText) ||
+                                         sale.SaleId.ToLower().Contains(searchText) ||
+                                         sale.CustomerName.ToLower().Contains(searchText) ||
+                                         sale.PaymentStatus.ToLower().Contains(searchText);
+
+                    bool matchesStatus = statusFilter == "Tous les statuts" ||
+                                         statusFilter == null ||
+                                         sale.OrderStatus == statusFilter;
+
+                    return matchesSearch && matchesStatus;
+                }).ToList();
 
                 Sales.Clear();
-                foreach (var sale in filteredSales)
+                foreach (var sale in filtered)
                 {
                     Sales.Add(sale);
                 }
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Erreur lors de la recherche: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"Erreur lors du filtrage: {ex.Message}");
             }
         }
 

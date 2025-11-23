@@ -19,6 +19,8 @@ namespace Nordik_Adventure_PGI.Models
         public string PaymentStatus { get; set; } = "En attente";
         public string PaymentMethod { get; set; } = string.Empty;
         public string Notes { get; set; } = string.Empty;
+        public DateTime? DeliveryDate { get; set; }
+        public string OrderStatus { get; set; } = "Nouveau"; // Nouveau, En cours, Prêt, Livré, Annulé
 
         // Calculated properties
         public int ItemCount => Items?.Count ?? 0;

@@ -99,6 +99,21 @@
                                MinWidth="160"
                                IsEnabled="False"
                                Click="InvoiceButton_Click"/>
+
+                        <ComboBox Grid.Column="3"
+                                  x:Name="StatusFilterComboBox"
+                                  Style="{StaticResource NordikComboBoxStyle}"
+                                  Width="150"
+                                  HorizontalAlignment="Right"
+                                  Margin="0,0,20,0"
+                                  SelectionChanged="StatusFilter_SelectionChanged">
+                            <ComboBoxItem Content="Tous les statuts" IsSelected="True"/>
+                            <ComboBoxItem Content="Nouveau"/>
+                            <ComboBoxItem Content="En cours"/>
+                            <ComboBoxItem Content="Prêt"/>
+                            <ComboBoxItem Content="Livré"/>
+                            <ComboBoxItem Content="Annulé"/>
+                        </ComboBox>
                         
                         <Grid Grid.Column="4" Width="300">
                             <TextBox x:Name="SearchTextBox"
@@ -173,12 +188,14 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="N° Vente" Binding="{Binding SaleId}" Width="120" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat='dd/MM/yyyy'}" Width="100" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Livraison" Binding="{Binding DeliveryDate, StringFormat='dd/MM/yyyy', TargetNullValue='-'}" Width="100" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Client" Binding="{Binding CustomerName}" Width="200" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Sous-total" Binding="{Binding Subtotal, StringFormat='{}{0:C}'}" Width="110" IsReadOnly="True"/>
                             <DataGridTextColumn Header="TPS" Binding="{Binding TPS, StringFormat='{}{0:C}'}" Width="80" IsReadOnly="True"/>
                             <DataGridTextColumn Header="TVQ" Binding="{Binding TVQ, StringFormat='{}{0:C}'}" Width="80" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='{}{0:C}'}" Width="110" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Statut paiement" Binding="{Binding PaymentStatus}" Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Statut paiement" Binding="{Binding PaymentStatus}" Width="120" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Statut commande" Binding="{Binding OrderStatus}" Width="*" IsReadOnly="True"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Border>
