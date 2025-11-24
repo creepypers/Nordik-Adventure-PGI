@@ -1,0 +1,76 @@
+@model IEnumerable<Nordik_Adventure_PGI.Models.Product>
+
+@{
+    ViewData["Title"] = "Catalogue";
+}
+
+<div class="hero-fullscreen" style="min-height: 40vh; background: radial-gradient(circle at center, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="floating">
+        <h1 class="antigravity-title" style="font-size: clamp(3rem, 6vw, 8rem);">COLLECTION</h1>
+    </div>
+    <p class="antigravity-subtitle">
+        Découvrez l'ensemble de nos équipements.
+    </p>
+</div>
+
+<div class="container py-5" style="margin-top: -100px; position: relative; z-index: 2;">
+    <div class="row g-5">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-lg rounded-5 overflow-hidden floating-hover" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="position-relative bg-white text-center p-4" style="height: 350px; display: flex; align-items: center; justify-content: center;">
+                        <a asp-action="Details" asp-route-id="@item.ProductId">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" class="img-fluid" alt="@item.Name" style="max-height: 250px; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));">
+                            }
+                            else
+                            {
+                                <i class="bi bi-image text-muted" style="font-size: 4rem; opacity: 0.2;"></i>
+                            }
+                        </a>
+                        @if (item.StockQuantity <= 0)
+                        {
+                            <span class="position-absolute top-0 end-0 badge bg-dark m-4 rounded-pill px-3 py-2">Rupture</span>
+                        }
+                    </div>
+                    
+                    <div class="card-body p-4 bg-white">
+                        <div class="mb-2">
+                            <span class="text-uppercase fw-bold text-primary small" style="letter-spacing: 2px;">@item.Category?.Name</span>
+                        </div>
+                        <a asp-action="Details" asp-route-id="@item.ProductId" class="text-decoration-none text-dark">
+                            <h3 class="fw-bold mb-2" style="font-size: 1.5rem;">@item.Name</h3>
+                        </a>
+                        <p class="text-muted small text-truncate mb-4">@item.Description</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fs-4 fw-bold d-block">@item.Price.ToString("C")</span>
+                                @if (item.StockQuantity > 0)
+                                {
+                                    <small class="text-success fw-bold" style="font-size: 0.8rem;">En stock (@item.StockQuantity)</small>
+                                }
+                                else
+                                {
+                                    <small class="text-danger fw-bold" style="font-size: 0.8rem;">Rupture</small>
+                                }
+                            </div>
+                            <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@item.ProductId" class="btn btn-dark rounded-pill px-4 py-2">
+                                <i class="bi bi-plus-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .floating-hover:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+    }
+</style>

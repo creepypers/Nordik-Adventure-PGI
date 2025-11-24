@@ -1,114 +1,96 @@
-@model List<NordikAdventure.Web.ViewModels.CartItem>
+﻿@model List<NordikAdventure.Web.ViewModels.CartItem>
 
 @{
     ViewData["Title"] = "Mon Panier";
 }
 
-<div class="container py-5">
-    <div class="d-flex align-items-center mb-4">
-        <i class="bi bi-cart3 display-6 text-primary me-3"></i>
-        <h2 class="fw-bold mb-0">Mon Panier</h2>
+<div class="hero-fullscreen" style="min-height: 30vh; background: #f8f9fa;">
+    <div class="container text-center">
+        <h1 class="antigravity-title" style="font-size: 4rem; margin-bottom: 0;">MON PANIER</h1>
     </div>
+</div>
 
+<div class="container py-5" style="margin-top: -50px; position: relative; z-index: 2;">
     @if (Model.Count == 0)
     {
-        <div class="text-center py-5">
+        <div class="text-center py-5 bg-white rounded-5 shadow-lg p-5">
             <div class="mb-4">
                 <i class="bi bi-cart-x display-1 text-muted opacity-25"></i>
             </div>
             <h3 class="text-muted mb-3">Votre panier est vide</h3>
             <p class="text-muted mb-4">Il semble que vous n'ayez pas encore trouvé votre bonheur.</p>
-            <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-dark btn-lg rounded-pill px-5 py-3 fw-bold">
                 Commencer mes achats
             </a>
         </div>
     }
     else
     {
-        <div class="row g-4">
+        <div class="row g-5">
             <div class="col-lg-8">
-                <div class="card shadow-sm border-0 rounded-3 mb-4">
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table table-hover mb-0 align-middle">
-                                <thead class="bg-light">
-                                    <tr>
-                                        <th class="ps-4 py-3 border-0">Produit</th>
-                                        <th class="py-3 border-0">Prix</th>
-                                        <th class="py-3 border-0">Quantité</th>
-                                        <th class="py-3 border-0">Total</th>
-                                        <th class="text-end pe-4 py-3 border-0"></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (var item in Model)
-                                    {
-                                        <tr>
-                                            <td class="ps-4 py-3">
-                                                <div class="fw-bold text-dark">@item.ProductName</div>
-                                            </td>
-                                            <td class="py-3 text-muted">@item.Price.ToString("C")</td>
-                                            <td class="py-3">
-                                                <div class="input-group input-group-sm" style="width: 100px;">
-                                                    <span class="input-group-text bg-white">@item.Quantity</span>
-                                                    <a asp-action="AddToCart" asp-route-productId="@item.ProductId" class="btn btn-outline-secondary" title="Ajouter">
-                                                        <i class="bi bi-plus"></i>
-                                                    </a>
-                                                </div>
-                                            </td>
-                                            <td class="py-3 fw-bold text-primary">@item.Total.ToString("C")</td>
-                                            <td class="text-end pe-4 py-3">
-                                                <a asp-action="RemoveFromCart" asp-route-productId="@item.ProductId" class="text-danger" title="Retirer">
-                                                    <i class="bi bi-trash fs-5"></i>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    }
-                                </tbody>
-                            </table>
+                <div class="mb-4">
+                    @foreach (var item in Model)
+                    {
+                        <div class="card shadow-sm border-0 rounded-4 mb-3 overflow-hidden hover-scale">
+                            <div class="card-body p-4">
+                                <div class="row align-items-center">
+                                    <div class="col-md-5 mb-3 mb-md-0">
+                                        <h5 class="fw-bold text-dark mb-1">@item.ProductName</h5>
+                                        <small class="text-muted">Prix unitaire: @item.Price.ToString("C")</small>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0">
+                                        <div class="input-group input-group-sm rounded-pill overflow-hidden border bg-light" style="width: 120px;">
+                                            <span class="input-group-text bg-transparent border-0 ps-3 pe-3 fw-bold">@item.Quantity</span>
+                                            <a asp-action="AddToCart" asp-route-productId="@item.ProductId" class="btn btn-link text-dark border-start text-decoration-none" title="Ajouter">
+                                                <i class="bi bi-plus-lg"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3 mb-md-0 text-md-end">
+                                        <span class="fw-bold text-primary fs-5">@item.Total.ToString("C")</span>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <a asp-action="RemoveFromCart" asp-route-productId="@item.ProductId" class="btn btn-outline-danger rounded-circle btn-sm p-2" title="Retirer">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    }
                 </div>
                 
-                <div class="d-flex justify-content-between align-items-center">
-                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted">
+                <div class="d-flex justify-content-between align-items-center px-3">
+                    <a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted fw-bold">
                         <i class="bi bi-arrow-left me-2"></i>Continuer vos achats
                     </a>
-                    <a asp-action="ClearCart" class="text-danger text-decoration-none small">
-                        <i class="bi bi-x-circle me-1"></i>Vider le panier
+                    <a asp-action="ClearCart" class="text-danger text-decoration-none small fw-bold">
+                        <i class="bi bi-x-circle me-1"></i>VIDER LE PANIER
                     </a>
                 </div>
             </div>
             
             <div class="col-lg-4">
-                <div class="card shadow-sm border-0 rounded-3 bg-light">
-                    <div class="card-body p-4">
-                        <h4 class="fw-bold mb-4">Résumé</h4>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Sous-total</span>
+                <div class="card shadow-lg border-0 rounded-5 bg-dark text-white sticky-top" style="top: 2rem; z-index: 1;">
+                    <div class="card-body p-5">
+                        <h4 class="fw-bold mb-5 text-uppercase" style="letter-spacing: 2px;">Résumé</h4>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-white-50">Sous-total</span>
                             <span class="fw-bold">@Model.Sum(x => x.Total).ToString("C")</span>
                         </div>
                         <div class="d-flex justify-content-between mb-4">
-                            <span class="text-muted">Livraison</span>
-                            <span class="text-success">Gratuite</span>
+                            <span class="text-white-50">Livraison</span>
+                            <span class="text-success fw-bold">GRATUITE</span>
                         </div>
-                        <hr class="my-4">
-                        <div class="d-flex justify-content-between mb-4">
-                            <span class="fw-bold fs-5">Total</span>
-                            <span class="fw-bold fs-4 text-primary">@Model.Sum(x => x.Total).ToString("C")</span>
+                        <hr class="my-4 border-secondary">
+                        <div class="d-flex justify-content-between mb-5">
+                            <span class="fw-bold fs-4">Total</span>
+                            <span class="fw-bold fs-3">@Model.Sum(x => x.Total).ToString("C")</span>
                         </div>
                         <div class="d-grid">
-                            <a asp-controller="Order" asp-action="Checkout" class="btn btn-primary btn-lg rounded-3">
+                            <a asp-controller="Order" asp-action="Checkout" class="btn btn-light btn-lg rounded-pill py-3 fw-bold text-uppercase" style="letter-spacing: 1px;">
                                 Passer la commande
                             </a>
-                        </div>
-                        <div class="mt-4 text-center">
-                            <div class="small text-muted mb-2">Nous acceptons</div>
-                            <div class="d-flex justify-content-center gap-2 text-muted fs-5">
-                                <i class="bi bi-credit-card"></i>
-                                <i class="bi bi-paypal"></i>
-                                <i class="bi bi-apple"></i>
-                            </div>
                         </div>
                     </div>
                 </div>

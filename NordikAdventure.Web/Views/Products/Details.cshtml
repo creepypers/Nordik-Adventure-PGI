@@ -1,99 +1,84 @@
 @model Nordik_Adventure_PGI.Models.Product
 
 @{
-    ViewData["Title"] = "Détails du produit";
+    ViewData["Title"] = Model.Name;
 }
 
-<div class="container mt-5">
-    <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Accueil</a></li>
-            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
-        </ol>
-    </nav>
-
-    <div class="row">
-        <div class="col-md-6 mb-4">
-            <div class="card border-0 shadow-sm overflow-hidden">
+<div class="product-details-container" style="overflow-x: hidden;">
+    <div class="row min-vh-100 align-items-center g-0">
+        <!-- Left: Image Section -->
+        <div class="col-lg-6 position-relative bg-light d-flex align-items-center justify-content-center" style="min-height: 60vh; lg:min-height: 100vh;">
+            <div class="w-100 h-100 d-flex align-items-center justify-content-center p-0">
                 @if (!string.IsNullOrEmpty(Model.ImageUrl))
                 {
-                    <img src="@Model.ImageUrl" class="img-fluid w-100" alt="@Model.Name" style="object-fit: cover; max-height: 600px;">
+                    <img src="@Model.ImageUrl" class="img-fluid" alt="@Model.Name" style="max-height: 95vh; width: auto; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.2));">
                 }
                 else
                 {
-                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 400px;">
-                        <i class="bi bi-image text-muted fs-1"></i>
-                    </div>
+                    <i class="bi bi-image text-muted" style="font-size: 15rem; opacity: 0.1;"></i>
                 }
             </div>
+            <div class="position-absolute top-0 start-0 p-4">
+                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-dark rounded-pill px-4">
+                    <i class="bi bi-arrow-left me-2"></i>Retour
+                </a>
+            </div>
         </div>
-        <div class="col-md-6">
-            <div class="ps-md-4">
-                <div class="mb-2">
-                    <span class="badge-category">@(Model.Category?.Name ?? "Non classé")</span>
+
+        <!-- Right: Details Section -->
+        <div class="col-lg-6 p-5">
+            <div class="mx-auto" style="max-width: 600px;">
+                <div class="mb-3">
+                    <span class="text-uppercase fw-bold text-primary" style="letter-spacing: 2px;">@(Model.Category?.Name ?? "Non classé")</span>
                 </div>
                 
-                <h1 class="display-5 fw-bold mb-2">@Model.Name</h1>
-                <p class="text-muted mb-4">SKU: @Model.SKU</p>
+                <h1 class="display-2 fw-bold mb-4" style="line-height: 1;">@Model.Name</h1>
                 
-                <div class="mb-4">
-                    <span class="price-tag display-6">@Model.Price.ToString("C")</span>
-                </div>
-
-                <div class="mb-4">
-                    <h5 class="fw-bold">Description</h5>
-                    <p class="lead fs-6 text-secondary">@Model.Description</p>
-                </div>
-
-                <div class="card bg-light border-0 mb-4">
-                    <div class="card-body">
-                        <div class="row g-3">
-                            <div class="col-6">
-                                <div class="d-flex align-items-center">
-                                    <i class="bi bi-box-seam fs-4 text-primary me-3"></i>
-                                    <div>
-                                        <small class="text-muted d-block">Disponibilité</small>
-                                        @if (Model.StockQuantity > 0)
-                                        {
-                                            <span class="fw-bold text-success">En stock (@Model.StockQuantity)</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="fw-bold text-danger">Rupture de stock</span>
-                                        }
-                                    </div>
-                                </div>
-                            </div>
-                            @if (Model.WeightKg > 0)
-                            {
-                                <div class="col-6">
-                                    <div class="d-flex align-items-center">
-                                        <i class="bi bi-speedometer2 fs-4 text-primary me-3"></i>
-                                        <div>
-                                            <small class="text-muted d-block">Poids</small>
-                                            <span class="fw-bold">@Model.WeightKg kg</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    </div>
-                </div>
-
-                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                <div class="d-flex align-items-center gap-4 mb-5">
+                    <span class="display-4 fw-bold">@Model.Price.ToString("C")</span>
                     @if (Model.StockQuantity > 0)
                     {
-                        <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.ProductId" class="btn btn-primary btn-lg px-5 me-md-2">
-                            <i class="bi bi-cart-plus me-2"></i> Ajouter au panier
+                        <span class="badge bg-success rounded-pill px-3 py-2">En stock (@Model.StockQuantity)</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger rounded-pill px-3 py-2">Rupture</span>
+                    }
+                </div>
+
+                <div class="mb-5">
+                    <p class="lead text-muted" style="font-size: 1.25rem; line-height: 1.8;">@Model.Description</p>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-6">
+                        <div class="p-3 bg-light rounded-4">
+                            <small class="text-uppercase text-muted fw-bold d-block mb-1" style="font-size: 0.7rem;">SKU</small>
+                            <span class="fw-bold">@Model.SKU</span>
+                        </div>
+                    </div>
+                    @if (Model.WeightKg > 0)
+                    {
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-4">
+                                <small class="text-uppercase text-muted fw-bold d-block mb-1" style="font-size: 0.7rem;">Poids</small>
+                                <span class="fw-bold">@Model.WeightKg kg</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="d-grid gap-3">
+                    @if (Model.StockQuantity > 0)
+                    {
+                        <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.ProductId" class="btn btn-dark btn-lg rounded-pill py-3 fw-bold text-uppercase" style="letter-spacing: 2px; transition: transform 0.2s;">
+                            Ajouter au panier
                         </a>
                     }
                     else
                     {
-                        <button class="btn btn-secondary btn-lg px-5 me-md-2" disabled>Indisponible</button>
+                        <button class="btn btn-secondary btn-lg rounded-pill py-3 fw-bold text-uppercase" disabled>Indisponible</button>
                     }
-                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary btn-lg px-4">
-                        Retour
-                    </a>
                 </div>
             </div>
         </div>

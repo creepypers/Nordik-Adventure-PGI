@@ -99,53 +99,153 @@ body {
 
 .btn-outline-primary:hover {
     background-color: var(--primary-color);
-    border-color: var(--primary-color);
+    color: white;
 }
 
-.bg-primary {
-    background-color: var(--primary-color) !important;
+/* --- ANTIGRAVITY STYLE --- */
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
 }
 
-.text-primary {
-    color: var(--primary-color) !important;
+@keyframes float-delayed {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
 }
 
-.border-primary {
-    border-color: var(--primary-color) !important;
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* Cards */
-.card {
-    border: none;
-    border-radius: 8px;
-    transition: transform 0.3s, box-shadow 0.3s;
+.floating {
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-delayed {
+    animation: float-delayed 7s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+/* Typography & Layout */
+.hero-fullscreen {
+    min-height: 90vh; /* Almost full screen */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #ffffff 0%, #f0f2f5 100%);
+}
+
+.antigravity-title {
+    font-size: clamp(4rem, 10vw, 12rem); /* Massive responsive text */
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 2rem;
+    opacity: 0; /* For animation */
+    animation: fade-in-up 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.antigravity-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #666;
+    max-width: 600px;
+    text-align: center;
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: fade-in-up 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.3s;
+}
+
+/* Product Showcase "Natural" Style */
+.product-showcase-section {
+    padding: 8rem 0;
     background: #fff;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--card-hover-shadow);
+.product-natural-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10rem;
+    gap: 4rem;
 }
 
-.card-img-top {
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+.product-natural-card.reversed {
+    flex-direction: row-reverse;
 }
 
-.badge-category {
-    background-color: var(--light-bg);
-    color: var(--secondary-color);
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
+.product-image-container {
+    flex: 1;
+    position: relative;
+}
+
+.product-image-large {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+    transition: transform 0.5s ease;
+}
+
+.product-natural-card:hover .product-image-large {
+    transform: scale(1.02) translateY(-10px);
+}
+
+.product-info-minimal {
+    flex: 1;
+    padding: 2rem;
+}
+
+.product-category-tag {
     text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: block;
 }
 
-.price-tag {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--primary-color);
+.product-title-large {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.product-desc-large {
+    font-size: 1.2rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.btn-antigravity {
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    background: var(--text-color);
+    color: white;
+    border: none;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-antigravity:hover {
+    transform: scale(1.1);
+    background: black;
+    color: white;
 }
 
 /* Sections */
@@ -213,4 +313,18 @@ body {
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--primary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .product-natural-card, .product-natural-card.reversed {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+        margin-bottom: 6rem;
+    }
+    
+    .product-title-large {
+        font-size: 2.5rem;
+    }
 }

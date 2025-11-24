@@ -14,6 +14,16 @@ namespace NordikAdventure.Web.Controllers
             _context = context;
         }
 
+        // GET: Products
+        public async Task<IActionResult> Index()
+        {
+            var products = await _context.Products
+                .Include(p => p.Category)
+                .Where(p => p.IsActive)
+                .ToListAsync();
+            return View(products);
+        }
+
         // GET: Products/Details/5
         public async Task<IActionResult> Details(int? id)
         {
