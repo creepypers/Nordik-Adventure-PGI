@@ -19,7 +19,7 @@ public class HomeController : Controller
     {
         var products = await _context.Products
             .Include(p => p.Category)
-            .Where(p => p.IsActive && p.StockQuantity > 0)
+            .Where(p => p.IsActive)
             .ToListAsync();
         return View(products);
     }

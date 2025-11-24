@@ -1,0 +1,6 @@
+.kiro
+.vs
+*.log
+*.tmp
+bin/
+obj/

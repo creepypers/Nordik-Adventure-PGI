@@ -6,9 +6,6 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/NordikAdventureDb/True/SqlTable/dbo.Products.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/NordikAdventureDb/True/SqlTable/dbo.Customers.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|c:\\users\\administrateur\\source\\repos\\nordik-adventure-pgi\\nordik adventure pgi\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1CFB257E-04A1-4943-8B92-2704A4AEEC05}|Nordik Adventure PGI\\Nordik Adventure PGI.csproj|solutionrelative:nordik adventure pgi\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -111,22 +108,12 @@
               "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/NordikAdventureDb/True/SqlTable/dbo.Products.sql",
               "ToolTip": "dbo.Products [Data]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-11-23T23:55:12.892Z",
+              "WhenOpened": "2025-11-24T02:00:43.05Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "dbo.Customers [Data]",
-              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/NordikAdventureDb/True/SqlTable/dbo.Customers.sql",
-              "ToolTip": "dbo.Customers [Data]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-11-23T23:48:45.496Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "ProductService.cs",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Services\\ProductService.cs",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Services\\ProductService.cs",
@@ -139,7 +126,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 19,
               "Title": "CampaignConclusionData.cs",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Models\\CampaignConclusionData.cs",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Models\\CampaignConclusionData.cs",
@@ -151,7 +138,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "AddPaymentWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\AddPaymentWindow.xaml.cs",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\AddPaymentWindow.xaml.cs",
@@ -163,7 +150,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "FinancialDashboardView.xaml.cs",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\FinancialDashboardView.xaml.cs",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\FinancialDashboardView.xaml.cs",
@@ -175,7 +162,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 5,
               "Title": "AddPurchaseOrderWindow.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\AddPurchaseOrderWindow.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\AddPurchaseOrderWindow.xaml",
@@ -186,7 +173,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "AddPaymentWindow.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\AddPaymentWindow.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\AddPaymentWindow.xaml",
@@ -197,7 +184,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 6,
               "Title": "AddSaleWindow.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\AddSaleWindow.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\AddSaleWindow.xaml",
@@ -208,7 +195,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
               "Title": "TaxConfigurationPage.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\Pages\\TaxConfigurationPage.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\TaxConfigurationPage.xaml",
@@ -219,7 +206,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 9,
               "Title": "PurchasesPage.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\Pages\\PurchasesPage.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\PurchasesPage.xaml",
@@ -230,7 +217,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 10,
               "Title": "BlobCard.xaml.cs",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Controls\\BlobCard.xaml.cs",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\BlobCard.xaml.cs",
@@ -242,7 +229,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 7,
               "Title": "ReportsPage.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\Pages\\ReportsPage.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\ReportsPage.xaml",
@@ -253,7 +240,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 17,
               "Title": "ValidationService.cs",
               "DocumentMoniker": "C:\\Users\\pc\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Services\\ValidationService.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\pc\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Services\\ValidationService.cs",
@@ -265,7 +252,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 11,
               "Title": "BlobCard.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Controls\\BlobCard.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\BlobCard.xaml",
@@ -276,7 +263,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 12,
               "Title": "BarChartSection.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\BarChartSection.xaml",
@@ -287,7 +274,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 13,
               "Title": "AlertSection.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Controls\\AlertSection.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\AlertSection.xaml",
@@ -298,7 +285,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 14,
               "Title": "ActionButtonsPanel.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Controls\\ActionButtonsPanel.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Controls\\ActionButtonsPanel.xaml",
@@ -309,7 +296,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 18,
               "Title": "ValidationResult.cs",
               "DocumentMoniker": "C:\\Users\\pc\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Services\\ValidationResult.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\pc\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Services\\ValidationResult.cs",
@@ -321,7 +308,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 15,
               "Title": "AddEditCategoryWindow.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\AddEditCategoryWindow.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\AddEditCategoryWindow.xaml",
@@ -332,7 +319,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 16,
               "Title": "UsersManagementPage.xaml",
               "DocumentMoniker": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\Nordik Adventure PGI\\Views\\Pages\\UsersManagementPage.xaml",
               "RelativeDocumentMoniker": "Nordik Adventure PGI\\Views\\Pages\\UsersManagementPage.xaml",

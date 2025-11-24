@@ -26,6 +26,7 @@ namespace Nordik_Adventure_PGI.Models
         public virtual Supplier? Supplier { get; set; }
 
         public bool IsActive { get; set; } = true;
+        public string? ImageUrl { get; set; }
         public DateTime CreatedDate { get; set; } = DateTime.Now;
         public DateTime? LastModifiedDate { get; set; }
 

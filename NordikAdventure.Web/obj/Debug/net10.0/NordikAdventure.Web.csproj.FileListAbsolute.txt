@@ -64,7 +64,6 @@ C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\ob
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\scopedcss\bundle\NordikAdventure.Web.styles.css
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\scopedcss\projectbundle\NordikAdventure.Web.bundle.scp.css
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\compressed\iq8u0r4jxp-{0}-b9sayid5wm-b9sayid5wm.gz
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\compressed\hikdk1qvbe-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\compressed\hs2l74zhmb-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\compressed\mrej87hrem-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -140,3 +139,5 @@ C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\ob
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\NordikAdventure.Web.genruntimeconfig.cache
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\ref\NordikAdventure.Web.dll
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\bin\Debug\net10.0\BCrypt.Net-Next.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\compressed\iq8u0r4jxp-{0}-mq3qq4ntgw-mq3qq4ntgw.gz

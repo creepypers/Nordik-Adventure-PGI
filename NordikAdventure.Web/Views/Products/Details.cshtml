@@ -1,0 +1,101 @@
+@model Nordik_Adventure_PGI.Models.Product
+
+@{
+    ViewData["Title"] = "Détails du produit";
+}
+
+<div class="container mt-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm overflow-hidden">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" class="img-fluid w-100" alt="@Model.Name" style="object-fit: cover; max-height: 600px;">
+                }
+                else
+                {
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 400px;">
+                        <i class="bi bi-image text-muted fs-1"></i>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="ps-md-4">
+                <div class="mb-2">
+                    <span class="badge-category">@(Model.Category?.Name ?? "Non classé")</span>
+                </div>
+                
+                <h1 class="display-5 fw-bold mb-2">@Model.Name</h1>
+                <p class="text-muted mb-4">SKU: @Model.SKU</p>
+                
+                <div class="mb-4">
+                    <span class="price-tag display-6">@Model.Price.ToString("C")</span>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold">Description</h5>
+                    <p class="lead fs-6 text-secondary">@Model.Description</p>
+                </div>
+
+                <div class="card bg-light border-0 mb-4">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-box-seam fs-4 text-primary me-3"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Disponibilité</small>
+                                        @if (Model.StockQuantity > 0)
+                                        {
+                                            <span class="fw-bold text-success">En stock (@Model.StockQuantity)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-bold text-danger">Rupture de stock</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.WeightKg > 0)
+                            {
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-speedometer2 fs-4 text-primary me-3"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Poids</small>
+                                            <span class="fw-bold">@Model.WeightKg kg</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    @if (Model.StockQuantity > 0)
+                    {
+                        <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.ProductId" class="btn btn-primary btn-lg px-5 me-md-2">
+                            <i class="bi bi-cart-plus me-2"></i> Ajouter au panier
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary btn-lg px-5 me-md-2" disabled>Indisponible</button>
+                    }
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary btn-lg px-4">
+                        Retour
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
