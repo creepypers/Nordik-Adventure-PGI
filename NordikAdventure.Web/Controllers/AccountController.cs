@@ -86,6 +86,11 @@ namespace NordikAdventure.Web.Controllers
                     Name = model.Name,
                     Email = model.Email,
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.Password),
+                    Address = model.Address,
+                    City = model.City,
+                    Province = model.Province,
+                    PostalCode = model.PostalCode,
+                    Country = model.Country,
                     CreatedDate = DateTime.Now,
                     Status = "Active"
                 };

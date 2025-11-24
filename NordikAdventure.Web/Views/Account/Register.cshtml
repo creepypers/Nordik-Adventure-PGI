@@ -31,6 +31,50 @@
                         <span asp-validation-for="Email" class="text-danger"></span>
                     </div>
                     
+                    <h5 class="text-secondary mb-3">Adresse</h5>
+                    
+                    <div class="form-floating mb-4">
+                        <input asp-for="Address" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="123 Rue de l'Aventure" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                        <label asp-for="Address" class="text-muted">Adresse</label>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="City" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="Québec" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                                <label asp-for="City" class="text-muted">Ville</label>
+                                <span asp-validation-for="City" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="Province" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="QC" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                                <label asp-for="Province" class="text-muted">Province</label>
+                                <span asp-validation-for="Province" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="PostalCode" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="G1V 4W7" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                                <label asp-for="PostalCode" class="text-muted">Code postal</label>
+                                <span asp-validation-for="PostalCode" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="Country" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="Canada" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                                <label asp-for="Country" class="text-muted">Pays</label>
+                                <span asp-validation-for="Country" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="text-secondary mb-3">Sécurité</h5>
+
                     <div class="row g-2 mb-4">
                         <div class="col-md-6">
                             <div class="form-floating">

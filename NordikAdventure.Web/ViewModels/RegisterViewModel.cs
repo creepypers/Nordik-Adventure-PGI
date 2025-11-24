@@ -19,5 +19,20 @@ namespace NordikAdventure.Web.ViewModels
         [DataType(DataType.Password)]
         [Compare("Password", ErrorMessage = "Les mots de passe ne correspondent pas")]
         public string ConfirmPassword { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "L'adresse est requise")]
+        public string Address { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "La ville est requise")]
+        public string City { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "La province est requise")]
+        public string Province { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Le code postal est requis")]
+        public string PostalCode { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Le pays est requis")]
+        public string Country { get; set; } = string.Empty;
     }
 }
