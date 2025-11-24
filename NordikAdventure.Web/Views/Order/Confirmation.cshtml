@@ -1,0 +1,48 @@
+@model Nordik_Adventure_PGI.Models.Sale
+
+@{
+    ViewData["Title"] = "Confirmation de commande";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card shadow-sm border-success">
+        <div class="card-body py-5">
+            <div class="mb-4 text-success">
+                <i class="bi bi-check-circle-fill display-1"></i>
+            </div>
+            <h1 class="display-4 text-success mb-3">Merci pour votre commande !</h1>
+            <p class="lead">Votre commande <strong>#@Model.SaleId</strong> a été enregistrée avec succès.</p>
+            <p>Un email de confirmation a été envoyé à <strong>@User.Identity?.Name</strong>.</p>
+            
+            <hr class="my-4" />
+            
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <h4 class="mb-3">Détails de la commande</h4>
+                    <ul class="list-group mb-4">
+                        @foreach (var item in Model.Items)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="fw-bold">@item.ProductName</span>
+                                    <span class="text-muted ms-2">x @item.Quantity</span>
+                                </div>
+                                <span>@item.Total.ToString("C")</span>
+                            </li>
+                        }
+                        <li class="list-group-item d-flex justify-content-between bg-light">
+                            <strong>Total</strong>
+                            <strong>@Model.Total.ToString("C")</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+                    Retourner à la boutique
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -258,3 +258,5 @@ C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\o
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddEditTaxWindow.g.cs
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddAccountingEntryWindow.baml
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\obj\Debug\net9.0-windows\Views\AddAccountingEntryWindow.g.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\NordikAdventure.Shared.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\Nordik Adventure PGI\bin\Debug\net9.0-windows\NordikAdventure.Shared.pdb

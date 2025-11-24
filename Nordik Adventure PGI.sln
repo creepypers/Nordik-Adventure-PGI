@@ -5,7 +5,10 @@ VisualStudioVersion = 17.14.36414.22
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nordik Adventure PGI", "Nordik Adventure PGI\Nordik Adventure PGI.csproj", "{1CFB257E-04A1-4943-8B92-2704A4AEEC05}"
 EndProject
-
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NordikAdventure.Web", "NordikAdventure.Web\NordikAdventure.Web.csproj", "{9EAE7448-5FF2-4286-9504-E683008DC7AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NordikAdventure.Shared", "NordikAdventure.Shared\NordikAdventure.Shared.csproj", "{43136CBD-8610-46BB-9463-EEE421784396}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -28,7 +31,30 @@ Global
 		{1CFB257E-04A1-4943-8B92-2704A4AEEC05}.Release|x64.Build.0 = Release|Any CPU
 		{1CFB257E-04A1-4943-8B92-2704A4AEEC05}.Release|x86.ActiveCfg = Release|Any CPU
 		{1CFB257E-04A1-4943-8B92-2704A4AEEC05}.Release|x86.Build.0 = Release|Any CPU
-
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Debug|x64.Build.0 = Debug|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Debug|x86.Build.0 = Debug|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Release|x64.ActiveCfg = Release|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Release|x64.Build.0 = Release|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Release|x86.ActiveCfg = Release|Any CPU
+		{9EAE7448-5FF2-4286-9504-E683008DC7AB}.Release|x86.Build.0 = Release|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Debug|x64.Build.0 = Debug|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Debug|x86.Build.0 = Debug|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Release|x64.ActiveCfg = Release|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Release|x64.Build.0 = Release|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Release|x86.ActiveCfg = Release|Any CPU
+		{43136CBD-8610-46BB-9463-EEE421784396}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,0 +1,103 @@
+@model List<NordikAdventure.Web.ViewModels.CartItem>
+
+@{
+    ViewData["Title"] = "Validation de la commande";
+    var total = Model.Sum(x => x.Total);
+    var tps = total * 0.05m;
+    var tvq = total * 0.09975m;
+    var grandTotal = total + tps + tvq;
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Validation de la commande</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Articles</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.Price.ToString("C")</td>
+                                    <td>@item.Quantity</td>
+                                    <td>@item.Total.ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Adresse de livraison</h5>
+                </div>
+                <div class="card-body">
+                    <p>
+                        <strong>@User.FindFirst("FullName")?.Value</strong><br />
+                        123 Rue de l'Aventure<br />
+                        Québec, QC G1V 4W7<br />
+                        Canada
+                    </p>
+                    <small class="text-muted">* Adresse fictive pour la démo</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Résumé</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Sous-total :</span>
+                        <span>@total.ToString("C")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>TPS (5%) :</span>
+                        <span>@tps.ToString("C")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>TVQ (9.975%) :</span>
+                        <span>@tvq.ToString("C")</span>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between mb-4">
+                        <strong>Total :</strong>
+                        <strong class="text-primary fs-5">@grandTotal.ToString("C")</strong>
+                    </div>
+
+                    <form asp-action="PlaceOrder" method="post">
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle"></i> Payer et Commander
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\bin\Debug\net9.0\NordikAdventure.Shared.deps.json
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\bin\Debug\net9.0\NordikAdventure.Shared.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\bin\Debug\net9.0\NordikAdventure.Shared.pdb
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.csproj.AssemblyReference.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.AssemblyInfoInputs.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.AssemblyInfo.cs
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.sourcelink.json
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\refint\NordikAdventure.Shared.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.pdb
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\ref\NordikAdventure.Shared.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\bin\Debug\net9.0\NordikAdventure.Shared.runtimeconfig.json
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Shared\obj\Debug\net9.0\NordikAdventure.Shared.genruntimeconfig.cache

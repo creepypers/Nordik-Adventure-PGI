@@ -1595,6 +1595,19 @@
             "rid": "win"
           }
         }
+      },
+      "NordikAdventure.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.SqlServer": "9.0.0"
+        },
+        "compile": {
+          "bin/placeholder/NordikAdventure.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/NordikAdventure.Shared.dll": {}
+        }
       }
     }
   },
@@ -4698,13 +4711,19 @@
         "system.windows.extensions.nuspec",
         "useSharedDesignerContext.txt"
       ]
+    },
+    "NordikAdventure.Shared/1.0.0": {
+      "type": "project",
+      "path": "../NordikAdventure.Shared/NordikAdventure.Shared.csproj",
+      "msbuildProject": "../NordikAdventure.Shared/NordikAdventure.Shared.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net9.0-windows7.0": [
       "Microsoft.EntityFrameworkCore.Design >= 9.0.0",
       "Microsoft.EntityFrameworkCore.SqlServer >= 9.0.0",
-      "Microsoft.EntityFrameworkCore.Tools >= 10.0.0"
+      "Microsoft.EntityFrameworkCore.Tools >= 10.0.0",
+      "NordikAdventure.Shared >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -4738,7 +4757,11 @@
       "frameworks": {
         "net9.0-windows7.0": {
           "targetAlias": "net9.0-windows",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\NordikAdventure.Shared\\NordikAdventure.Shared.csproj": {
+              "projectPath": "C:\\Users\\Administrateur\\source\\repos\\Nordik-Adventure-PGI\\NordikAdventure.Shared\\NordikAdventure.Shared.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

@@ -21,6 +21,10 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\NordikAdventure.Shared\NordikAdventure.Shared.csproj" />
+  </ItemGroup>
+
 
 
 </Project>

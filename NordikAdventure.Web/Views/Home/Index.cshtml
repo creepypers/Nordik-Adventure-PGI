@@ -1,0 +1,40 @@
+﻿@model IEnumerable<Nordik_Adventure_PGI.Models.Product>
+
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Bienvenue chez Nordik Adventure</h1>
+    <p class="lead">Découvrez nos équipements pour vos aventures nordiques.</p>
+</div>
+
+<div class="container">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-transparent border-0 pt-3">
+                        <span class="badge bg-secondary">@item.Category?.Name</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text text-muted">@item.Description</p>
+                        <h4 class="text-primary mt-3">@item.Price.ToString("C")</h4>
+                        <p class="small text-success">
+                            <i class="bi bi-check-circle-fill"></i> En stock (@item.StockQuantity)
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <div class="d-grid">
+                            <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@item.ProductId" class="btn btn-primary">
+                                Ajouter au panier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
