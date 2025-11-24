@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using NordikAdventure.Web.Services
+@inject ShoppingCartService CartService
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8" />
@@ -27,7 +29,7 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" href="#products">Produits</a>
+                            <a class="nav-link text-dark" href="/#products">Produits</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">À propos</a>
@@ -35,11 +37,22 @@
                     </ul>
                     <partial name="_LoginPartial" />
                     <div class="d-flex align-items-center ms-3">
-                        <a href="#" class="text-dark position-relative me-3">
+                        <a asp-controller="Cart" asp-action="Index" class="text-dark position-relative me-3">
                             <i class="bi bi-cart3 fs-5"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">
-                                0
-                            </span>
+                            @{
+                                int cartCount = await CartService.GetCartCountAsync();
+                                string badgeClass = "bg-secondary";
+                                if (cartCount > 0) badgeClass = "bg-success";
+                                if (cartCount >= 5) badgeClass = "bg-warning text-dark";
+                                if (cartCount >= 10) badgeClass = "bg-danger";
+                                
+                                if (cartCount > 0)
+                                {
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill @badgeClass" style="font-size: 0.6rem;">
+                                        @cartCount
+                                    </span>
+                                }
+                            }
                         </a>
                     </div>
                 </div>

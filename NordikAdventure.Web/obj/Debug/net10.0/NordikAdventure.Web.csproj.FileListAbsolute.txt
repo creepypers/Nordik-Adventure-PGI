@@ -139,5 +139,5 @@ C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\ob
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\NordikAdventure.Web.genruntimeconfig.cache
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\ref\NordikAdventure.Web.dll
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\bin\Debug\net10.0\BCrypt.Net-Next.dll
+C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\compressed\iq8u0r4jxp-{0}-lnkkd22kcr-lnkkd22kcr.gz
 C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
-C:\Users\Administrateur\source\repos\Nordik-Adventure-PGI\NordikAdventure.Web\obj\Debug\net10.0\compressed\iq8u0r4jxp-{0}-mq3qq4ntgw-mq3qq4ntgw.gz

@@ -129,6 +129,13 @@ namespace NordikAdventure.Web.Services
                 .SumAsync();
             return total;
         }
+
+        public async Task<int> GetCartCountAsync()
+        {
+            return await _context.ShoppingCartItems
+                .Where(c => c.CartId == ShoppingCartId)
+                .SumAsync(c => c.Quantity);
+        }
         
         public async Task MigrateCartAsync(string userName)
         {

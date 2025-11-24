@@ -4,49 +4,58 @@
     ViewData["Title"] = "Inscription";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-success text-white">
-                    <h3 class="mb-0">Inscription</h3>
-                </div>
-                <div class="card-body">
-                    <form asp-action="Register" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        
-                        <div class="mb-3">
-                            <label asp-for="Name" class="form-label">Nom complet</label>
-                            <input asp-for="Name" class="form-control" />
-                            <span asp-validation-for="Name" class="text-danger"></span>
-                        </div>
+<div class="container py-5 min-vh-75 d-flex align-items-center">
+    <div class="row w-100 justify-content-between align-items-center flex-row-reverse">
+        <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-end">
+            <h1 class="display-3 fw-bold text-primary mb-3">Rejoignez <br>l'aventure</h1>
+            <p class="lead text-muted mb-4">Créez votre compte pour accéder à nos offres exclusives et suivre vos expéditions.</p>
+            <div class="d-none d-lg-block">
+                <i class="bi bi-tree text-success opacity-10" style="font-size: 15rem; margin-right: -2rem;"></i>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="pe-lg-5">
+                <h2 class="fw-bold mb-4 text-secondary">Inscription</h2>
+                <form asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="form-floating mb-4">
+                        <input asp-for="Name" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="Votre nom" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                        <label asp-for="Name" class="text-muted">Nom complet</label>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
 
-                        <div class="mb-3">
-                            <label asp-for="Email" class="form-label">Email</label>
-                            <input asp-for="Email" class="form-control" />
-                            <span asp-validation-for="Email" class="text-danger"></span>
+                    <div class="form-floating mb-4">
+                        <input asp-for="Email" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="name@example.com" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                        <label asp-for="Email" class="text-muted">Adresse courriel</label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="row g-2 mb-4">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="Password" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="Mot de passe" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                                <label asp-for="Password" class="text-muted">Mot de passe</label>
+                            </div>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label asp-for="Password" class="form-label">Mot de passe</label>
-                            <input asp-for="Password" class="form-control" />
-                            <span asp-validation-for="Password" class="text-danger"></span>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input asp-for="ConfirmPassword" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="Confirmer" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                                <label asp-for="ConfirmPassword" class="text-muted">Confirmer</label>
+                            </div>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label asp-for="ConfirmPassword" class="form-label">Confirmer le mot de passe</label>
-                            <input asp-for="ConfirmPassword" class="form-control" />
-                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-                        </div>
-                        
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-success">S'inscrire</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="card-footer text-center">
-                    <p class="mb-0">Déjà un compte ? <a asp-action="Login">Se connecter</a></p>
-                </div>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger d-block mb-2"></span>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger d-block mb-2"></span>
+                    
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">S'inscrire</button>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <p class="text-muted mb-0">Déjà un compte ? <a asp-action="Login" class="text-primary fw-bold text-decoration-none">Se connecter</a></p>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

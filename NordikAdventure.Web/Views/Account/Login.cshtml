@@ -4,42 +4,49 @@
     ViewData["Title"] = "Connexion";
 }
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0">Connexion</h3>
-                </div>
-                <div class="card-body">
-                    <form asp-action="Login" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        
-                        <div class="mb-3">
-                            <label asp-for="Email" class="form-label">Email</label>
-                            <input asp-for="Email" class="form-control" />
-                            <span asp-validation-for="Email" class="text-danger"></span>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label asp-for="Password" class="form-label">Mot de passe</label>
-                            <input asp-for="Password" class="form-control" />
-                            <span asp-validation-for="Password" class="text-danger"></span>
-                        </div>
-                        
-                        <div class="mb-3 form-check">
+<div class="container py-5 min-vh-75 d-flex align-items-center">
+    <div class="row w-100 justify-content-between align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start">
+            <h1 class="display-3 fw-bold text-primary mb-3">Bon retour <br>parmi nous!</h1>
+            <p class="lead text-muted mb-4">Prêt pour votre prochaine aventure ? Retrouvez votre panier et vos commandes en un clic.</p>
+            <div class="d-none d-lg-block">
+                <i class="bi bi-compass text-primary opacity-10" style="font-size: 15rem; margin-left: -2rem;"></i>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="ps-lg-5">
+                <h2 class="fw-bold mb-4 text-secondary">Connexion</h2>
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="form-floating mb-4">
+                        <input asp-for="Email" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="name@example.com" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                        <label asp-for="Email" class="text-muted">Adresse courriel</label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-floating mb-4">
+                        <input asp-for="Password" class="form-control bg-light border-0 border-bottom rounded-0" placeholder="Mot de passe" style="border-bottom: 2px solid var(--primary-color) !important;" />
+                        <label asp-for="Password" class="text-muted">Mot de passe</label>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
                             <input asp-for="RememberMe" class="form-check-input" />
-                            <label asp-for="RememberMe" class="form-check-label">Se souvenir de moi</label>
+                            <label asp-for="RememberMe" class="form-check-label text-muted">Se souvenir de moi</label>
                         </div>
-                        
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary">Se connecter</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="card-footer text-center">
-                    <p class="mb-0">Pas encore de compte ? <a asp-action="Register">S'inscrire</a></p>
-                </div>
+                        <a href="#" class="text-decoration-none text-primary small">Mot de passe oublié ?</a>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mb-4">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">Se connecter</button>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-muted mb-0">Pas encore de compte ? <a asp-action="Register" class="text-primary fw-bold text-decoration-none">Créer un compte</a></p>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

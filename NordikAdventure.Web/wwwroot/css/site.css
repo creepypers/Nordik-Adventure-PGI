@@ -1,8 +1,8 @@
 :root {
-    --primary-color: #e74c3c; /* Outgo-like red/orange or maybe a Nordik Blue? Let's go with a warm adventure color */
-    --secondary-color: #2c3e50;
-    --accent-color: #ecf0f1;
-    --text-color: #333;
+    --primary-color: #2d6a4f; /* Forest Green */
+    --secondary-color: #1b4332; /* Dark Green */
+    --accent-color: #d8f3dc; /* Pale Green */
+    --text-color: #081c15; /* Very Dark Green/Black */
     --light-bg: #f8f9fa;
     --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
     --card-hover-shadow: 0 10px 20px rgba(0,0,0,0.15);
@@ -87,8 +87,8 @@ body {
 }
 
 .btn-primary:hover {
-    background-color: #c0392b;
-    border-color: #c0392b;
+    background-color: #1b4332;
+    border-color: #1b4332;
     transform: translateY(-2px);
 }
 
@@ -100,6 +100,18 @@ body {
 .btn-outline-primary:hover {
     background-color: var(--primary-color);
     border-color: var(--primary-color);
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.border-primary {
+    border-color: var(--primary-color) !important;
 }
 
 /* Cards */
